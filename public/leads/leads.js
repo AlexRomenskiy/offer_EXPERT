@@ -76,17 +76,6 @@
     }
   }
 
-  // Reveal on scroll (older pages)
-  var rv = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    rv.forEach(function (el) { io.observe(el); });
-  } else {
-    rv.forEach(function (el) { el.classList.add('in'); });
-  }
-
   // UTM params go to Calendly, so each booking shows where it came from
   var params = new URLSearchParams(location.search);
   var utm = {};
@@ -230,6 +219,21 @@
       void ph.offsetWidth;
       ph.classList.add('anim');
     }, 9000);
+  }
+
+  // Living background picture: a looping video over the still image (right side only, see CSS).
+  // Plays only while on screen; never loads with reduced motion or data saver.
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (!reduceMotion && !saveData) {
+    document.querySelectorAll('.hbg video').forEach(function (v) {
+      v.muted = true;
+      v.addEventListener('playing', function () { v.classList.add('on'); });
+      var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      if (!('IntersectionObserver' in window)) { go(); return; }
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) go(); else v.pause(); });
+      }, { rootMargin: '200px 0px' }).observe(v.parentNode);
+    });
   }
 
   // Example film (page 2)
