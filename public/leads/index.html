@@ -10,120 +10,160 @@
 <meta property="og:description" content="Missed calls and slow replies cost you jobs. We fix it in 3 days. You keep your number.">
 <meta property="og:image" content="https://www.craftlions.ca/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#020f2d">
+<meta name="theme-color" content="#eef4fa">
 <link rel="icon" type="image/svg+xml" href="/logo/mark-on-light.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/leads/leads.css">
+<link rel="preload" as="image" href="/leads/img/hero-bg.webp" type="image/webp">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&family=Playfair+Display:ital,wght@1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/leads/site.css">
+<noscript><style>.anim-line,.anim-italic,.anim-fade-up,.scroll-focus{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap">
-    <a href="/en" aria-label="Craft Lions home"><span class="brand"><img src="/logo/mark-on-light.png" alt=""><span><b>CRAFT</b> <i>LIONS</i></span></span></a>
-    <div class="top-right">
-      <a class="tel" href="tel:+16723996799"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>672-399-6799</a>
-      <a class="btn btn-blue" href="#call">Book a 15-min call</a>
+    <div class="pill">
+      <a href="/en" aria-label="Craft Lions home"><span class="brand"><img src="/logo/mark-on-light.png" alt=""><span>CRAFT<i>LIONS</i></span></span></a>
+      <ul class="nav">
+        <li><a href="#familiar">The problem</a></li>
+        <li><a href="#offer">What you get</a></li>
+        <li><a href="/leads/system/">Full system</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="top-r">
+        <a class="tel" href="tel:+16723996799"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>672-399-6799</a>
+        <a class="btn btn-top" href="#call">Book a 15-min call</a>
+      </div>
     </div>
   </div>
 </header>
 
 <main>
 
-  <!-- 1. Hero -->
-  <section class="hero dark">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">Never Miss a Lead · for local service businesses</div>
-        <h1>Every missed call <span class="serif">is a customer for <span class="nw">someone else.</span></span></h1>
-        <p class="lead">Can't pick up? Your customer gets a text from your business in 10 seconds, and every lead lands in one list. Live in 3 days. Same number.</p>
-        <ul class="who" aria-label="Who it is for"><li>Trades</li><li>Auto repair</li><li>Cleaning</li><li>Clinics</li><li>Salons</li></ul>
-        <div class="actions">
-          <a class="btn btn-blue" href="#call">Book a 15-min call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a class="btn btn-line" href="/leads/system/">See the full system</a>
-        </div>
-        <div class="hero-note"><span class="faces"><img src="/leads/img/tetiana.jpg" alt=""><img src="/leads/img/alex.jpg" alt=""></span>Tetiana and Alex, Craft Lions · Langford, BC</div>
-      </div>
+  <!-- 1. Hero: dark rounded card -->
+  <section class="hero-shell">
+    <div class="hero">
+      <img class="hero-bg" src="/leads/img/hero-bg.webp" alt="" aria-hidden="true" fetchpriority="high">
+      <span class="glow cool" aria-hidden="true"></span>
+      <span class="glow warm" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="hero-in anim-trigger">
+          <div>
+            <div class="eyebrow anim-fade-up t1">Never Miss a Lead<span class="hide-s">&nbsp;· local service businesses</span></div>
+            <h1>
+              <span class="anim-wrap"><span class="anim-line l1 t2">Every missed call</span></span>
+              <span class="anim-italic l2 t3"><span class="acc">is a customer for someone else.</span></span>
+            </h1>
+            <p class="lead anim-fade-up t4">Can't pick up? Your customer gets a text from your business in 10 seconds, and every lead lands in one list. Live in 3 days. Same number.</p>
+            <ul class="chips anim-fade-up t5" aria-label="Who it is for"><li>Trades</li><li>Auto repair</li><li>Cleaning</li><li>Clinics</li><li>Salons</li></ul>
+            <div class="anim-fade-up t6">
+              <div class="actions">
+                <a class="btn btn-beam" href="#call">Book a 15-min call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn btn-dglass" href="/leads/system/">See the full system</a>
+              </div>
+            </div>
+            <div class="hero-note anim-fade-up t7"><span class="faces"><img src="/leads/img/tetiana.jpg" alt=""><img src="/leads/img/alex.jpg" alt=""></span>Tetiana and Alex · Langford, BC</div>
+          </div>
 
-      <div class="hero-visual">
-        <div class="hv-stack">
-          <figure><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210902_3c812845-5a21-4991-9f46-5cb8f6ef63eb_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210902_3c812845-5a21-4991-9f46-5cb8f6ef63eb.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A plumber at work while his phone rings" fetchpriority="high" decoding="async"><figcaption>Plumbing</figcaption></figure>
-          <figure><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_6f03b48d-c649-4442-818d-3a751cdd54df_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_6f03b48d-c649-4442-818d-3a751cdd54df.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A mechanic under a car hood while his phone rings" fetchpriority="high" decoding="async"><figcaption>Auto repair</figcaption></figure>
-          <figure><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_1b44c0ec-8885-48c1-a5c5-c044a419e0c9_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_1b44c0ec-8885-48c1-a5c5-c044a419e0c9.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A hairstylist with a client while her phone rings" fetchpriority="high" decoding="async"><figcaption>Salon</figcaption></figure>
-        </div>
-        <div class="phone anim" aria-label="Example: an automatic text sent after a missed call">
-          <div class="screen">
-            <div class="alert step-a d5"><span class="ic"><img src="/logo/mark-on-light.png" alt=""></span><div><b>New lead added</b><span><i data-k="topic">Water heater leak · Langford</i> · reply sent</span></div></div>
-            <div class="bar"><span class="avatar" data-k="ini">JM</span><span class="who"><b data-k="name">Jordan M.</b><span>New customer · mobile</span></span></div>
-            <div class="chat">
-              <span class="sys step-a d1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Missed call · 7:42 AM</span>
-              <div class="msg out step-a d2">Hi, sorry we missed your call! We're with a customer right now. What can we help you with?</div>
-              <span class="meta step-a d3">Sent automatically · 10 sec</span>
-              <div class="msg in step-a d4" data-k="msg">Our water heater is leaking. Can someone come today?</div>
-              <div class="msg out step-a d6">Thanks! We've passed this to the owner. You'll get a call back shortly.</div>
+          <div class="hero-visual anim-fade-up t4">
+            <div class="hv-stack">
+              <figure><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210902_3c812845-5a21-4991-9f46-5cb8f6ef63eb_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210902_3c812845-5a21-4991-9f46-5cb8f6ef63eb.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A plumber at work while his phone rings" fetchpriority="high" decoding="async"><figcaption>Plumbing</figcaption></figure>
+              <figure><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_6f03b48d-c649-4442-818d-3a751cdd54df_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_6f03b48d-c649-4442-818d-3a751cdd54df.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A mechanic under a car hood while his phone rings" fetchpriority="high" decoding="async"><figcaption>Auto repair</figcaption></figure>
+              <figure><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_1b44c0ec-8885-48c1-a5c5-c044a419e0c9_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_1b44c0ec-8885-48c1-a5c5-c044a419e0c9.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A hairstylist with a client while her phone rings" fetchpriority="high" decoding="async"><figcaption>Salon</figcaption></figure>
+            </div>
+            <div class="phone anim" aria-label="Example: an automatic text sent after a missed call">
+              <div class="screen">
+                <div class="alert step-a d5"><span class="ic"><img src="/logo/mark-on-light.png" alt=""></span><div><b>New lead added</b><span><i data-k="topic">Water heater leak · Langford</i> · reply sent</span></div></div>
+                <div class="bar"><span class="avatar" data-k="ini">JM</span><span class="who"><b data-k="name">Jordan M.</b><span>New customer · mobile</span></span></div>
+                <div class="chat">
+                  <span class="sys step-a d1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Missed call · 7:42 AM</span>
+                  <div class="msg out step-a d2">Hi, sorry we missed your call! We're with a customer right now. What can we help you with?</div>
+                  <span class="meta step-a d3">Sent automatically · 10 sec</span>
+                  <div class="msg in step-a d4" data-k="msg">Our water heater is leaking. Can someone come today?</div>
+                  <div class="msg out step-a d6">Thanks! We've passed this to the owner. You'll get a call back shortly.</div>
+                </div>
+              </div>
+              <span class="example">Example</span>
             </div>
           </div>
-          <span class="example">Example</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 2. Facts -->
-  <section class="facts sec" id="facts">
+  <div class="scroll-focus anim-trigger">
+  <section class="sec" id="facts">
     <div class="wrap">
-      <div class="head rv">
-        <div>
-          <div class="eyebrow">What the numbers say · US studies</div>
-          <h2>Callers don't wait. <span class="serif">Google doesn't either.</span></h2>
-        </div>
-        <p class="lead">Most people who reach voicemail hang up and call the next business on the list.</p>
+      <div class="head anim-trigger">
+        <span class="dots" aria-hidden="true"></span>
+        <div class="eyebrow anim-fade-up t1">What the numbers say · US studies</div>
+        <h2>
+          <span class="anim-wrap"><span class="anim-line ln t2">Callers don't wait.</span></span>
+          <span class="anim-italic t3"><span class="acc">Google doesn't either.</span></span>
+        </h2>
+        <p class="sub anim-fade-up t4">Most people who reach voicemail hang up and call the next business on the list.</p>
       </div>
-      <div class="facts-grid rv">
-        <div class="fact"><b>82<em>%</em></b><p>of people say they'll call a competitor if a business doesn't answer.</p><cite><a href="https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever" target="_blank" rel="noopener">CallRail</a>, survey of 1,000 consumers, 2025</cite></div>
-        <div class="fact"><b>15<em>%</em></b><p>of callers left a voicemail. The other 85% hung up.</p><cite><a href="https://www.quo.com/blog/why-callers-dont-leave-voicemail/" target="_blank" rel="noopener">Quo</a>, 18 million missed calls, Jul-Sep 2026</cite></div>
-        <div class="fact"><b>66<em>%</em></b><p>of calls actually answered. The owners believed they answered 97%.</p><cite><a href="https://blog.servicedirect.com/home-service-call-performance-report" target="_blank" rel="noopener">Service Direct</a>, 1,000 calls to 94 home-service businesses, 2019</cite></div>
-        <div class="fact"><b class="quote">"Missed calls may negatively affect your responsiveness."</b><p>Google, on how it ranks Local Services Ads.</p><cite><a href="https://support.google.com/localservices/answer/7527305?hl=en" target="_blank" rel="noopener">Google Support</a>, About ad rankings</cite></div>
+      <div class="glass facts-grid anim-trigger">
+        <div class="fact anim-fade-up t1"><b>82%</b><p>of people say they'll call a competitor if a business doesn't answer.</p><cite><a href="https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever" target="_blank" rel="noopener">CallRail</a> · survey of 1,000 consumers, 2025</cite></div>
+        <div class="fact anim-fade-up t2"><b>15%</b><p>of callers left a voicemail. The other 85% hung up.</p><cite><a href="https://www.quo.com/blog/why-callers-dont-leave-voicemail/" target="_blank" rel="noopener">Quo</a> · 18 million missed calls, Jul-Sep 2026</cite></div>
+        <div class="fact anim-fade-up t3"><b>66%</b><p>of calls actually answered. The owners believed they answered 97%.</p><cite><a href="https://blog.servicedirect.com/home-service-call-performance-report" target="_blank" rel="noopener">Service Direct</a> · 1,000 calls to 94 home-service businesses, 2019</cite></div>
+        <div class="fact anim-fade-up t4"><b class="quote">"Missed calls may negatively affect your responsiveness."</b><p>Google, on how it ranks Local Services Ads.</p><cite><a href="https://support.google.com/localservices/answer/7527305?hl=en" target="_blank" rel="noopener">Google Support</a> · About ad rankings</cite></div>
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- 3. Four moments -->
+  <!-- 3. Four moments: sticky header + photo cards -->
+  <div class="scroll-focus anim-trigger">
   <section class="sec" id="familiar">
-    <div class="wrap">
-      <div class="head rv">
-        <div>
-          <div class="eyebrow">Where jobs slip away</div>
-          <h2>Four moments <span class="serif">every owner knows.</span></h2>
+    <div class="wrap split">
+      <div class="split-head">
+        <div class="head anim-trigger">
+          <span class="dots" aria-hidden="true"></span>
+          <div class="eyebrow anim-fade-up t1">Where jobs slip away</div>
+          <h2>
+            <span class="anim-wrap"><span class="anim-line ln t2">Four moments</span></span>
+            <span class="anim-italic t3"><span class="acc">every owner knows.</span></span>
+          </h2>
+          <p class="sub anim-fade-up t4">It's not a sales problem. It's a speed problem, and it's the easiest one to fix.</p>
+          <div class="counter anim-fade-up t5" aria-hidden="true"><b class="grad-text" data-counter>01</b><i></i><span>04</span></div>
         </div>
-        <p class="lead">It's not a sales problem. It's a speed problem, and it's the easiest one to fix.</p>
       </div>
-      <div class="moments">
-        <article class="moment rv"><div class="ph"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211718_d2227ba5-ddab-4825-9179-0cde25da5b20_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211718_d2227ba5-ddab-4825-9179-0cde25da5b20.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A cleaner at work while her phone rings on the counter" loading="lazy" decoding="async"><span class="t">10:15</span></div><div class="tx"><h3>You're with a customer.</h3><p>By the time you call back, they've booked someone else.</p></div></article>
-        <article class="moment rv"><div class="ph"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210139_4a5defcc-4c3e-49a0-bbea-53f43186a6ba_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210139_4a5defcc-4c3e-49a0-bbea-53f43186a6ba.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A missed call on a phone during family dinner" loading="lazy" decoding="async"><span class="t">19:40</span></div><div class="tx"><h3>After hours.</h3><p>Voicemail picks up. They go back to Google.</p></div></article>
-        <article class="moment rv"><div class="ph"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210138_2c823f7b-f05c-4d78-861b-2674d1d31885_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210138_2c823f7b-f05c-4d78-861b-2674d1d31885.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A closed laptop on a desk on a Saturday morning" loading="lazy" decoding="async"><span class="t">Sat</span></div><div class="tx"><h3>A website form.</h3><p>It waits in an inbox until Monday.</p></div></article>
-        <article class="moment rv"><div class="ph"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210333_823e428b-4dca-4f74-9247-5ff1adbc5d0b_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210333_823e428b-4dca-4f74-9247-5ff1adbc5d0b.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A printed quote on the dashboard of a work van" loading="lazy" decoding="async"><span class="t">Day 3</span></div><div class="tx"><h3>After the quote.</h3><p>Nobody followed up. The customer went quiet.</p></div></article>
+      <div class="split-body">
+        <div class="mtrack anim-trigger" data-track>
+          <article class="mcard anim-fade-up t1"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211718_d2227ba5-ddab-4825-9179-0cde25da5b20_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211718_d2227ba5-ddab-4825-9179-0cde25da5b20.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A cleaner at work while her phone rings on the counter" loading="lazy" decoding="async"><span class="tpill">10:15 AM</span><div class="tx"><h3>You're with a customer.</h3><p>By the time you call back, they've booked someone else.</p></div></article>
+          <article class="mcard anim-fade-up t2"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210139_4a5defcc-4c3e-49a0-bbea-53f43186a6ba_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210139_4a5defcc-4c3e-49a0-bbea-53f43186a6ba.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A missed call on a phone during family dinner" loading="lazy" decoding="async"><span class="tpill">7:40 PM</span><div class="tx"><h3>After hours.</h3><p>Voicemail picks up. They go back to Google.</p></div></article>
+          <article class="mcard anim-fade-up t3"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210138_2c823f7b-f05c-4d78-861b-2674d1d31885_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210138_2c823f7b-f05c-4d78-861b-2674d1d31885.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A closed laptop on a desk on a Saturday morning" loading="lazy" decoding="async"><span class="tpill">Saturday</span><div class="tx"><h3>A website form.</h3><p>It waits in an inbox until Monday.</p></div></article>
+          <article class="mcard anim-fade-up t4"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210333_823e428b-4dca-4f74-9247-5ff1adbc5d0b_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_210333_823e428b-4dca-4f74-9247-5ff1adbc5d0b.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A printed quote on the dashboard of a work van" loading="lazy" decoding="async"><span class="tpill">Day 3</span><div class="tx"><h3>After the quote.</h3><p>Nobody followed up. The customer went quiet.</p></div></article>
+        </div>
+        <div class="mdots" data-dots></div>
       </div>
     </div>
   </section>
+  </div>
 
   <!-- 4. Offer -->
-  <section class="offer sec" id="offer">
+  <div class="scroll-focus anim-trigger">
+  <section class="sec" id="offer">
     <div class="wrap">
-      <div class="head rv">
-        <div>
-          <div class="eyebrow">The offer</div>
-          <h2>Never Miss a Lead. <span class="serif">Set up in 3 days.</span></h2>
-        </div>
-        <p class="lead">One small system that answers when you can't, and keeps every lead in one place until it becomes a job.</p>
+      <div class="head anim-trigger">
+        <span class="dots" aria-hidden="true"></span>
+        <div class="eyebrow anim-fade-up t1">The offer</div>
+        <h2>
+          <span class="anim-wrap"><span class="anim-line ln t2">Never Miss a Lead.</span></span>
+          <span class="anim-italic t3"><span class="acc">Set up in 3 days.</span></span>
+        </h2>
+        <p class="sub anim-fade-up t4">One small system that answers when you can't, and keeps every lead in one place until it becomes a job.</p>
       </div>
 
-      <div class="offer-card rv">
-        <div class="offer-photo"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_3c75be8f-0a94-4817-aac1-6235cefc0141_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_3c75be8f-0a94-4817-aac1-6235cefc0141.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A small business owner smiling at a new lead on her phone" loading="lazy" decoding="async"></div>
-        <div class="offer-main">
-          <span class="badge ok">Live in 3 business days</span>
+      <div class="glass offer-card anim-trigger">
+        <div class="offer-photo anim-fade-up t1"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_3c75be8f-0a94-4817-aac1-6235cefc0141_min.webp" data-full="https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261203_211719_3c75be8f-0a94-4817-aac1-6235cefc0141.jpeg" onerror="this.onerror=null;this.src=this.dataset.full" alt="A small business owner smiling at a new lead on her phone" loading="lazy" decoding="async"></div>
+        <div class="offer-main anim-fade-up t2">
+          <span class="pill-ok">Live in 3 business days</span>
           <h3>What you get</h3>
           <ul class="ticks">
             <li>A text to every missed caller within 10 seconds</li>
@@ -133,7 +173,7 @@
             <li>Automatic reminders when a customer goes quiet</li>
           </ul>
         </div>
-        <aside class="offer-side dark">
+        <aside class="offer-side anim-fade-up t3">
           <div>
             <h4>What you do</h4>
             <ul>
@@ -143,100 +183,134 @@
             </ul>
           </div>
           <p class="keep">You keep your number, your phone and the apps you already use.</p>
-          <a class="btn btn-white" href="#call">Book a 15-min call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn btn-beam" href="#call">Book a 15-min call<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </aside>
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- 5. Transition to the full system -->
-  <section class="teaser dark sec grain" id="system">
+  <!-- 5. Bigger system: dark rounded card -->
+  <div class="scroll-focus anim-trigger">
+  <section class="sec" id="system">
     <div class="wrap">
-      <div class="head rv">
-        <div>
-          <div class="eyebrow">One part of a bigger system</div>
-          <h2>This stops the leak. <span class="serif">Want more calls coming in?</span></h2>
+      <div class="dcard on-dark">
+        <img class="hero-bg" src="/leads/img/hero-bg.webp" alt="" aria-hidden="true" loading="lazy">
+        <div class="head anim-trigger">
+          <span class="dots" aria-hidden="true"></span>
+          <div class="eyebrow anim-fade-up t1">One part of a bigger system</div>
+          <h2>
+            <span class="anim-wrap"><span class="anim-line ln t2">This stops the leak.</span></span>
+            <span class="anim-italic t3"><span class="acc">Want more calls coming in?</span></span>
+          </h2>
+          <p class="sub anim-fade-up t4">This offer covers steps 3 to 5. The full system also brings new people in.</p>
         </div>
-        <p class="lead">This offer covers steps 3 to 5. The full system also brings new people in.</p>
-      </div>
-      <div class="flow rv">
-        <div class="node dim"><span class="k">1</span><div><b>Story video ad</b><i>people stop and think</i></div><span class="pin">Full system</span></div>
-        <div class="node dim"><span class="k">2</span><div><b>Landing page or site</b><i>answers, then one action</i></div><span class="pin">Full system</span></div>
-        <div class="node lit"><span class="k">3</span><div><b>Instant reply</b><i>missed calls, forms, messages</i></div><span class="pin">This offer</span></div>
-        <div class="node lit"><span class="k">4</span><div><b>One lead list</b><i>CRM with alerts</i></div><span class="pin">This offer</span></div>
-        <div class="node lit"><span class="k">5</span><div><b>Reminders</b><i>when a customer goes quiet</i></div><span class="pin">This offer</span></div>
-        <div class="node dim"><span class="k">6</span><div><b>Email funnel</b><i>a free gift, then trust</i></div><span class="pin">Full system</span></div>
-      </div>
-      <div class="flow-foot rv">
-        <p>Each piece works on its own. Together they cost less.</p>
-        <a class="btn btn-white" href="/leads/system/">See the full system<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="flow anim-trigger">
+          <div class="node dim anim-fade-up t1"><span class="k">01</span><div><b>Story video ad</b><i>people stop and think</i></div><span class="pin">Full system</span></div>
+          <div class="node dim anim-fade-up t2"><span class="k">02</span><div><b>Landing page or site</b><i>answers, then one action</i></div><span class="pin">Full system</span></div>
+          <div class="node lit anim-fade-up t3"><span class="k">03</span><div><b>Instant reply</b><i>missed calls, forms, messages</i></div><span class="pin">This offer</span></div>
+          <div class="node lit anim-fade-up t4"><span class="k">04</span><div><b>One lead list</b><i>CRM with alerts</i></div><span class="pin">This offer</span></div>
+          <div class="node lit anim-fade-up t5"><span class="k">05</span><div><b>Reminders</b><i>when a customer goes quiet</i></div><span class="pin">This offer</span></div>
+          <div class="node dim anim-fade-up t6"><span class="k">06</span><div><b>Email funnel</b><i>a free gift, then trust</i></div><span class="pin">Full system</span></div>
+        </div>
+        <div class="flow-foot anim-trigger">
+          <p class="anim-fade-up t1">Each piece works on its own. Together they cost less.</p>
+          <div class="anim-fade-up t2"><a class="btn btn-white" href="/leads/system/">See the full system<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
       </div>
     </div>
   </section>
+  </div>
 
   <!-- 6. FAQ -->
+  <div class="scroll-focus anim-trigger">
   <section class="sec" id="faq">
-    <div class="wrap faq-grid">
-      <div class="rv">
-        <div class="eyebrow">Fair questions</div>
-        <h2>Before you <span class="serif">book.</span></h2>
+    <div class="wrap split">
+      <div class="split-head">
+        <div class="head anim-trigger">
+          <span class="dots" aria-hidden="true"></span>
+          <div class="eyebrow anim-fade-up t1">Fair questions</div>
+          <h2>
+            <span class="anim-wrap"><span class="anim-line ln t2">Before you</span></span>
+            <span class="anim-italic t3"><span class="acc">book.</span></span>
+          </h2>
+          <p class="sub anim-fade-up t4">Something else on your mind? Ask Tetiana on the call or <a href="tel:+16723996799">call 672-399-6799</a>.</p>
+        </div>
       </div>
-      <div class="rv">
-        <div class="q" data-open>
-          <button aria-expanded="true">Do I keep my number?<span class="plus" aria-hidden="true"></span></button>
+      <div class="glass faq-list anim-trigger">
+        <div class="q anim-fade-up t1" data-open>
+          <button aria-expanded="true"><span class="n">01</span><span class="t">Do I keep my number?</span><span class="plus" aria-hidden="true"></span></button>
           <div class="a"><div><p>Yes. Customers dial the same number. Only the calls you miss go to the system that sends the text.</p></div></div>
         </div>
-        <div class="q">
-          <button aria-expanded="false">What does the text say?<span class="plus" aria-hidden="true"></span></button>
+        <div class="q anim-fade-up t2">
+          <button aria-expanded="false"><span class="n">02</span><span class="t">What does the text say?</span><span class="plus" aria-hidden="true"></span></button>
           <div class="a"><div><p>Whatever you want. We write it with you, and you approve it before it goes live.</p></div></div>
         </div>
-        <div class="q">
-          <button aria-expanded="false">I already have a receptionist.<span class="plus" aria-hidden="true"></span></button>
+        <div class="q anim-fade-up t3">
+          <button aria-expanded="false"><span class="n">03</span><span class="t">I already have a receptionist.</span><span class="plus" aria-hidden="true"></span></button>
           <div class="a"><div><p>Then you're covered in business hours. This catches after-hours calls, busy lines and website requests.</p></div></div>
         </div>
-        <div class="q">
-          <button aria-expanded="false">How much does it cost?<span class="plus" aria-hidden="true"></span></button>
+        <div class="q anim-fade-up t4">
+          <button aria-expanded="false"><span class="n">04</span><span class="t">How much does it cost?</span><span class="plus" aria-hidden="true"></span></button>
           <div class="a"><div><p>It depends on what you already use. It's a one-time setup with no long contract. Tetiana gives you an exact price on the call.</p></div></div>
         </div>
-        <div class="q">
-          <button aria-expanded="false">Are there monthly fees?<span class="plus" aria-hidden="true"></span></button>
+        <div class="q anim-fade-up t5">
+          <button aria-expanded="false"><span class="n">05</span><span class="t">Are there monthly fees?</span><span class="plus" aria-hidden="true"></span></button>
           <div class="a"><div><p>The text and CRM tools bill you directly, usually tens of dollars a month. Ongoing help from us is optional.</p></div></div>
         </div>
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- 7. Book a call -->
-  <section class="cta dark sec grain" id="call">
-    <div class="wrap cta-grid">
-      <div class="rv">
-        <div class="eyebrow">Next step</div>
-        <h2>Talk to Tetiana <span class="serif">for 15 minutes.</span></h2>
-        <p class="lead">Pick a time that suits you. She'll ask how calls come in today and show you the setup. You get a confirmation and a reminder before the call.</p>
-        <div class="team">
-          <figure><img src="/leads/img/tetiana.jpg" alt="Tetiana, Craft Lions" loading="lazy"><figcaption><b>Tetiana</b><span>Your contact</span></figcaption></figure>
-          <figure><img src="/leads/img/alex.jpg" alt="Alex, Craft Lions" loading="lazy"><figcaption><b>Alex</b><span>Builds your system</span></figcaption></figure>
+  <!-- 7. Book a call + footer: one light glass card -->
+  <div class="scroll-focus anim-trigger">
+  <section class="sec" id="call">
+    <div class="wrap">
+      <div class="glass final anim-trigger">
+        <div class="final-grid">
+          <div class="final-l">
+            <div class="head" style="margin-bottom:0">
+              <span class="dots" aria-hidden="true"></span>
+              <div class="eyebrow anim-fade-up t1">Next step · 15 min</div>
+              <h2>
+                <span class="anim-wrap"><span class="anim-line ln t2">Talk to Tetiana</span></span>
+                <span class="anim-italic t3"><span class="acc">for 15 minutes.</span></span>
+              </h2>
+              <p class="sub anim-fade-up t4">Pick a time that suits you. She'll ask how calls come in today and show you the setup. You get a confirmation and a reminder before the call.</p>
+            </div>
+            <ul class="reassure anim-fade-up t5">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15 minutes</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg>Free</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Phone or video</li>
+            </ul>
+            <div class="team anim-fade-up t6">
+              <figure><img src="/leads/img/tetiana.jpg" alt="Tetiana, Craft Lions" loading="lazy"><figcaption><b>Tetiana</b><span>Your contact</span></figcaption></figure>
+              <figure><img src="/leads/img/alex.jpg" alt="Alex, Craft Lions" loading="lazy"><figcaption><b>Alex</b><span>Builds your system</span></figcaption></figure>
+            </div>
+          </div>
+          <div class="final-r anim-fade-up t3">
+            <div class="cal" id="booking">
+              <div class="cal-head"><img src="/leads/img/tetiana.jpg" alt=""><div><b>15-min call with Tetiana</b><span>Phone or video call · free</span></div><a class="tel2" href="tel:+16723996799" aria-label="Or call 672-399-6799"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>or call 672-399-6799</span></a></div>
+              <div class="cal-body"><div class="cal-wait"><i></i><span>Loading the calendar…</span><a class="small" href="tel:+16723996799">Or call 672-399-6799</a></div></div>
+            </div>
+            <p class="cal-note">We use your details only for this call. Our booking tools may store them in the US. <a href="/leads/privacy/">Privacy Policy</a></p>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="brand"><img src="/logo/mark-on-light.png" alt=""><span>CRAFT<i>LIONS</i></span></span>
+          <nav><a href="/leads/system/">Full system</a><a href="/en">craftlions.ca</a><a href="/leads/privacy/">Privacy</a></nav>
+          <span>Craft Lions · Langford, BC · 672-399-6799</span>
         </div>
       </div>
-      <div class="rv">
-        <div class="cal" id="booking">
-          <div class="cal-head"><img src="/leads/img/tetiana.jpg" alt=""><div><b>15-min call with Tetiana</b><span>Phone or video call · free</span></div><a class="tel2" href="tel:+16723996799">or call 672-399-6799</a></div>
-          <div class="cal-body"><div class="cal-wait"><i></i><span>Loading the calendar…</span><a class="small" href="tel:+16723996799">Or call 672-399-6799</a></div></div>
-        </div>
-        <p class="cal-note">We use your details only for this call. Our booking tools may store them in the US. <a href="/leads/privacy/">Privacy Policy</a></p>
-      </div>
-    </div>
-    <div class="wrap foot">
-      <span class="brand"><img src="/logo/mark-on-light.png" alt=""><span><b>CRAFT</b> <i>LIONS</i></span></span>
-      <nav><a href="/leads/system/">Full system</a><a href="/en">craftlions.ca</a><a href="/leads/privacy/">Privacy</a></nav>
-      <span>Craft Lions · Langford, BC · 672-399-6799</span>
     </div>
   </section>
+  </div>
 </main>
 
 <div class="sticky">
-  <a class="btn btn-blue" href="#call">Book a 15-min call</a>
-  <a class="btn btn-white" href="tel:+16723996799" aria-label="Call Tetiana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+  <a class="btn btn-grad" href="#call">Book a 15-min call<span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+  <a class="btn btn-glass" href="tel:+16723996799" aria-label="Call Tetiana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
 </div>
 
 <div class="vw" data-src="/leads/video/tetiana-leads.mp4" data-poster="/leads/img/tetiana.jpg" data-cap="Hi, I'm Tetiana"></div>

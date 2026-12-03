@@ -12,7 +12,71 @@
     });
   });
 
-  // Reveal on scroll
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Animations, same system as the main page: .anim-trigger gets .is-visible when it enters the screen.
+  // Sections wrapped in .scroll-focus come into focus; after that the blur filter is removed completely.
+  var at = document.querySelectorAll('.anim-trigger');
+  if (at.length) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      at.forEach(function (el) { el.classList.add('is-visible', 'focused'); });
+    } else {
+      var ao = new IntersectionObserver(function (es, obs) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target;
+          el.classList.add('is-visible');
+          obs.unobserve(el);
+          if (el.classList.contains('scroll-focus')) setTimeout(function () { el.classList.add('focused'); }, 1000);
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+      at.forEach(function (el) { ao.observe(el); });
+    }
+  }
+
+  // Header: transparent over the hero, dark glass pill after scrolling
+  var topBar = document.querySelector('.top');
+  if (topBar) {
+    var onScroll = function () { topBar.classList.toggle('scrolled', window.scrollY > 40); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Four moments: swipe cards with dots on mobile, live counter next to the sticky header on desktop
+  var track = document.querySelector('[data-track]');
+  if (track) {
+    var cards = Array.prototype.slice.call(track.children);
+    var dotsBox = document.querySelector('[data-dots]');
+    var counter = document.querySelector('[data-counter]');
+    var dots = [];
+    var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    var step = function () { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1; };
+    var setDot = function (i) { dots.forEach(function (d, k) { d.classList.toggle('on', k === i); }); };
+    if (dotsBox) {
+      cards.forEach(function (c, i) {
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.setAttribute('aria-label', 'Show card ' + (i + 1));
+        d.addEventListener('click', function () { track.scrollTo({ left: i * step(), behavior: 'smooth' }); });
+        dotsBox.appendChild(d);
+        dots.push(d);
+      });
+      setDot(0);
+      var raf = 0;
+      track.addEventListener('scroll', function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () { raf = 0; setDot(Math.round(track.scrollLeft / step())); });
+      }, { passive: true });
+    }
+    if (counter && 'IntersectionObserver' in window) {
+      var co2 = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) counter.textContent = pad2(cards.indexOf(e.target) + 1); });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      cards.forEach(function (c) { co2.observe(c); });
+    }
+  }
+
+  // Reveal on scroll (older pages)
   var rv = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
@@ -148,8 +212,7 @@
 
   // Hero text-back example: rotate through different local businesses
   var ph = document.querySelector('.phone.anim');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (ph && ph.querySelector('[data-k=msg]') && !reduce) {
+  if (ph && ph.querySelector('[data-k=msg]') && !reduceMotion) {
     var ex = [
       ['JM', 'Jordan M.', 'Our water heater is leaking. Can someone come today?', 'Water heater leak · Langford'],
       ['PS', 'Priya S.', 'My brakes are grinding. Can you look at the car this week?', 'Brake check · Colwood'],
