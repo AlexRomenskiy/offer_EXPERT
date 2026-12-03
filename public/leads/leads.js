@@ -26,42 +26,45 @@
   // UTM params go to Calendly, so each booking shows where it came from
   var params = new URLSearchParams(location.search);
   var utm = {};
-  [['utm_source', 'utmSource'], ['utm_medium', 'utmMedium'], ['utm_campaign', 'utmCampaign'], ['utm_content', 'utmContent'], ['utm_term', 'utmTerm']].forEach(function (p) {
-    if (params.get(p[0])) utm[p[1]] = params.get(p[0]);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+    if (params.get(k)) utm[k] = params.get(k);
   });
-  if (!utm.utmSource) utm.utmSource = 'craftlions.ca';
-  if (!utm.utmContent) utm.utmContent = location.pathname;
+  if (!utm.utm_source) utm.utm_source = 'craftlions.ca';
+  if (!utm.utm_content) utm.utm_content = location.pathname;
 
-  // Calendly inline widget, loaded only when the booking block gets close
+  // Calendly booking page in a plain iframe, loaded only when the booking block gets close.
+  // (Calendly's widget.js crashes on an empty .calendly-inline-widget, so we don't use it.)
   var cal = document.getElementById('booking');
   if (cal && CALENDLY_URL) {
     var calBody = cal.querySelector('.cal-body');
     var started = false;
+    var ready = function () { cal.classList.add('ready'); };
     var startCal = function () {
       if (started) return;
       started = true;
-      var box = document.createElement('div');
-      box.className = 'calendly-inline-widget';
-      calBody.appendChild(box);
-      var url = CALENDLY_URL + (CALENDLY_URL.indexOf('?') < 0 ? '?' : '&') +
-        'hide_event_type_details=1&hide_gdpr_banner=1&primary_color=175ae8&text_color=0b1630';
-      var s = document.createElement('script');
-      s.src = 'https://assets.calendly.com/assets/external/widget.js';
-      s.async = true;
-      s.onload = function () {
-        if (window.Calendly) window.Calendly.initInlineWidget({ url: url, parentElement: box, utm: utm, resize: true });
-        setTimeout(function () { cal.classList.add('ready'); }, 4000);
-      };
-      s.onerror = function () {
+      var q = new URLSearchParams({
+        embed_domain: location.hostname,
+        embed_type: 'Inline',
+        hide_event_type_details: '1',
+        hide_gdpr_banner: '1',
+        primary_color: '175ae8',
+        text_color: '0b1630'
+      });
+      Object.keys(utm).forEach(function (k) { q.set(k, utm[k]); });
+      var f = document.createElement('iframe');
+      f.title = 'Pick a time for a 15-minute call with Tetiana';
+      f.src = CALENDLY_URL + (CALENDLY_URL.indexOf('?') < 0 ? '?' : '&') + q.toString();
+      f.addEventListener('load', function () { setTimeout(ready, 700); });
+      calBody.appendChild(f);
+      setTimeout(function () {
+        if (cal.classList.contains('ready')) return;
         var w = cal.querySelector('.cal-wait span');
-        if (w) w.textContent = "The calendar didn't load. Call or text Tetiana to book.";
-        cal.querySelector('.cal-wait i').style.display = 'none';
-      };
-      document.head.appendChild(s);
+        if (w) w.textContent = 'The calendar is slow to load. You can also call or text Tetiana.';
+      }, 15000);
     };
     window.addEventListener('message', function (e) {
       if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
-      if (e.data.event === 'calendly.event_type_viewed' || e.data.event === 'calendly.page_height') cal.classList.add('ready');
+      if (e.data.event.indexOf('calendly.') === 0) ready();
     });
     if ('IntersectionObserver' in window) {
       var co = new IntersectionObserver(function (es) {
@@ -79,7 +82,7 @@
     vw.innerHTML =
       '<div class="vw-card" role="button" tabindex="0" aria-label="Play the video from Tetiana with sound">' +
         '<video muted loop playsinline autoplay preload="metadata"></video>' +
-        '<button class="vw-btn vw-hide" type="button" aria-label="Hide the video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></button>' +
+        '<button class="vw-btn vw-hide" type="button" aria-label="Hide the video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 6-6 6 6 6"/></svg></button>' +
         '<span class="vw-btn vw-snd" aria-hidden="true"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 4 6M21 9l-4 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></span>' +
         '<span class="vw-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>' +
         '<span class="vw-cap"></span>' +
