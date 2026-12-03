@@ -109,7 +109,6 @@
       var q = new URLSearchParams({
         embed_domain: location.hostname,
         embed_type: 'Inline',
-        hide_event_type_details: '1',
         hide_gdpr_banner: '1',
         primary_color: '175ae8',
         text_color: '0b1630'
