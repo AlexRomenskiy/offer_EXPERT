@@ -82,6 +82,7 @@
         '<video muted loop playsinline autoplay preload="metadata"></video>' +
         '<button class="vw-btn vw-hide" type="button" aria-label="Hide the video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></button>' +
         '<span class="vw-btn vw-snd" aria-hidden="true"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 4 6M21 9l-4 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></span>' +
+        '<span class="vw-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>' +
         '<span class="vw-cap"></span>' +
       '</div>';
     var handle = document.createElement('button');
@@ -95,12 +96,20 @@
     var v = vw.querySelector('video');
     vw.querySelector('.vw-cap').textContent = vw.getAttribute('data-cap') || '';
     vw.classList.add('muted');
-    v.addEventListener('loadeddata', function () { setTimeout(function () { vw.classList.add('ready'); }, 2000); }, { once: true });
-    v.addEventListener('error', function () { vw.remove(); handle.remove(); });
+    if (vw.getAttribute('data-poster')) card.style.backgroundImage = 'url(' + vw.getAttribute('data-poster') + ')';
+    // Until the video file exists, the widget shows Tetiana's photo and leads to the booking block.
+    var noVideo = function () { vw.classList.add('novideo'); card.setAttribute('aria-label', 'Book a 15-minute call with Tetiana'); };
+    v.addEventListener('error', noVideo);
     v.src = vw.getAttribute('data-src');
+    setTimeout(function () { vw.classList.add('ready'); }, 2000);
 
     var small = function () { vw.classList.remove('big'); v.muted = true; vw.classList.add('muted'); };
     var toggle = function () {
+      if (vw.classList.contains('novideo')) {
+        var target = document.getElementById('call');
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
       if (!vw.classList.contains('big')) {
         vw.classList.add('big');
         v.currentTime = 0;
@@ -133,6 +142,29 @@
     };
     new IntersectionObserver(function (es) { heroOut = !es[0].isIntersecting; upd(); }).observe(hero);
     if (cta) new IntersectionObserver(function (es) { ctaIn = es[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(cta);
+  }
+
+  // Hero text-back example: rotate through different local businesses
+  var ph = document.querySelector('.phone.anim');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (ph && ph.querySelector('[data-k=msg]') && !reduce) {
+    var ex = [
+      ['JM', 'Jordan M.', 'Our water heater is leaking. Can someone come today?', 'Water heater leak · Langford'],
+      ['PS', 'Priya S.', 'My brakes are grinding. Can you look at the car this week?', 'Brake check · Colwood'],
+      ['EL', 'Emma L.', 'Do you have a spot for a cut and colour on Saturday?', 'Cut and colour · Victoria'],
+      ['MT', 'Mark T.', 'Can I get a quote for a move-out clean on the 30th?', 'Move-out clean · Langford'],
+      ['DK', 'Dana K.', 'Is there a physio appointment free this week? My back is sore.', 'New patient · Saanich']
+    ];
+    var k = 0;
+    var set = function (sel, val) { var el = ph.querySelector('[data-k=' + sel + ']'); if (el) el.textContent = val; };
+    setInterval(function () {
+      if (document.hidden) return;
+      k = (k + 1) % ex.length;
+      set('ini', ex[k][0]); set('name', ex[k][1]); set('msg', ex[k][2]); set('topic', ex[k][3]);
+      ph.classList.remove('anim');
+      void ph.offsetWidth;
+      ph.classList.add('anim');
+    }, 9000);
   }
 
   // Example film (page 2)
