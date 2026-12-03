@@ -1,7 +1,6 @@
 (function () {
   // Booking: Tetiana's 15-minute call in Calendly.
-  // TEMPORARY: Alex's EN event is a stand-in for the preview. Replace with Tetiana's 15-min event link.
-  var CALENDLY_URL = 'https://calendly.com/alexander-romenskii/30min';
+  var CALENDLY_URL = 'https://calendly.com/tetiana-craftlions/15min';
 
   // FAQ accordion
   document.querySelectorAll('.q button').forEach(function (b) {
