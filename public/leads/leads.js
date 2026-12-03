@@ -1,5 +1,7 @@
 (function () {
-  var TANYA = '672-399-6799';
+  // Booking: Tetiana's 15-minute call in Calendly.
+  // TEMPORARY: Alex's EN event is a stand-in for the preview. Replace with Tetiana's 15-min event link.
+  var CALENDLY_URL = 'https://calendly.com/alexander-romenskii/30min';
 
   // FAQ accordion
   document.querySelectorAll('.q button').forEach(function (b) {
@@ -22,75 +24,124 @@
     rv.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Sticky mobile CTA: show after the hero, hide over the final form
+  // UTM params go to Calendly, so each booking shows where it came from
+  var params = new URLSearchParams(location.search);
+  var utm = {};
+  [['utm_source', 'utmSource'], ['utm_medium', 'utmMedium'], ['utm_campaign', 'utmCampaign'], ['utm_content', 'utmContent'], ['utm_term', 'utmTerm']].forEach(function (p) {
+    if (params.get(p[0])) utm[p[1]] = params.get(p[0]);
+  });
+  if (!utm.utmSource) utm.utmSource = 'craftlions.ca';
+  if (!utm.utmContent) utm.utmContent = location.pathname;
+
+  // Calendly inline widget, loaded only when the booking block gets close
+  var cal = document.getElementById('booking');
+  if (cal && CALENDLY_URL) {
+    var calBody = cal.querySelector('.cal-body');
+    var started = false;
+    var startCal = function () {
+      if (started) return;
+      started = true;
+      var box = document.createElement('div');
+      box.className = 'calendly-inline-widget';
+      calBody.appendChild(box);
+      var url = CALENDLY_URL + (CALENDLY_URL.indexOf('?') < 0 ? '?' : '&') +
+        'hide_event_type_details=1&hide_gdpr_banner=1&primary_color=175ae8&text_color=0b1630';
+      var s = document.createElement('script');
+      s.src = 'https://assets.calendly.com/assets/external/widget.js';
+      s.async = true;
+      s.onload = function () {
+        if (window.Calendly) window.Calendly.initInlineWidget({ url: url, parentElement: box, utm: utm, resize: true });
+        setTimeout(function () { cal.classList.add('ready'); }, 4000);
+      };
+      s.onerror = function () {
+        var w = cal.querySelector('.cal-wait span');
+        if (w) w.textContent = "The calendar didn't load. Call or text Tetiana to book.";
+        cal.querySelector('.cal-wait i').style.display = 'none';
+      };
+      document.head.appendChild(s);
+    };
+    window.addEventListener('message', function (e) {
+      if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
+      if (e.data.event === 'calendly.event_type_viewed' || e.data.event === 'calendly.page_height') cal.classList.add('ready');
+    });
+    if ('IntersectionObserver' in window) {
+      var co = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { startCal(); co.disconnect(); }
+      }, { rootMargin: '900px 0px' });
+      co.observe(cal);
+    } else {
+      startCal();
+    }
+  }
+
+  // Floating video widget with Tetiana (same idea as the UA homepage widget)
+  var vw = document.querySelector('.vw');
+  if (vw && vw.getAttribute('data-src')) {
+    vw.innerHTML =
+      '<div class="vw-card" role="button" tabindex="0" aria-label="Play the video from Tetiana with sound">' +
+        '<video muted loop playsinline autoplay preload="metadata"></video>' +
+        '<button class="vw-btn vw-hide" type="button" aria-label="Hide the video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 6 6 6-6 6"/></svg></button>' +
+        '<span class="vw-btn vw-snd" aria-hidden="true"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 4 6M21 9l-4 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></span>' +
+        '<span class="vw-cap"></span>' +
+      '</div>';
+    var handle = document.createElement('button');
+    handle.className = 'vw-handle';
+    handle.type = 'button';
+    handle.setAttribute('aria-label', 'Show the video');
+    handle.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+    vw.parentNode.insertBefore(handle, vw.nextSibling);
+
+    var card = vw.querySelector('.vw-card');
+    var v = vw.querySelector('video');
+    vw.querySelector('.vw-cap').textContent = vw.getAttribute('data-cap') || '';
+    vw.classList.add('muted');
+    v.addEventListener('loadeddata', function () { setTimeout(function () { vw.classList.add('ready'); }, 2000); }, { once: true });
+    v.addEventListener('error', function () { vw.remove(); handle.remove(); });
+    v.src = vw.getAttribute('data-src');
+
+    var small = function () { vw.classList.remove('big'); v.muted = true; vw.classList.add('muted'); };
+    var toggle = function () {
+      if (!vw.classList.contains('big')) {
+        vw.classList.add('big');
+        v.currentTime = 0;
+        v.muted = false;
+        vw.classList.remove('muted');
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.muted = !v.muted;
+        vw.classList.toggle('muted', v.muted);
+      }
+    };
+    card.addEventListener('click', function (e) { if (!e.target.closest('.vw-hide')) toggle(); });
+    card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    vw.querySelector('.vw-hide').addEventListener('click', function (e) { e.stopPropagation(); small(); vw.classList.add('hidden'); });
+    handle.addEventListener('click', function () { vw.classList.remove('hidden'); });
+    document.addEventListener('pointerdown', function (e) { if (vw.classList.contains('big') && !vw.contains(e.target)) small(); });
+  }
+
+  // Sticky mobile CTA: show after the hero, hide over the booking block.
+  // The video widget also steps aside over the booking block so it never covers the calendar.
   var sticky = document.querySelector('.sticky');
   var hero = document.querySelector('.hero');
   var cta = document.getElementById('call');
-  if (sticky && hero && 'IntersectionObserver' in window) {
+  if (hero && 'IntersectionObserver' in window) {
     var heroOut = false, ctaIn = false;
-    var upd = function () { sticky.classList.toggle('show', heroOut && !ctaIn); };
+    var upd = function () {
+      if (sticky) sticky.classList.toggle('show', heroOut && !ctaIn);
+      if (vw) { vw.classList.toggle('away', ctaIn); if (ctaIn && small && vw.classList.contains('big')) small(); }
+    };
     new IntersectionObserver(function (es) { heroOut = !es[0].isIntersecting; upd(); }).observe(hero);
     if (cta) new IntersectionObserver(function (es) { ctaIn = es[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(cta);
   }
 
-  // Keep UTM params to send with forms
-  var params = new URLSearchParams(location.search);
-  var utm = {};
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (params.get(k)) utm[k] = params.get(k); });
-
-  // Forms
-  document.querySelectorAll('form[data-lead]').forEach(function (form) {
-    var msg = form.querySelector('.form-msg');
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var fd = new FormData(form);
-      var data = { type: form.getAttribute('data-lead'), page: location.pathname };
-      fd.forEach(function (v, k) { data[k] = typeof v === 'string' ? v.trim() : v; });
-      Object.keys(utm).forEach(function (k) { data[k] = utm[k]; });
-
-      var need = data.type === 'gift' ? ['phone', 'email'] : ['name', 'phone'];
-      var missing = need.filter(function (k) { return !data[k]; });
-      if (data.type === 'gift') {
-        if (!data.call_consent) missing.push('call_consent');
-        if (!data.consent) missing.push('consent');
-      }
-      if (missing.length) {
-        show(data.type === 'gift' ? 'Please add the phone to test and your email, and tick both boxes so we can run the check.' : 'Please add your name and phone number.', true);
-        var first = form.querySelector('[name="' + missing[0] + '"]');
-        if (first) first.focus();
-        return;
-      }
-
-      var btn = form.querySelector('button[type=submit]');
-      if (btn) { btn.disabled = true; btn.style.opacity = '.6'; }
-      fetch('/api/leads-request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (j) { return r.ok && j.ok; }); })
-        .catch(function () { return false; })
-        .then(function (ok) {
-          if (btn) { btn.disabled = false; btn.style.opacity = ''; }
-          if (ok) {
-            form.classList.add('sent');
-            show(form.getAttribute('data-ok'), false);
-          } else {
-            show('Sorry, this did not go through. Please call or text Tanya at ' + TANYA + '.', true);
-          }
-        });
-    });
-    function show(text, err) {
-      if (!msg) return;
-      msg.textContent = text;
-      msg.classList.add('show');
-      msg.classList.toggle('err', !!err);
-    }
-  });
-
-  // Video (page 2)
+  // Example film (page 2)
   var vp = document.querySelector('.vphone');
   if (vp) {
-    var v = vp.querySelector('video');
+    var fv = vp.querySelector('video');
     vp.querySelector('.play').addEventListener('click', function () {
-      v.muted = false; v.controls = true; v.play(); vp.classList.add('playing');
+      fv.muted = false; fv.controls = true; fv.play(); vp.classList.add('playing');
     });
-    v.addEventListener('ended', function () { vp.classList.remove('playing'); v.controls = false; });
+    fv.addEventListener('ended', function () { vp.classList.remove('playing'); fv.controls = false; });
   }
 })();
