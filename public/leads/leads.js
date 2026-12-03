@@ -48,11 +48,14 @@
       fd.forEach(function (v, k) { data[k] = typeof v === 'string' ? v.trim() : v; });
       Object.keys(utm).forEach(function (k) { data[k] = utm[k]; });
 
-      var need = data.type === 'gift' ? ['email'] : ['name', 'phone'];
+      var need = data.type === 'gift' ? ['phone', 'email'] : ['name', 'phone'];
       var missing = need.filter(function (k) { return !data[k]; });
-      if (data.type === 'gift' && !data.consent) missing.push('consent');
+      if (data.type === 'gift') {
+        if (!data.call_consent) missing.push('call_consent');
+        if (!data.consent) missing.push('consent');
+      }
       if (missing.length) {
-        show(data.type === 'gift' ? 'Please add your email and tick the box so we can send it.' : 'Please add your name and phone number.', true);
+        show(data.type === 'gift' ? 'Please add the phone to test and your email, and tick both boxes so we can run the check.' : 'Please add your name and phone number.', true);
         var first = form.querySelector('[name="' + missing[0] + '"]');
         if (first) first.focus();
         return;

@@ -8,7 +8,7 @@
 //
 // Body types:
 //   { type: "call", name, phone, business?, best_time?, interest?, page, utm_* }
-//   { type: "gift", email, consent: "yes", name?, business?, phone?, website?, calls_per_week?, job_value?, page, utm_* }
+//   { type: "gift", email, phone, call_consent: "yes", consent: "yes", name?, business?, website?, calls_per_week?, job_value?, page, utm_* }
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -30,6 +30,13 @@ export default async function handler(req, res) {
   if (type === 'gift') {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get('email'))) {
       return res.status(400).json({ ok: false, error: 'A valid email is required' });
+    }
+    if (!get('phone')) {
+      return res.status(400).json({ ok: false, error: 'The phone number to test is required' });
+    }
+    // CRTC: consent to the test calls (they may be automated / AI) is required.
+    if (get('call_consent') !== 'yes') {
+      return res.status(400).json({ ok: false, error: 'Consent to the test calls is required' });
     }
     // CASL: express consent is required before we email the report and follow-ups.
     if (get('consent') !== 'yes') {
@@ -68,7 +75,7 @@ export default async function handler(req, res) {
     line('Avg job', 'job_value') +
     line('Best time', 'best_time') +
     line('Interest', 'interest') +
-    (type === 'gift' ? '<b>Email consent:</b> yes\n' : '') +
+    (type === 'gift' ? '<b>Test-call consent (incl. AI):</b> yes\n<b>Email consent:</b> yes\n' : '') +
     line('Page', 'page') +
     (utm ? `<b>UTM:</b> ${utm}\n` : '');
 

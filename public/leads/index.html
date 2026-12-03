@@ -159,10 +159,10 @@
       <div class="rv">
         <div class="eyebrow">Free for local businesses</div>
         <h2>How does your business <span class="serif">answer a new customer?</span></h2>
-        <p class="lead" style="margin-top:1.2rem">Order a free Missed-Call Check. We call your business at different times and send a request through your website form, just like a new customer would. In 2 business days you get a one-page report by email: what happened, 3 fixes, and ready-to-use texts. Free re-test in 30 days.</p>
+        <p class="lead" style="margin-top:1.2rem">Order a free Missed-Call Check. We call your business at different times, including after hours, and send your website form a request. Each call introduces itself as your test. In 2 business days you get a one-page PDF report by email: what happened, 3 fixes, and ready-to-use texts. Free re-test in 30 days.</p>
         <div class="gift-visual" style="margin-top:2rem" aria-label="Example of a Missed-Call Check report">
-          <span class="tag">Sample report</span>
-          <h4>What a new customer saw</h4>
+          <span class="tag">Sample PDF report</span>
+          <h4>What happened when we called</h4>
           <ul class="rep">
             <li><span>Call · weekday, 10:15</span><b class="bad">Voicemail</b></li>
             <li><span>Call · weekday, 18:40</span><b class="bad">No answer</b></li>
@@ -177,7 +177,7 @@
       <form class="form rv" data-lead="gift" data-ok="Thanks! We'll run your check and email the report within 2 business days. Tanya may text you first to confirm the best times to call." novalidate>
         <div class="field"><span>Your name</span><input type="text" name="name" autocomplete="name"></div>
         <div class="field"><span>Business name</span><input type="text" name="business" autocomplete="organization"></div>
-        <div class="field"><span>Business phone we should test</span><input type="tel" name="phone" autocomplete="tel"></div>
+        <div class="field"><span>Business phone we should test</span><input type="tel" name="phone" autocomplete="tel" required></div>
         <div class="field"><span>Website (if you have one)</span><input type="text" name="website" inputmode="url"></div>
         <div class="field"><span>Email for the report</span><input type="email" name="email" autocomplete="email" required></div>
         <fieldset class="field" style="border:0">
@@ -189,6 +189,7 @@
           </div>
         </fieldset>
         <div class="field"><span>Average job value, roughly (optional)</span><input type="text" name="job_value" inputmode="numeric" placeholder="$"></div>
+        <label class="consent"><input type="checkbox" name="call_consent" value="yes">I agree that Craft Lions may call the number above, including with automated (AI) calls, to run my free Missed-Call Check.</label>
         <label class="consent"><input type="checkbox" name="consent" value="yes">Yes, email me the report and follow-up emails from Craft Lions. I can unsubscribe at any time.</label>
         <div class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn-blue" type="submit">Get my free check</button>
