@@ -8,6 +8,12 @@
     { "source": "/origin/", "destination": "/origin/index.html" },
     { "source": "/origin/kit", "destination": "/origin/kit/index.html" },
     { "source": "/origin/kit/", "destination": "/origin/kit/index.html" },
+    { "source": "/leads", "destination": "/leads/index.html" },
+    { "source": "/leads/", "destination": "/leads/index.html" },
+    { "source": "/leads/system", "destination": "/leads/system/index.html" },
+    { "source": "/leads/system/", "destination": "/leads/system/index.html" },
+    { "source": "/leads/privacy", "destination": "/leads/privacy/index.html" },
+    { "source": "/leads/privacy/", "destination": "/leads/privacy/index.html" },
     { "source": "/((?!api/).*)", "destination": "/" }
   ]
 }
