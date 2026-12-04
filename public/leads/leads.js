@@ -203,14 +203,14 @@
   var ph = document.querySelector('.phone.anim');
   if (ph && ph.querySelector('[data-k=msg]') && !reduceMotion) {
     var ex = [
-      ['JM', 'Jordan M.', 'Our water heater is leaking. Can someone come today?', 'Water heater leak · Langford'],
+      ['JM', 'Jordan M.', 'Our water heater is leaking. Can someone come today?', 'Water heater leak · Victoria'],
       ['PS', 'Priya S.', 'My brakes are grinding. Can you look at the car this week?', 'Brake check · Colwood'],
-      ['EL', 'Emma L.', 'Do you have a spot for a cut and colour on Saturday?', 'Cut and colour · Victoria'],
-      ['MT', 'Mark T.', 'Can I get a quote for a move-out clean on the 30th?', 'Move-out clean · Langford'],
+      ['EL', 'Emma L.', 'Do you have a spot for a cut and colour on Saturday?', 'Cut and colour · Oak Bay'],
+      ['MT', 'Mark T.', 'Can I get a quote for a move-out clean on the 30th?', 'Move-out clean · Esquimalt'],
       ['DK', 'Dana K.', 'Is there a physio appointment free this week? My back is sore.', 'New patient · Saanich']
     ];
     var k = 0;
-    var set = function (sel, val) { var el = ph.querySelector('[data-k=' + sel + ']'); if (el) el.textContent = val; };
+    var set = function (sel, val) { ph.querySelectorAll('[data-k=' + sel + ']').forEach(function (el) { el.textContent = val; }); };
     setInterval(function () {
       if (document.hidden) return;
       k = (k + 1) % ex.length;
