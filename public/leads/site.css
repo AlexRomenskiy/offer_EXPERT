@@ -287,7 +287,7 @@ h2 .ln{font-weight:500}
 .team figcaption{position:absolute;left:.5rem;right:.5rem;bottom:.5rem;padding:.45rem .65rem;border-radius:.8rem;color:#fff;background:rgba(2,15,45,.45);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);font-size:.72rem;line-height:1.35;text-align:left}
 .team figcaption b{display:block;font-size:.82rem;font-weight:600}
 .team figcaption span{color:rgba(255,255,255,.72)}
-.cal{background:#fff;color:var(--ink-2);border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.7);box-shadow:0 24px 60px -24px rgba(15,23,42,.28),0 8px 24px rgba(15,23,42,.05);display:flex;flex-direction:column}
+.cal{scroll-margin-top:6rem;background:#fff;color:var(--ink-2);border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.7);box-shadow:0 24px 60px -24px rgba(15,23,42,.28),0 8px 24px rgba(15,23,42,.05);display:flex;flex-direction:column}
 .cal-head{display:flex;align-items:center;gap:.75rem;padding:.8rem 1.1rem;border-bottom:1px solid var(--hair)}
 .cal-head img{width:2.3rem;height:2.3rem;border-radius:50%;object-fit:cover}
 .cal-head b{display:block;font-size:.92rem;font-weight:600;line-height:1.3;color:var(--ink)}
@@ -326,7 +326,8 @@ h2 .ln{font-weight:500}
 /* floating video widget (left) */
 .vw{position:fixed;z-index:45;left:1rem;bottom:5.2rem;transition:transform .5s var(--ease),opacity .7s ease;opacity:0;pointer-events:none}
 .vw.ready{opacity:1;pointer-events:auto}
-.vw.hidden,.vw.away{transform:translateX(calc(-100% - 2.5rem));pointer-events:none}
+.vw.hidden,.vw.away,.vw.early{transform:translateX(calc(-100% - 2.5rem));pointer-events:none}
+.vw.gone,.vw-handle.gone{display:none!important}
 .vw-card{position:relative;width:112px;height:199px;border-radius:1rem;overflow:hidden;cursor:pointer;background:var(--navy);border:1px solid rgba(255,255,255,.6);box-shadow:0 18px 50px rgba(2,15,45,.3),0 6px 18px rgba(2,15,45,.12);transition:width .5s var(--ease),height .5s var(--ease);background-size:cover;background-position:center top}
 .vw.big .vw-card{width:200px;height:356px}
 .vw video{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -348,6 +349,11 @@ h2 .ln{font-weight:500}
 .vw-handle{position:fixed;z-index:45;left:0;bottom:7rem;width:2.1rem;height:3.4rem;border-radius:0 .9rem .9rem 0;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(23,90,232,.4);transform:translateX(-110%);transition:transform .5s var(--ease)}
 .vw-handle svg{width:16px;height:16px}
 .vw.hidden + .vw-handle{transform:none}
+.vw.early + .vw-handle,.vw.away + .vw-handle{transform:translateX(-110%)}
+/* phones: a small circle until tapped */
+.vw:not(.big) .vw-card{width:76px;height:76px;border-radius:50%}
+.vw:not(.big) .vw-cap,.vw:not(.big) .vw-hide{display:none}
+@media (min-width:768px){.vw:not(.big) .vw-card{width:112px;height:199px;border-radius:1rem}.vw:not(.big) .vw-cap,.vw:not(.big) .vw-hide{display:block}.vw:not(.big) .vw-hide{display:grid}}
 
 /* ---------- page 2: growth system ---------- */
 /* hero: four photos with two floating status chips */
