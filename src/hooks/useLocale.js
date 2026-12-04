@@ -20,21 +20,23 @@ export function useLocale() {
  *   localePath('/anything', 'ua') → '/anything'
  */
 export function localePath(path, locale) {
-  if (locale !== 'en') return path;
+  if (locale !== 'en') return path === '/' ? '/experts' : path;
   if (path === '/') return '/en';
   return `/en${path}`;
 }
 
 /**
  * For the language switcher — returns the URL of the same content in the
- * opposite locale. e.g., on `/en` returns `/`; on `/` returns `/en`.
+ * opposite locale. e.g., on `/en` returns `/experts`; on `/experts` returns `/en`.
+ * (The UA courses home moved from `/` to `/experts` in Dec 2026; `/` is now the
+ * static Growth System page.)
  * Legal routes are EN-stubbed too (`/en/privacy` would link back to `/privacy`).
  */
 export function oppositeLocaleUrl(pathname, currentLocale) {
   if (currentLocale === 'en') {
-    if (pathname === '/en') return '/';
-    return pathname.replace(/^\/en/, '') || '/';
+    if (pathname === '/en') return '/experts';
+    return pathname.replace(/^\/en/, '') || '/experts';
   }
-  if (pathname === '/') return '/en';
+  if (pathname === '/experts' || pathname === '/') return '/en';
   return `/en${pathname}`;
 }

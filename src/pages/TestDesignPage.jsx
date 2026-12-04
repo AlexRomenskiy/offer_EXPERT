@@ -62,7 +62,7 @@ function Hero() {
 
         {/* top bar */}
         <div className="relative z-10 flex items-center justify-between px-6 md:px-8 lg:px-12 pt-6">
-          <a href="/" className="flex items-center gap-2.5">
+          <a href="/experts" className="flex items-center gap-2.5">
             <img src="/logo/mark-on-light.png" alt="CRAFT LIONS" className="w-9 h-9 sm:w-10 sm:h-10 object-contain" />
             <span className="text-[15px] sm:text-[16px] font-semibold tracking-[0.01em]">
               <span className="text-white">CRAFT</span>

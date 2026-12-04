@@ -10,11 +10,10 @@
     <meta name="description" content="Перетворюю твою експертизу на систему продажу: ловить ліди, веде до оплати, видає продукт. Без вигорання, без хаосу в DM. Розбір — безкоштовно." />
     <meta name="author" content="CRAFT LIONS · Олександр Роменський" />
 
-    <!-- ===================== Canonical + hreflang (root = UA, /en = EN) ===================== -->
-    <link rel="canonical" href="https://www.craftlions.ca/" />
-    <link rel="alternate" hreflang="uk" href="https://www.craftlions.ca/" />
-    <link rel="alternate" hreflang="en" href="https://www.craftlions.ca/en" />
-    <link rel="alternate" hreflang="x-default" href="https://www.craftlions.ca/" />
+    <!-- ===================== Hidden page =====================
+         Since Dec 2026 craftlions.ca/ is the static Growth System page (public/index.html).
+         This React app (old courses home, now at /experts, plus /en and the legal pages)
+         stays online but hidden: no links from the new site, noindex. -->
 
     <!-- ===================== Favicon (uses existing brand mark) ===================== -->
     <link rel="icon" type="image/svg+xml" href="/logo/mark-on-light.svg" />
@@ -26,7 +25,7 @@
     <meta property="og:locale" content="uk_UA" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content="CRAFT LIONS" />
-    <meta property="og:url" content="https://www.craftlions.ca/" />
+    <meta property="og:url" content="https://www.craftlions.ca/experts" />
     <meta property="og:title" content="CRAFT LIONS · Система продажу для експертів" />
     <meta property="og:description" content="Перетворюю твою експертизу на систему продажу: ловить ліди, веде до оплати, видає продукт. Без вигорання, без хаосу в DM." />
     <meta property="og:image" content="https://www.craftlions.ca/og-cover.png" />
@@ -41,7 +40,7 @@
     <meta name="twitter:image" content="https://www.craftlions.ca/og-cover.png" />
 
     <!-- ===================== Robots ===================== -->
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content="noindex, nofollow" />
 
     <!-- ===================== Search Console verification ===================== -->
     <meta name="google-site-verification" content="vSZKCb1MKk3QSYoiv1R_Py3fpXwlZ-DeixQ_DIabdbc" />

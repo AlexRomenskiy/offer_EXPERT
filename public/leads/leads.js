@@ -216,7 +216,7 @@
       ['PS', 'Priya S.', 'My brakes are grinding. Can you look at the car this week?', 'Brake check'],
       ['EL', 'Emma L.', 'Do you have a spot for a cut and colour on Saturday?', 'Cut and colour'],
       ['MT', 'Mark T.', 'Can I get a quote for a move-out clean on the 30th?', 'Move-out clean'],
-      ['DK', 'Dana K.', 'Is there a physio appointment free this week? My back is sore.', 'New patient']
+      ['DK', 'Dana K.', 'Our furnace stopped working. Can someone come tomorrow?', 'Furnace repair']
     ];
     var k = 0;
     var set = function (sel, val) { ph.querySelectorAll('[data-k=' + sel + ']').forEach(function (el) { el.textContent = val; }); };
