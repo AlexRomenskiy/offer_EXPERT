@@ -129,8 +129,12 @@
     }
   }
 
-  // Floating video widget with Tetiana (same idea as the UA homepage widget)
+  // Floating video widget with Tetiana (same idea as the UA homepage widget).
+  // Off until her video exists: switch it on with data-on="1" on the .vw element.
+  // When on, it appears only after the visitor scrolls past the first screen (so it never covers
+  // the main button), steps aside over the booking block, and is a small circle on phones.
   var vw = document.querySelector('.vw');
+  if (vw && vw.getAttribute('data-on') !== '1') { vw.parentNode.removeChild(vw); vw = null; }
   if (vw && vw.getAttribute('data-src')) {
     vw.innerHTML =
       '<div class="vw-card" role="button" tabindex="0" aria-label="Play the video from Tetiana with sound">' +
@@ -152,8 +156,9 @@
     vw.querySelector('.vw-cap').textContent = vw.getAttribute('data-cap') || '';
     vw.classList.add('muted');
     if (vw.getAttribute('data-poster')) card.style.backgroundImage = 'url(' + vw.getAttribute('data-poster') + ')';
-    // Until the video file exists, the widget shows Tetiana's photo and leads to the booking block.
-    var noVideo = function () { vw.classList.add('novideo'); card.setAttribute('aria-label', 'Book a 15-minute call with Tetiana'); };
+    // If the video file fails to load, hide the widget completely: no Play button without a video.
+    var noVideo = function () { vw.classList.add('gone'); handle.classList.add('gone'); };
+    if ('IntersectionObserver' in window && document.querySelector('.hero')) vw.classList.add('early');
     v.addEventListener('error', noVideo);
     v.src = vw.getAttribute('data-src');
     setTimeout(function () { vw.classList.add('ready'); }, 2000);
@@ -193,7 +198,11 @@
     var heroOut = false, ctaIn = false;
     var upd = function () {
       if (sticky) sticky.classList.toggle('show', heroOut && !ctaIn);
-      if (vw) { vw.classList.toggle('away', ctaIn); if (ctaIn && small && vw.classList.contains('big')) small(); }
+      if (vw) {
+        vw.classList.toggle('early', !heroOut);
+        vw.classList.toggle('away', ctaIn);
+        if ((ctaIn || !heroOut) && small && vw.classList.contains('big')) small();
+      }
     };
     new IntersectionObserver(function (es) { heroOut = !es[0].isIntersecting; upd(); }).observe(hero);
     if (cta) new IntersectionObserver(function (es) { ctaIn = es[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(cta);
@@ -203,14 +212,14 @@
   var ph = document.querySelector('.phone.anim');
   if (ph && ph.querySelector('[data-k=msg]') && !reduceMotion) {
     var ex = [
-      ['JM', 'Jordan M.', 'Our water heater is leaking. Can someone come today?', 'Water heater leak · Langford'],
-      ['PS', 'Priya S.', 'My brakes are grinding. Can you look at the car this week?', 'Brake check · Colwood'],
-      ['EL', 'Emma L.', 'Do you have a spot for a cut and colour on Saturday?', 'Cut and colour · Victoria'],
-      ['MT', 'Mark T.', 'Can I get a quote for a move-out clean on the 30th?', 'Move-out clean · Langford'],
-      ['DK', 'Dana K.', 'Is there a physio appointment free this week? My back is sore.', 'New patient · Saanich']
+      ['JM', 'Jordan M.', 'Our water heater is leaking. Can someone come today?', 'Water heater leak'],
+      ['PS', 'Priya S.', 'My brakes are grinding. Can you look at the car this week?', 'Brake check'],
+      ['EL', 'Emma L.', 'Do you have a spot for a cut and colour on Saturday?', 'Cut and colour'],
+      ['MT', 'Mark T.', 'Can I get a quote for a move-out clean on the 30th?', 'Move-out clean'],
+      ['DK', 'Dana K.', 'Our furnace stopped working. Can someone come tomorrow?', 'Furnace repair']
     ];
     var k = 0;
-    var set = function (sel, val) { var el = ph.querySelector('[data-k=' + sel + ']'); if (el) el.textContent = val; };
+    var set = function (sel, val) { ph.querySelectorAll('[data-k=' + sel + ']').forEach(function (el) { el.textContent = val; }); };
     setInterval(function () {
       if (document.hidden) return;
       k = (k + 1) % ex.length;

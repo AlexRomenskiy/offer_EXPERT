@@ -117,7 +117,7 @@ export default function UBrandHero() {
 
         {/* Top bar — Craft Lions lockup (matches main page), no nav */}
         <div className="relative z-10 flex items-center justify-between px-6 md:px-8 lg:px-12 pt-6">
-          <a href="/" className="flex items-center gap-2.5">
+          <a href="/experts" className="flex items-center gap-2.5">
             <img
               src="/logo/mark-on-light.png"
               alt="CRAFT LIONS"
