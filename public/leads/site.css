@@ -645,4 +645,19 @@ h2 .ln{font-weight:500}
 @media (min-width:1280px){
   .hero h1{font-size:4rem}
 }
+/* Phones and small tablets: cards as a plain list, one Book button at a time, calendar first */
+@media (max-width:767px){
+  .mtrack{flex-direction:column;gap:1rem;overflow:visible;scroll-snap-type:none;margin-inline:0;padding-inline:0}
+  .mcard{flex:none}
+  .mods{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;overflow:visible;margin-inline:0;padding:0}
+  .mod{flex:none}
+  .mdots{display:none}
+}
+@media (min-width:640px) and (max-width:767px){
+  .mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1023px){
+  .top .btn-top{display:none}
+  .cal-agenda{order:3;border-bottom:0;border-top:1px solid var(--hair)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.hbg video,.hbg-stars{display:none}}
