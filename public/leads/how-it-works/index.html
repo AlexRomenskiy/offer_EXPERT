@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How it works · Never Miss a Lead | Craft Lions</title>
+<meta name="description" content="A one-minute walkthrough of Never Miss a Lead: a missed call gets a text from your business, and every lead lands in one list.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#eef4fa">
+<link rel="icon" type="image/svg+xml" href="/logo/mark-on-light.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&family=Playfair+Display:ital,wght@1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#020f2d;--blue:#175ae8;--sky:#60a5fa;--ink:#020617;--ink2:#0f172a;--text:#475569;--muted:#64748b;--hair:#e2e8f0;
+  --ok:#0f9f6e;--red:#e5484d;
+  --sans:'Manrope',system-ui,-apple-system,sans-serif;--serif:'Playfair Display',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --grad:linear-gradient(135deg,#020f2d 0%,#175ae8 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#eef4fa;color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body.capture{background:#eef4fa;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* page around the video (web mode) */
+.page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.fit{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 28px 80px rgba(148,163,184,.25),0 8px 24px rgba(15,23,42,.08)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:14px}
+.ctrl button,.ctrl a{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--hair);color:var(--ink2);font-weight:600}
+.ctrl .main{background:var(--grad);color:#fff;border:0}
+body.capture .page{padding:0;display:block;min-height:0}
+body.capture .fit{border-radius:0;box-shadow:none}
+body.capture .ctrl{display:none}
+
+/* the stage: fixed pixel size, scaled to fit */
+.stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:linear-gradient(160deg,#e3ecf5 0%,#eef4fa 45%,#f4f8fb 100%);color:var(--text)}
+.stage.v{width:720px;height:1280px}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(23,90,232,.13) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at 75% 40%,#000 0%,transparent 62%);mask-image:radial-gradient(ellipse at 75% 40%,#000 0%,transparent 62%)}
+.glow{position:absolute;width:760px;height:760px;left:560px;top:-40px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.30),rgba(96,165,250,0) 62%)}
+.v .dots{-webkit-mask-image:radial-gradient(ellipse at 50% 58%,#000 0%,transparent 62%);mask-image:radial-gradient(ellipse at 50% 58%,#000 0%,transparent 62%)}
+.v .glow{left:-20px;top:360px}
+
+.brand{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+.brand img{width:36px;height:36px}
+.brand i{font-style:normal;color:var(--blue);margin-left:.15em}
+.kicker{position:absolute;left:64px;top:150px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.stepno{position:absolute;left:64px;top:212px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.14em;color:var(--blue)}
+.caps{position:absolute;left:64px;top:244px;width:510px;height:250px}
+.cap{position:absolute;left:0;top:0;width:100%;font-size:40px;line-height:1.14;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.cap em{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--blue);letter-spacing:-.01em}
+.cap small{display:block;margin-top:18px;font-size:17px;line-height:1.5;font-weight:500;letter-spacing:0;color:var(--text)}
+.prog{position:absolute;left:64px;top:528px;width:420px;display:flex;gap:6px}
+.prog i{flex:1;height:4px;border-radius:2px;background:rgba(2,15,45,.10);overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:var(--blue);border-radius:2px}
+.url{position:absolute;left:64px;top:600px;font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.note{position:absolute;left:64px;top:640px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+.v .brand{left:50px;top:56px}
+.v .kicker{left:auto;right:50px;top:68px}
+.v .stepno{left:50px;top:166px}
+.v .caps{left:50px;top:200px;width:620px;height:250px}
+.v .cap{font-size:44px}
+.v .prog{left:50px;top:1112px;width:620px}
+.v .url{left:auto;right:50px;top:1176px}
+.v .note{left:50px;top:1178px}
+
+/* phones */
+.phones{position:absolute;left:640px;top:52px;width:596px;height:600px}
+.v .phones{left:62px;top:470px}
+.pcol{position:absolute;top:0;width:280px;height:600px}
+.c1{left:0}.c2{left:316px}
+.plabel{position:absolute;left:0;right:0;top:566px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.plabel b{font-weight:500;color:var(--ink2)}
+.pwrap{position:absolute;left:0;top:0;width:280px;height:548px}
+.phone{position:absolute;inset:0;border-radius:40px;padding:10px;background:linear-gradient(160deg,rgba(40,54,88,.95),rgba(10,21,51,.98));box-shadow:0 40px 80px -30px rgba(2,15,45,.55),0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.12)}
+.screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#f4f6fb;color:var(--ink2)}
+.island{position:absolute;top:9px;left:91px;width:78px;height:22px;border-radius:12px;background:#000;z-index:20}
+.layer{position:absolute;inset:0}
+.sbar{position:absolute;left:0;right:0;top:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 28px;font-size:12px;font-weight:700;z-index:5}
+.sbar .ic{display:flex;gap:4px;align-items:center}
+.sbar .bat{width:20px;height:10px;border-radius:3px;border:1.5px solid currentColor;position:relative;opacity:.9}
+.sbar .bat:after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:12px;border-radius:1px;background:currentColor}
+.sbar .sig{display:flex;gap:1.5px;align-items:flex-end;height:10px}
+.sbar .sig i{width:3px;background:currentColor;border-radius:1px}
+.light{color:#fff}
+
+/* customer: home + call */
+.home{background:linear-gradient(170deg,#c9dcf3 0%,#e9f1fb 100%)}
+.home .big{position:absolute;left:0;right:0;top:92px;text-align:center;font-size:64px;font-weight:300;letter-spacing:-.02em;color:#0b1f4d}
+.call{background:linear-gradient(175deg,#1b2b52 0%,#0a1533 100%);color:#fff;text-align:center}
+.call .st{position:absolute;left:0;right:0;top:70px;font-size:13px;color:rgba(255,255,255,.7)}
+.call .st span{position:absolute;left:0;right:0}
+.call .st .no{color:#ff8a8d;font-weight:600}
+.call .nm{position:absolute;left:0;right:0;top:94px;font-size:24px;font-weight:600;letter-spacing:-.01em}
+.call .av{position:absolute;left:80px;top:178px;width:100px;height:100px}
+.call .av .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(96,165,250,.8)}
+.call .av .face{position:absolute;inset:0;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:30px;font-weight:700;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.call .btns{position:absolute;left:0;right:0;bottom:56px;display:flex;justify-content:center}
+.call .end{width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.call .end svg{width:26px;height:26px;transform:rotate(135deg)}
+
+/* chat screens */
+.hdr{position:absolute;left:0;right:0;top:0;height:86px;padding:42px 14px 0;background:#fff;border-bottom:1px solid var(--hair);display:flex;align-items:center;gap:9px;z-index:4}
+.hdr .av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+.hdr .who b{display:block;font-size:12.5px;font-weight:700;line-height:1.2;color:var(--ink2)}
+.hdr .who span{font-size:10px;color:var(--muted)}
+.hdr .back{flex:none;width:16px;height:16px;color:var(--blue)}
+.hdr .callbtn{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;background:#e8efff;color:var(--blue);display:grid;place-items:center}
+.hdr .callbtn svg{width:15px;height:15px}
+.chat{position:absolute;left:0;right:0;top:86px;bottom:0;padding:12px 11px;display:flex;flex-direction:column;gap:7px;font-size:11.5px;line-height:1.42}
+.sys{align-self:center;font-family:var(--mono);font-size:9px;color:var(--muted);display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--hair);border-radius:999px;padding:3px 9px}
+.sys svg{width:10px;height:10px;color:var(--red)}
+.msg{max-width:84%;padding:8px 11px;border-radius:15px}
+.msg.out{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.msg.in{align-self:flex-start;background:#fff;border:1px solid var(--hair);border-bottom-left-radius:4px;color:var(--ink2)}
+.meta{font-family:var(--mono);font-size:8.6px;color:var(--blue);letter-spacing:.01em;margin-top:-3px}
+.meta.r{align-self:flex-end}.meta.l{align-self:flex-start}
+.tok{font-weight:700}
+.compose{position:absolute;left:0;right:0;bottom:0;height:62px;padding:10px 10px 16px;background:#fff;border-top:1px solid var(--hair);display:flex;gap:8px;align-items:center}
+.compose .inp{flex:1;min-height:34px;border-radius:17px;border:1px solid var(--hair);padding:7px 12px;font-size:10.5px;line-height:1.35;color:var(--ink2);background:#f8fafc;position:relative;overflow:hidden;white-space:nowrap}
+.compose .inp .ph{position:absolute;left:12px;top:9px;color:var(--muted)}
+.compose .inp .typed{display:inline}
+.compose .caret{display:inline-block;width:1.5px;height:12px;background:var(--blue);vertical-align:-2px;margin-left:1px}
+.compose .send{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.compose .send svg{width:15px;height:15px}
+.typing-wrap{display:block;direction:rtl;text-align:left;overflow:hidden}
+.typing-wrap span{direction:ltr;unicode-bidi:bidi-override}
+
+/* owner: lock screen */
+.lock{background:radial-gradient(120% 70% at 30% 0%,#2a5fc9 0%,rgba(42,95,201,0) 60%),linear-gradient(170deg,#0b1f4d 0%,#123a8f 100%);color:#fff}
+.lock .date{position:absolute;left:0;right:0;top:56px;text-align:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.8)}
+.lock .big{position:absolute;left:0;right:0;top:70px;text-align:center;font-size:62px;font-weight:300;letter-spacing:-.02em}
+.notes{position:absolute;left:10px;right:10px;top:170px;height:340px}
+.nt{position:absolute;left:0;right:0;top:0;border-radius:16px;padding:9px 11px;background:rgba(255,255,255,.9);color:var(--ink2);font-size:10.5px;line-height:1.38;box-shadow:0 10px 30px rgba(2,15,45,.28)}
+.nt .t{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.nt .t .ic{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center}
+.nt .t .ic svg{width:12px;height:12px}
+.nt .t b{font-size:10.5px;font-weight:700}
+.nt .t .tm{margin-left:auto;font-size:9px;color:var(--muted)}
+.nt .bd{position:relative}
+.nt.hot{box-shadow:0 0 0 2px rgba(96,165,250,.9),0 10px 30px rgba(2,15,45,.35)}
+.ic.green{background:#16a34a;color:#fff}
+.ic.app{background:var(--navy);color:#fff}
+.ic.app img{width:15px;height:15px}
+
+/* owner: lead app */
+.app{background:#f4f6fb}
+.app .top{position:absolute;left:0;right:0;top:0;height:122px;padding:42px 14px 0;background:#fff;border-bottom:1px solid var(--hair)}
+.app .top h4{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.app .top p{font-size:10px;color:var(--muted);margin-top:1px}
+.chips{display:flex;gap:6px;margin-top:9px}
+.chips span{font-size:9.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--hair);color:var(--text)}
+.chips span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.list{position:absolute;left:10px;right:10px;top:132px;height:390px}
+.row{position:absolute;left:0;right:0;top:0;height:64px;border-radius:14px;background:#fff;border:1px solid var(--hair);padding:9px 10px;display:flex;gap:9px;align-items:center;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.row .ri{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.row .ri svg{width:15px;height:15px}
+.row .ri.call{background:#fdecec;color:var(--red)}
+.row .ri.web{background:#e8efff;color:var(--blue)}
+.row .ri.brandic svg{width:30px;height:30px}
+.row .mid{flex:1;min-width:0}
+.row .mid .src{font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.row .mid b{display:block;font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.25}
+.row .mid .pv{position:relative;height:15px;font-size:10px;color:var(--text)}
+.row .mid .pv span{position:absolute;left:0;right:0;top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rt{flex:none;display:grid;justify-items:end;height:40px}
+.row .rt>*{grid-area:1/1}
+.row .rt .tm{align-self:start;font-size:9px;color:var(--muted)}
+.chip{align-self:end;font-size:8.6px;font-weight:700;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.chip.new{background:#e8efff;color:var(--blue)}
+.chip.rep{background:#e3f6ee;color:var(--ok)}
+.chip.fu{background:#fff2dc;color:#b45309}
+.toast{position:absolute;left:12px;right:12px;bottom:18px;border-radius:14px;background:var(--navy);color:#fff;padding:10px 12px;font-size:10px;line-height:1.4;display:flex;gap:8px;align-items:center;box-shadow:0 12px 30px rgba(2,15,45,.35)}
+.toast svg{flex:none;width:16px;height:16px;color:var(--sky)}
+.convo{background:#f4f6fb;z-index:8}
+.tap{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(23,90,232,.22);border:2px solid rgba(23,90,232,.65);z-index:30}
+
+/* lead sources (step 7) */
+.sources{position:absolute;left:0;top:40px;width:280px;height:470px}
+.scard{position:absolute;left:0;right:0;height:132px;border-radius:20px;background:rgba(255,255,255,.92);border:1px solid #fff;box-shadow:0 20px 50px -18px rgba(2,15,45,.35);padding:16px 16px;color:var(--ink2)}
+.scard .h{display:flex;align-items:center;gap:10px}
+.scard .h svg{width:34px;height:34px;flex:none}
+.scard .h .wb{width:34px;height:34px;border-radius:10px;background:#e8efff;color:var(--blue);display:grid;place-items:center}
+.scard .h .wb svg{width:18px;height:18px}
+.scard .h b{display:block;font-size:13px;font-weight:700}
+.scard .h span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.scard p{margin-top:12px;font-size:13px;line-height:1.4;padding:9px 12px;border-radius:13px;background:#f1f5fb;border:1px solid var(--hair)}
+.s1{top:0}.s2{top:158px}.s3{top:316px}
+
+/* end card */
+.endcard{position:absolute;inset:0;background:var(--grad);color:#fff;z-index:50;overflow:hidden}
+.endcard .dots2{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 0%,transparent 65%);mask-image:radial-gradient(ellipse at 70% 30%,#000 0%,transparent 65%)}
+.endcard .in{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 60px}
+.endcard .lg{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;letter-spacing:.01em}
+.endcard .lg img{width:40px;height:40px;border-radius:8px}
+.endcard .lg i{font-style:normal;color:var(--sky);margin-left:.15em}
+.endcard .k{margin-top:34px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.endcard h3{margin-top:14px;font-size:52px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.endcard h3 em{display:block;font-family:var(--serif);font-style:italic;font-weight:500;color:#bcd6ff}
+.endcard .sub{margin-top:22px;font-size:18px;color:rgba(255,255,255,.82)}
+.endcard .cta{margin-top:30px;display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.endcard .cta span{height:46px;display:inline-flex;align-items:center;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px}
+.endcard .cta .a{background:#fff;color:var(--navy)}
+.endcard .cta .b{border:1px solid rgba(255,255,255,.4)}
+.v .endcard h3{font-size:58px}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="fit" id="fit">
+<div class="stage" id="stage" aria-label="Animated walkthrough of Never Miss a Lead">
+  <div class="dots"></div><div class="glow"></div>
+
+  <div class="brand"><img src="/logo/mark-on-light.png" alt=""><span>CRAFT<i>LIONS</i></span></div>
+  <div class="kicker">Never Miss a Lead · How it works</div>
+  <div class="stepno" data-in="2.5" data-out="51" data-anim="fade"><span id="stepno">STEP 1 / 7</span></div>
+
+  <div class="caps">
+    <h2 class="cap" data-in="-1" data-out="2.5" data-anim="up"><em>Never Miss a Lead.</em><br>Here is how it works.<small>One missed call, start to finish, in under a minute.</small></h2>
+    <h2 class="cap" data-in="2.65" data-out="9" data-anim="up">A call comes in. You're busy on a job and <em>can't pick up.</em></h2>
+    <h2 class="cap" data-in="9.15" data-out="15.5" data-anim="up">10 seconds later, the caller gets <em>a text from your business.</em></h2>
+    <h2 class="cap" data-in="15.65" data-out="21.5" data-anim="up">They reply with <em>what they need.</em><small>You get an alert right away.</small></h2>
+    <h2 class="cap" data-in="21.65" data-out="28" data-anim="up">The lead is <em>waiting in your list.</em><small>Missed call, number and message, in one place.</small></h2>
+    <h2 class="cap" data-in="28.15" data-out="37" data-anim="up">Open it, see the whole chat and <em>reply.</em> Or call back.</h2>
+    <h2 class="cap" data-in="37.15" data-out="44" data-anim="up">No reply from someone? <em>One friendly follow-up</em> goes out on its own.</h2>
+    <h2 class="cap" data-in="44.15" data-out="51" data-anim="up">Facebook, Instagram and your website form land in <em>the same list.</em></h2>
+  </div>
+
+  <div class="prog" id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="url">craftlions.ca/leads</div>
+  <div class="note">Example · names and numbers are made up</div>
+
+  <div class="phones">
+    <!-- customer side -->
+    <div class="pcol c1">
+      <div class="pwrap" data-in="-1" data-out="44" data-anim="fade">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+
+          <div class="layer home" data-in="-1" data-out="2.7" data-anim="fade" data-dur=".4">
+            <div class="sbar"><span>9:41</span><span class="ic"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"></span></span></div>
+            <div class="big">9:41</div>
+          </div>
+
+          <div class="layer call" data-in="2.7" data-out="8.8" data-anim="fade" data-dur=".4">
+            <div class="sbar light"><span>9:41</span><span class="ic"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"></span></span></div>
+            <div class="st"><span data-in="-1" data-out="7" data-anim="fade" data-dur=".3">calling…</span><span class="no" data-in="7" data-anim="fade" data-dur=".3">No answer</span></div>
+            <div class="nm">Your Business</div>
+            <div class="av">
+              <div class="ring" data-ring="2.7,7,0"></div>
+              <div class="ring" data-ring="2.7,7,.5"></div>
+              <div class="face">YB</div>
+            </div>
+            <div class="btns"><div class="end"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div></div>
+          </div>
+
+          <div class="layer" data-in="8.8" data-out="37.2" data-anim="fade" data-dur=".4">
+            <div class="sbar"><span>9:41</span><span class="ic"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"></span></span></div>
+            <div class="hdr"><div class="av">YB</div><div class="who"><b>Your Business</b><span>Text message</span></div></div>
+            <div class="chat">
+              <div class="sys" data-in="9.3" data-anim="pop">Today 9:41 AM</div>
+              <div class="msg in" data-in="10" data-anim="pop">Hi, it's <span class="tok">Your Business</span>. Sorry we missed your call! How can we help? Reply STOP to opt out.</div>
+              <div class="meta l" data-in="10.5" data-anim="fade">Sent automatically · 10 sec after the call</div>
+              <div class="msg out" data-in="16.6" data-anim="pop">Hi, it's Jordan. Our water heater is leaking. Can someone come today?</div>
+              <div class="msg in" data-in="33.6" data-anim="pop">Hi Jordan, I can come by at 2 pm today. Does that work?</div>
+              <div class="msg out" data-in="34.8" data-anim="pop">Yes, perfect. Thank you!</div>
+            </div>
+          </div>
+
+          <div class="layer" data-in="37.2" data-anim="fade" data-dur=".4">
+            <div class="sbar"><span>4:12</span><span class="ic"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"></span></span></div>
+            <div class="hdr"><div class="av">YB</div><div class="who"><b>Your Business</b><span>Text message</span></div></div>
+            <div class="chat">
+              <div class="sys">Yesterday 4:12 PM</div>
+              <div class="msg in">Hi, it's <span class="tok">Your Business</span>. Sorry we missed your call! How can we help? Reply STOP to opt out.</div>
+              <div class="sys" data-in="38.2" data-anim="pop">Today 4:12 PM</div>
+              <div class="msg in" data-in="38.6" data-anim="pop">Hi, it's <span class="tok">Your Business</span> again. Happy to help when you have a minute. Just reply here. Reply STOP to opt out.</div>
+              <div class="meta l" data-in="39.1" data-anim="fade">Follow-up · sent automatically after 24 h</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="sources">
+        <div class="scard s1" data-in="44.5" data-anim="pop">
+          <div class="h"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.4 19v-6h2l.3-2.4h-2.3V9.1c0-.7.2-1.2 1.2-1.2h1.2V5.8c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8H9V13h2v6h2.4z" fill="#fff"/></svg><div><b>Priya S.</b><span>Facebook message</span></div></div>
+          <p>Do you do bathroom fans?</p>
+        </div>
+        <div class="scard s2" data-in="45.7" data-anim="pop">
+          <div class="h"><svg viewBox="0 0 24 24"><defs><linearGradient id="igA" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a825"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#igA)"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.6" cy="8.4" r=".9" fill="#fff"/></svg><div><b>Dana R.</b><span>Instagram message</span></div></div>
+          <p>Are you free this week?</p>
+        </div>
+        <div class="scard s3" data-in="46.9" data-anim="pop">
+          <div class="h"><span class="wb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M7 12.5h10M7 16h6"/></svg></span><div><b>Mark T.</b><span>Website form</span></div></div>
+          <p>Need a quote for a new tap.</p>
+        </div>
+      </div>
+
+      <div class="plabel" data-in="-1" data-out="37.2" data-anim="fade"><b>Your customer's phone</b></div>
+      <div class="plabel" data-in="37.2" data-out="44" data-anim="fade"><b>Another customer</b> · next day</div>
+      <div class="plabel" data-in="44.2" data-anim="fade"><b>Where leads come from</b></div>
+    </div>
+
+    <!-- owner side -->
+    <div class="pcol c2">
+      <div class="pwrap">
+        <div class="phone"><div class="screen">
+          <div class="island"></div>
+
+          <div class="layer lock" data-in="-1" data-out="22.4" data-anim="fade" data-dur=".5">
+            <div class="sbar light"><span></span><span class="ic"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"></span></span></div>
+            <div class="date">Thursday, December 4</div>
+            <div class="big">9:41</div>
+            <div class="notes" data-stack="8">
+              <div class="nt" data-in="3" data-anim="pop">
+                <div class="t"><span class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><b>Phone</b><span class="tm">now</span></div>
+                <div class="bd"><span data-in="-1" data-out="7" data-anim="fade" data-dur=".3">Incoming call · (250) 555-0143</span><span style="position:absolute;left:0;top:0" data-in="7" data-anim="fade" data-dur=".3"><b style="color:var(--red)">Missed call</b> · (250) 555-0143</span></div>
+              </div>
+              <div class="nt" data-in="10.4" data-anim="pop">
+                <div class="t"><span class="ic app"><img src="/logo/mark-on-dark.png" alt=""></span><b>Lead app</b><span class="tm">now</span></div>
+                <div class="bd">Auto-text sent to (250) 555-0143, 10 sec after the missed call.</div>
+              </div>
+              <div class="nt hot" data-in="17.4" data-anim="pop">
+                <div class="t"><span class="ic app"><img src="/logo/mark-on-dark.png" alt=""></span><b>New lead</b><span class="tm">now</span></div>
+                <div class="bd"><b>(250) 555-0143:</b> Hi, it's Jordan. Our water heater is leaking. Can someone come today?</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="layer app" data-in="22.4" data-anim="fade" data-dur=".5">
+            <div class="sbar"><span>9:42</span><span class="ic"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"></span></span></div>
+            <div class="top"><h4>Leads</h4><p>All channels · newest first</p><div class="chips"><span class="on">All</span><span>New</span><span>Replied</span><span>Follow-up</span></div></div>
+            <div class="list" data-stack="8">
+              <div class="row" data-in="22.6" data-anim="pop" data-glow="22.9,26.4">
+                <span class="ri call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+                <div class="mid"><div class="src">Missed call</div><b>(250) 555-0143</b><div class="pv"><span data-in="-1" data-out="36.2" data-anim="fade">Hi, it's Jordan. Our water heater is leaking…</span><span data-in="36.2" data-anim="fade">Yes, perfect. Thank you!</span></div></div>
+                <div class="rt"><span class="tm">9:41</span><span class="chip new" data-in="-1" data-out="36.2" data-anim="fade">New</span><span class="chip rep" data-in="36.2" data-anim="pop">Replied</span></div>
+              </div>
+              <div class="row" data-in="39" data-anim="pop" data-glow="39.2,42.4">
+                <span class="ri call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+                <div class="mid"><div class="src">Missed call</div><b>(250) 555-0178</b><div class="pv"><span>No reply in 24 h</span></div></div>
+                <div class="rt"><span class="tm">4:12</span><span class="chip fu">Follow-up sent</span></div>
+              </div>
+              <div class="row" data-in="45" data-anim="pop" data-glow="45.2,47.6">
+                <span class="ri brandic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.4 19v-6h2l.3-2.4h-2.3V9.1c0-.7.2-1.2 1.2-1.2h1.2V5.8c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8H9V13h2v6h2.4z" fill="#fff"/></svg></span>
+                <div class="mid"><div class="src">Facebook</div><b>Priya S.</b><div class="pv"><span>Do you do bathroom fans?</span></div></div>
+                <div class="rt"><span class="tm">4:20</span><span class="chip new">New</span></div>
+              </div>
+              <div class="row" data-in="46.2" data-anim="pop" data-glow="46.4,48.8">
+                <span class="ri brandic"><svg viewBox="0 0 24 24"><defs><linearGradient id="igB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a825"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#igB)"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.6" cy="8.4" r=".9" fill="#fff"/></svg></span>
+                <div class="mid"><div class="src">Instagram</div><b>Dana R.</b><div class="pv"><span>Are you free this week?</span></div></div>
+                <div class="rt"><span class="tm">4:26</span><span class="chip new">New</span></div>
+              </div>
+              <div class="row" data-in="47.4" data-anim="pop" data-glow="47.6,50">
+                <span class="ri web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M7 12.5h10M7 16h6"/></svg></span>
+                <div class="mid"><div class="src">Website form</div><b>Mark T.</b><div class="pv"><span>Need a quote for a new tap.</span></div></div>
+                <div class="rt"><span class="tm">4:31</span><span class="chip new">New</span></div>
+              </div>
+            </div>
+            <div class="toast" data-in="39.4" data-out="43.4" data-anim="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>No reply in 24 h, so a follow-up text went to (250) 555-0178.</span></div>
+
+            <div class="layer convo" data-in="29.3" data-out="36" data-anim="slide" data-dur=".55">
+              <div class="sbar"><span>9:43</span><span class="ic"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"></span></span></div>
+              <div class="hdr"><svg class="back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg><div class="av">J</div><div class="who"><b>(250) 555-0143</b><span>Missed call · text</span></div><span class="callbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span></div>
+              <div class="chat" style="bottom:62px">
+                <div class="sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Missed call · 9:41 AM</div>
+                <div class="msg out">Hi, it's <span class="tok">Your Business</span>. Sorry we missed your call! How can we help? Reply STOP to opt out.</div>
+                <div class="meta r">Sent automatically</div>
+                <div class="msg in">Hi, it's Jordan. Our water heater is leaking. Can someone come today?</div>
+                <div class="msg out" data-in="33.25" data-anim="pop">Hi Jordan, I can come by at 2 pm today. Does that work?</div>
+                <div class="msg in" data-in="35.1" data-anim="pop">Yes, perfect. Thank you!</div>
+              </div>
+              <div class="compose">
+                <div class="inp"><span class="ph" data-in="-1" data-out="30.3" data-anim="fade" data-dur=".2">Text message</span><span class="ph" data-in="33.3" data-anim="fade" data-dur=".2">Text message</span><span class="typing-wrap" data-in="30.3" data-out="33.2" data-anim="fade" data-dur=".15"><span><span class="typed" data-type="Hi Jordan, I can come by at 2 pm today. Does that work?" data-t0="30.4" data-t1="32.8"></span><span class="caret" id="caret"></span></span></span></div>
+                <span class="send"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></span>
+              </div>
+            </div>
+
+            <div class="tap" style="left:120px;top:164px" data-in="28.8" data-out="29.25" data-anim="tap" data-dur=".22"></div>
+            <div class="tap" style="left:233px;top:497px" data-in="32.95" data-out="33.4" data-anim="tap" data-dur=".22"></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="plabel"><b>Your phone</b> · lead app</div>
+    </div>
+  </div>
+
+  <div class="endcard" data-in="51" data-anim="fade" data-dur=".8">
+    <div class="dots2"></div>
+    <div class="in">
+      <div class="lg"><img src="/logo/mark-on-dark.png" alt=""><span>CRAFT<i>LIONS</i></span></div>
+      <div class="k">Never Miss a Lead</div>
+      <h3>Live in 3 business days<em>once we have your info.</em></h3>
+      <div class="sub">You keep your number. Every lead in one list.</div>
+      <div class="cta"><span class="a">craftlions.ca/leads</span><span class="b">Tetiana · 672-399-6799</span></div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="ctrl">
+  <button class="main" id="replay" type="button">↺ Replay</button>
+  <button id="pause" type="button">Pause</button>
+  <a id="flip" href="?ratio=9x16">Vertical version</a>
+  <a href="/leads/">Back to Never Miss a Lead</a>
+</div>
+</div>
+
+<script>
+(function(){
+  var P = new URLSearchParams(location.search);
+  var CAP = P.has('capture');
+  var ratio = P.get('ratio') || (innerHeight > innerWidth ? '9x16' : '16x9');
+  var V = ratio === '9x16';
+  var stage = document.getElementById('stage'), fitEl = document.getElementById('fit');
+  if (V) stage.classList.add('v');
+  if (CAP) document.body.classList.add('capture');
+  var W = V ? 720 : 1280, H = V ? 1280 : 720;
+  var DUR = 57, S = [2.5, 9, 15.5, 21.5, 28, 37, 44, 51];
+
+  var E = function(x){ return 1 - Math.pow(1 - x, 3); };
+  var C = function(x){ return x < 0 ? 0 : x > 1 ? 1 : x; };
+  function vis(t, a, b, d){ var v = E(C((t - a) / d)); if (b !== null) v *= 1 - E(C((t - b) / d)); return v; }
+
+  var items = [].map.call(stage.querySelectorAll('[data-in]'), function(el){
+    return { el: el, a: +el.dataset.in, b: el.dataset.out != null ? +el.dataset.out : null, d: +(el.dataset.dur || .5), k: el.dataset.anim || 'up' };
+  });
+  var stacks = [].map.call(stage.querySelectorAll('[data-stack]'), function(c){
+    return { gap: +c.dataset.stack, rows: [].filter.call(c.children, function(r){ return r.dataset.in != null; }).map(function(r){
+      return { el: r, a: +r.dataset.in, h: 0, d: +(r.dataset.dur || .5) }; }) };
+  });
+  var typers = [].map.call(stage.querySelectorAll('[data-type]'), function(el){
+    return { el: el, s: el.dataset.type, t0: +el.dataset.t0, t1: +el.dataset.t1 };
+  });
+  var glows = [].map.call(stage.querySelectorAll('[data-glow]'), function(el){
+    var p = el.dataset.glow.split(','); return { el: el, a: +p[0], b: +p[1] };
+  });
+  var rings = [].map.call(stage.querySelectorAll('[data-ring]'), function(el){
+    var p = el.dataset.ring.split(','); return { el: el, a: +p[0], b: +p[1], ph: +p[2] };
+  });
+  var bars = stage.querySelectorAll('#prog b');
+  var stepno = document.getElementById('stepno');
+  var caret = document.getElementById('caret');
+
+  function render(t){
+    items.forEach(function(it){
+      var v = vis(t, it.a, it.b, it.d), s = it.el.style, tr = '';
+      if (it.k === 'up') tr = 'translateY(' + (14 * (1 - v)).toFixed(2) + 'px)';
+      else if (it.k === 'pop') tr = 'translateY(' + (10 * (1 - v)).toFixed(2) + 'px) scale(' + (.94 + .06 * v).toFixed(4) + ')';
+      else if (it.k === 'slide') tr = 'translateX(' + (100 * (1 - v)).toFixed(2) + '%)';
+      else if (it.k === 'tap') tr = 'scale(' + (.5 + .7 * v).toFixed(3) + ')';
+      if (it.k === 'slide') { s.opacity = v > 0 ? 1 : 0; }
+      else s.opacity = v.toFixed(3);
+      s.transform = tr;
+      s.visibility = v <= 0.001 ? 'hidden' : 'visible';
+    });
+    stacks.forEach(function(st){
+      st.rows.forEach(function(r){
+        var y = 0; if (!r.h) r.h = r.el.offsetHeight;
+        st.rows.forEach(function(o){ if (o.a > r.a) y += vis(t, o.a, null, o.d) * ((o.h || o.el.offsetHeight) + st.gap); });
+        r.el.style.top = y.toFixed(2) + 'px';
+      });
+    });
+    typers.forEach(function(ty){
+      var n = Math.round(C((t - ty.t0) / (ty.t1 - ty.t0)) * ty.s.length);
+      ty.el.textContent = ty.s.slice(0, n);
+    });
+    if (caret) caret.style.opacity = (t > 32.8 ? Math.floor(t * 2.5) % 2 === 0 : 1) ? 1 : 0;
+    glows.forEach(function(g){
+      var p = C((t - g.a) / (g.b - g.a)), k = p > 0 && p < 1 ? Math.sin(Math.PI * p) : 0;
+      g.el.style.boxShadow = k > 0 ? '0 0 0 ' + (2.5 * k).toFixed(2) + 'px rgba(23,90,232,' + (.55 * k).toFixed(3) + '),0 10px 26px rgba(23,90,232,' + (.22 * k).toFixed(3) + ')' : '';
+    });
+    rings.forEach(function(r){
+      var w = vis(t, r.a, r.b, .3), p = ((t - r.a) * .8 + r.ph) % 1; if (p < 0) p += 1;
+      r.el.style.transform = 'scale(' + (1 + .75 * p).toFixed(3) + ')';
+      r.el.style.opacity = ((1 - p) * .8 * w).toFixed(3);
+    });
+    var n = 0; for (var i = 0; i < 7; i++) if (t >= S[i]) n = i + 1;
+    stepno.textContent = 'STEP ' + Math.max(n, 1) + ' / 7';
+    for (var j = 0; j < 7; j++) bars[j].style.width = (C((t - S[j]) / (S[j + 1] - S[j])) * 100).toFixed(2) + '%';
+  }
+  window.__render = render;
+  window.__duration = DUR;
+  window.__size = [W, H];
+
+  var imgs = [].slice.call(document.images);
+  window.__ready = Promise.all([document.fonts ? document.fonts.ready : Promise.resolve()].concat(imgs.map(function(im){
+    return im.decode ? im.decode().catch(function(){}) : Promise.resolve();
+  }))).then(function(){ render(0); return true; });
+
+  function fit(){
+    var s = CAP ? 1 : Math.min((innerWidth - 32) / W, (innerHeight - 96) / H, 1.4);
+    fitEl.style.width = (W * s) + 'px'; fitEl.style.height = (H * s) + 'px';
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  fit();
+  if (CAP) { render(0); return; }
+  addEventListener('resize', fit);
+
+  var flip = document.getElementById('flip');
+  flip.href = '?ratio=' + (V ? '16x9' : '9x16');
+  flip.textContent = V ? 'Horizontal version' : 'Vertical version';
+
+  var start = null, paused = false, pauseAt = 0, raf = 0;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(now){
+    if (start === null) start = now;
+    var t = (now - start) / 1000;
+    if (t >= DUR) { render(DUR); raf = 0; return; }
+    render(t); raf = requestAnimationFrame(loop);
+  }
+  function play(from){ start = null; if (from) start = performance.now() - from * 1000; paused = false; document.getElementById('pause').textContent = 'Pause'; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+  document.getElementById('replay').onclick = function(){ play(0); };
+  document.getElementById('pause').onclick = function(){
+    if (!raf && !paused) { play(0); return; }
+    if (paused) { play(pauseAt); return; }
+    pauseAt = (performance.now() - start) / 1000; cancelAnimationFrame(raf); raf = 0; paused = true; this.textContent = 'Play';
+  };
+  window.__ready.then(function(){ if (reduce) render(DUR); else play(0); });
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,9 @@
 {
   "headers": [
     { "source": "/origin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
-    { "source": "/origin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+    { "source": "/origin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/leads/how-it-works", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/leads/how-it-works/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
   ],
   "rewrites": [
     { "source": "/origin", "destination": "/origin/index.html" },
@@ -16,6 +18,8 @@
     { "source": "/leads/privacy/", "destination": "/leads/privacy/index.html" },
     { "source": "/leads/terms", "destination": "/leads/terms/index.html" },
     { "source": "/leads/terms/", "destination": "/leads/terms/index.html" },
+    { "source": "/leads/how-it-works", "destination": "/leads/how-it-works/index.html" },
+    { "source": "/leads/how-it-works/", "destination": "/leads/how-it-works/index.html" },
     { "source": "/((?!api/).*)", "destination": "/" }
   ]
 }
