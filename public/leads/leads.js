@@ -124,6 +124,18 @@
         if (es[0].isIntersecting) { startCal(); co.disconnect(); }
       }, { rootMargin: '900px 0px' });
       co.observe(cal);
+      // Load the calendar early, while the visitor is still reading the first screen,
+      // so it doesn't load in the middle of their scrolling (and is ready when they tap Book).
+      var saveDataCal = navigator.connection && navigator.connection.saveData;
+      if (!saveDataCal) {
+        var early = function () {
+          setTimeout(function () {
+            if (window.requestIdleCallback) requestIdleCallback(startCal, { timeout: 3000 });
+            else startCal();
+          }, 2500);
+        };
+        if (document.readyState === 'complete') early(); else window.addEventListener('load', early);
+      }
     } else {
       startCal();
     }
@@ -271,7 +283,8 @@
     var W = 0, H = 0, dpr = 1, parts = [];
     var px = 0, py = 0;
 
-    if (v && !saveData) {
+    var phone = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+    if (v && !saveData && !phone) {
       v.muted = true;
       v.playbackRate = 1.2;
       v.addEventListener('playing', function () { v.classList.add('on'); });
@@ -281,7 +294,7 @@
       p.x = W * (0.4 + 0.6 * Math.pow(Math.random(), 0.75));
       p.y = Math.random() * H;
       p.age = anywhere ? 9 : 0;                                // new ones fade in
-      var warm = Math.random() < 1 - p.y / (H || 1) * 0.85;   // orange up top, blue below, like the picture
+      var warm = !phone && Math.random() < 1 - p.y / (H || 1) * 0.85;   // orange up top, blue below (phones: blue only)
       p.c = warm ? (Math.random() < 0.6 ? 0 : 1) : (Math.random() < 0.65 ? 2 : 3);
       if (Math.random() < 0.12) p.c = 4;
       p.r = 0.6 + Math.pow(Math.random(), 2) * 2.4;
@@ -307,7 +320,7 @@
       W = r.width; H = r.height;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       var n = Math.round(W * H / (W < 768 ? 9000 : 7000));
-      n = Math.max(26, Math.min(n, W < 768 ? 60 : 130));
+      n = Math.max(W < 768 ? 18 : 26, Math.min(n, W < 768 ? 32 : 130));
       parts = [];
       for (var i = 0; i < n; i++) parts.push(spawn({}, true));
     }
@@ -340,6 +353,7 @@
     }
     function run(on) {
       visible = on && !document.hidden;
+      hbg.classList.toggle('paused', !visible);             // stop the slow drift too
       if (visible) {
         if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
         if (!raf) { last = 0; raf = requestAnimationFrame(frame); }

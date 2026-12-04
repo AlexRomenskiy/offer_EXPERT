@@ -1,4 +1,10 @@
 {
+  "images": {
+    "sizes": [480, 800, 1200, 1600],
+    "remotePatterns": [{ "protocol": "https", "hostname": "d8j0ntlcm91z4.cloudfront.net", "pathname": "/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/**" }],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2678400
+  },
   "headers": [
     { "source": "/origin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/origin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
