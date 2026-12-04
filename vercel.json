@@ -14,6 +14,8 @@
     { "source": "/leads/system/", "destination": "/leads/system/index.html" },
     { "source": "/leads/privacy", "destination": "/leads/privacy/index.html" },
     { "source": "/leads/privacy/", "destination": "/leads/privacy/index.html" },
+    { "source": "/leads/terms", "destination": "/leads/terms/index.html" },
+    { "source": "/leads/terms/", "destination": "/leads/terms/index.html" },
     { "source": "/((?!api/).*)", "destination": "/" }
   ]
 }

@@ -255,6 +255,7 @@
     var move = hbg.querySelector('.hbg-move');
     var v = hbg.querySelector('video');
     var cv = hbg.querySelector('.hbg-stars');
+    if (!move && !cv && !v) return;                           // a still picture (legal pages)
     var flip = hbg.classList.contains('flip') ? -1 : 1;
     var visible = false, raf = 0, last = 0, t = 0;
     var ctx = cv && cv.getContext && cv.getContext('2d');
