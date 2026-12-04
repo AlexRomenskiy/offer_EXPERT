@@ -221,20 +221,139 @@
     }, 9000);
   }
 
-  // Living background picture: a looping video over the still image (right side only, see CSS).
-  // Plays only while on screen; never loads with reduced motion or data saver.
+  // Living background picture: a looping video over the still image (right side only, see CSS),
+  // a slow camera drift (CSS), twinkling particles and a light pointer parallax.
+  // Everything runs only while on screen and stays off with reduced motion.
   var saveData = navigator.connection && navigator.connection.saveData;
-  if (!reduceMotion && !saveData) {
-    document.querySelectorAll('.hbg video').forEach(function (v) {
-      v.muted = true;
-      v.addEventListener('playing', function () { v.classList.add('on'); });
-      var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
-      if (!('IntersectionObserver' in window)) { go(); return; }
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) go(); else v.pause(); });
-      }, { rootMargin: '200px 0px' }).observe(v.parentNode);
-    });
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var ptr = { x: 0, y: 0 };
+  if (!reduceMotion && finePointer) {
+    window.addEventListener('pointermove', function (e) {
+      ptr.x = e.clientX / window.innerWidth - 0.5;
+      ptr.y = e.clientY / window.innerHeight - 0.5;
+    }, { passive: true });
   }
+
+  function sprite(rgb, soft) {
+    var c = document.createElement('canvas'); c.width = c.height = 64;
+    var g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    if (soft) {                                               // out-of-focus orb, no bright core
+      gr.addColorStop(0, 'rgba(' + rgb + ',0.9)');
+      gr.addColorStop(0.45, 'rgba(' + rgb + ',0.35)');
+    } else {
+      gr.addColorStop(0, 'rgba(255,255,255,1)');
+      gr.addColorStop(0.12, 'rgba(' + rgb + ',0.95)');
+      gr.addColorStop(0.35, 'rgba(' + rgb + ',0.28)');
+    }
+    gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    return c;
+  }
+  var SPR = null, SOFT = null;
+
+  function livingBg(hbg) {
+    var move = hbg.querySelector('.hbg-move');
+    var v = hbg.querySelector('video');
+    var cv = hbg.querySelector('.hbg-stars');
+    var flip = hbg.classList.contains('flip') ? -1 : 1;
+    var visible = false, raf = 0, last = 0, t = 0;
+    var ctx = cv && cv.getContext && cv.getContext('2d');
+    var W = 0, H = 0, dpr = 1, parts = [];
+    var px = 0, py = 0;
+
+    if (v && !saveData) {
+      v.muted = true;
+      v.playbackRate = 1.2;
+      v.addEventListener('playing', function () { v.classList.add('on'); });
+    } else { v = null; }
+
+    function spawn(p, anywhere) {
+      p.x = W * (0.4 + 0.6 * Math.pow(Math.random(), 0.75));
+      p.y = Math.random() * H;
+      p.age = anywhere ? 9 : 0;                                // new ones fade in
+      var warm = Math.random() < 1 - p.y / (H || 1) * 0.85;   // orange up top, blue below, like the picture
+      p.c = warm ? (Math.random() < 0.6 ? 0 : 1) : (Math.random() < 0.65 ? 2 : 3);
+      if (Math.random() < 0.12) p.c = 4;
+      p.r = 0.6 + Math.pow(Math.random(), 2) * 2.4;
+      p.z = 0.3 + p.r / 2.6;                                  // bigger = closer = more parallax
+      p.vx = -(1 + Math.random() * 4) * p.z;
+      p.vy = -(3 + Math.random() * 7) * p.z;
+      p.ph = Math.random() * 6.283; p.sp = 0.5 + Math.random() * 1.4;
+      p.base = 0.35 + Math.random() * 0.55;
+      p.spark = Math.random() < 0.18;
+      p.bokeh = Math.random() < 0.08;
+      if (p.bokeh) {                                          // a few big soft orbs for depth
+        p.r = 3 + Math.random() * 4; p.z = 1.5; p.spark = false;
+        p.base = 0.12 + Math.random() * 0.14;
+        p.vx *= 0.4; p.vy *= 0.35;
+      }
+      p.wob = Math.random() * 6.283;
+      return p;
+    }
+    function size() {
+      if (!ctx) return;
+      var r = cv.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var n = Math.round(W * H / (W < 768 ? 9000 : 7000));
+      n = Math.max(26, Math.min(n, W < 768 ? 60 : 130));
+      parts = [];
+      for (var i = 0; i < n; i++) parts.push(spawn({}, true));
+    }
+    function frame(now) {
+      raf = 0;
+      if (!visible) return;
+      var dt = Math.min((now - (last || now)) / 1000, 0.05); last = now; t += dt;
+      px += (ptr.x - px) * 0.04; py += (ptr.y - py) * 0.04;
+      if (move && finePointer) move.style.translate = (-px * 16 * flip).toFixed(2) + 'px ' + (-py * 10).toFixed(2) + 'px';
+      if (ctx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'lighter';
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          p.x += (p.vx + Math.sin(t * 0.35 + p.wob) * 2.2) * dt;
+          p.y += p.vy * dt;
+          if (p.y < -12 || p.x < W * 0.25) spawn(p, false);
+          p.age += dt;
+          var tw = 0.5 + 0.5 * Math.sin(t * p.sp + p.ph);
+          var a = p.base * (p.spark ? 0.15 + 0.85 * Math.pow(tw, 4) : 0.35 + 0.65 * tw);
+          var s = p.r * (p.spark ? 7 + 5 * Math.pow(tw, 4) : 7);
+          var x = p.x - px * 34 * p.z * flip, y = p.y - py * 22 * p.z;
+          ctx.globalAlpha = a * Math.min(1, p.age / 1.6);
+          ctx.drawImage((p.bokeh ? SOFT : SPR)[p.c], x - s / 2, y - s / 2, s, s);
+        }
+        ctx.globalAlpha = 1;
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function run(on) {
+      visible = on && !document.hidden;
+      if (visible) {
+        if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+      } else if (v) { v.pause(); }
+    }
+
+    if (ctx) {
+      if (!SPR) {
+        var cols = ['255,140,60', '255,186,110', '70,130,255', '130,180,255', '235,242,255'];
+        SPR = cols.map(function (c) { return sprite(c, false); });
+        SOFT = cols.map(function (c) { return sprite(c, true); });
+      }
+      size();
+      cv.classList.add('on');
+      if ('ResizeObserver' in window) new ResizeObserver(function () { size(); }).observe(hbg);
+    }
+    var seen = false;
+    document.addEventListener('visibilitychange', function () { run(seen); });
+    if (!('IntersectionObserver' in window)) { seen = true; run(true); return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen = e.isIntersecting; run(seen); });
+    }, { rootMargin: '150px 0px' }).observe(hbg);
+  }
+  if (!reduceMotion) document.querySelectorAll('.hbg').forEach(livingBg);
 
   // Example film (page 2)
   var vp = document.querySelector('.vphone');
