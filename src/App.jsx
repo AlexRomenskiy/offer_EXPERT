@@ -22,6 +22,23 @@ import AnalyticsGate from './components/AnalyticsGate';
 import MetaPixelGate from './components/MetaPixelGate';
 import Preloader from './components/Preloader';
 
+// craftlions.ca/ is now the static Growth System page (public/index.html).
+// If the app ever lands on "/" or an unknown path, load that page for real.
+// The timestamp guard stops a reload loop where "/" serves this app (vite dev).
+function ToNewHome() {
+  useEffect(() => {
+    let last = 0;
+    try {
+      last = Number(sessionStorage.getItem('cl-home-hop')) || 0;
+      sessionStorage.setItem('cl-home-hop', String(Date.now()));
+    } catch (e) {
+      /* storage blocked: still go home */
+    }
+    if (Date.now() - last > 3000) window.location.replace('/');
+  }, []);
+  return null;
+}
+
 function GlobalBackground() {
   return (
     <div className="fixed inset-0 z-[-1] pointer-events-none">
@@ -88,7 +105,9 @@ export default function App() {
         <AnimObserver />
 
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          {/* Old courses home: hidden page, no links from the new site, noindex (app.html) */}
+          <Route path="/experts" element={<LandingPage />} />
+          <Route path="/" element={<ToNewHome />} />
           <Route path="/en" element={<EnLandingPage />} />
           <Route path="/u-brand" element={<UBrandPage />} />
           <Route path="/test-design" element={<TestDesignPage />} />
@@ -118,7 +137,7 @@ export default function App() {
           <Route path="/en/terms-of-service" element={<Navigate to="/en/terms" replace />} />
           <Route path="/en/refund-policy" element={<Navigate to="/en/refund" replace />} />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<ToNewHome />} />
         </Routes>
 
         <CookieConsentBanner />

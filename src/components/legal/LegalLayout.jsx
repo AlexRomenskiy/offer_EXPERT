@@ -40,7 +40,7 @@ const LABELS = {
 export default function LegalLayout({ title, eyebrow, effective, version, tocItems = [], children }) {
   const { pathname } = useLocation();
   const isEn = pathname.startsWith('/en/') || pathname === '/en';
-  const homeUrl = isEn ? '/en' : '/';
+  const homeUrl = isEn ? '/en' : '/experts';
   const t = isEn ? LABELS.en : LABELS.ua;
 
   // Scroll to top + set document title on route change
