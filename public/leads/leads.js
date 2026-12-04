@@ -124,6 +124,18 @@
         if (es[0].isIntersecting) { startCal(); co.disconnect(); }
       }, { rootMargin: '900px 0px' });
       co.observe(cal);
+      // Load the calendar early, while the visitor is still reading the first screen,
+      // so it doesn't load in the middle of their scrolling (and is ready when they tap Book).
+      var saveDataCal = navigator.connection && navigator.connection.saveData;
+      if (!saveDataCal) {
+        var early = function () {
+          setTimeout(function () {
+            if (window.requestIdleCallback) requestIdleCallback(startCal, { timeout: 3000 });
+            else startCal();
+          }, 2500);
+        };
+        if (document.readyState === 'complete') early(); else window.addEventListener('load', early);
+      }
     } else {
       startCal();
     }
@@ -341,6 +353,7 @@
     }
     function run(on) {
       visible = on && !document.hidden;
+      hbg.classList.toggle('paused', !visible);             // stop the slow drift too
       if (visible) {
         if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
         if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
