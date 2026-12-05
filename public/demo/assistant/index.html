@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Your money desk · Demo · Craft Lions</title>
+<meta name="description" content="A tap-through demo: invoices, receipts and your tax folder, done for you. Made-up names and numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.craftlions.ca/demo/assistant">
+<meta property="og:site_name" content="Craft Lions">
+<meta property="og:title" content="Your money desk · Demo">
+<meta property="og:description" content="Invoices, receipts and your tax folder, done for you. Tap around, the numbers change.">
+<meta property="og:image" content="https://www.craftlions.ca/demo/assistant/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e9f1ff">
+<link rel="icon" type="image/svg+xml" href="/logo/mark-on-light.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>[hidden]{display:none!important}</style>
+<style>
+/* VOICE everyday work: a friendly, hands-on demo for one sales trainer, shown on a laptop or phone at a meeting
+   IDEA the money side of his work, done for him: a live "money desk" he can tap, plus visit prep as a bonus
+   PICTURE an app window with four numbers on top that change with every tap: send an invoice, snap a receipt, match a bank line
+   COLOUR light ground only (Alex, Dec 5: no dark backgrounds), soft blue header band, brand blue for actions, green for done, amber for "needs you"
+   TYPE Manrope throughout (brand face), weight contrast for numbers and titles
+   LAYOUT laptop: desk with side tabs, flow diagram in three columns, phone walkthrough; phone: everything stacks, tabs scroll sideways */
+:root{color-scheme:light;--per:light-dark(#7c3aed,#c4b5fd);--bg:light-dark(#ffffff,#0a1020);--bg2:light-dark(#f3f6fb,#111a2e);--paper:light-dark(#ffffff,#0e1628);--ink:light-dark(#0f172a,#e8eef8);--mut:light-dark(#4b5a70,#a3b2c8);--line:light-dark(#dde5ef,#24324c);--blue:light-dark(#175ae8,#6b97ff);--onblue:light-dark(#ffffff,#0a1020);--good:light-dark(#15803d,#4ade80);--warn:light-dark(#b45309,#fbbf24);--navy:#020f2d;--sky:#60a5fa}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul{margin:0}
+button,select{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.num,.amt{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{background:linear-gradient(180deg,#e9f1ff 0%,#f6f9ff 100%);color:var(--navy);border-bottom:1px solid var(--line);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(20px,3vw,36px))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;font-size:14px;color:var(--navy)}
+.brand img{width:26px;height:30px;object-fit:contain}
+.brand i{font-style:normal;color:var(--blue)}
+.top h1{margin-top:clamp(18px,3vw,32px);font-size:clamp(30px,4.6vw,54px);line-height:1.05;letter-spacing:-.02em;font-weight:700;max-width:860px}
+.top p{margin-top:14px;max-width:660px;color:var(--mut);font-size:17.5px}
+.jump{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.jump a{color:var(--navy);background:#fff;text-decoration:none;border:1px solid #c9d7ee;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14.5px;min-height:44px;display:inline-flex;align-items:center}
+.jump a.p{background:#175ae8;border-color:#175ae8;color:#fff}
+.top .sample{margin-top:16px;font-size:13px;color:var(--mut)}
+
+/* section heads */
+.eye{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.sh{margin-top:6px;font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:700;max-width:820px}
+.lead{margin-top:10px;color:var(--mut);font-size:17px;max-width:700px}
+
+/* try chips */
+.tries{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tries>span{font-size:14px;font-weight:800;margin-right:4px}
+.try{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px 7px 8px;font-size:14px;font-weight:600;display:inline-flex;gap:8px;align-items:center;min-height:40px}
+.try i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.try.done{border-color:color-mix(in srgb,var(--good) 55%,var(--line));color:var(--mut)}
+.try.done i{background:var(--good);border-color:var(--good)}
+.try:hover{background:var(--bg2)}
+.went{margin-top:10px;font-size:14.5px;font-weight:700;color:var(--blue);display:flex;gap:8px;align-items:center}
+.went:empty{display:none}
+.spot{outline:3px solid var(--blue);outline-offset:3px;animation:spot 1.2s ease-out 3}
+@keyframes spot{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 50%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
+@media(max-width:679px){.tries{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}.tries>*{flex:none}}
+
+/* desk */
+.desk{margin-top:16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);box-shadow:0 30px 70px -36px rgba(2,15,45,.45);overflow:hidden}
+.dtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 20px;background:#eef4ff;color:var(--navy);border-bottom:1px solid var(--line)}
+.dtop b{font-size:16px;display:flex;gap:10px;align-items:center}
+.dtop small{color:var(--mut);font-size:13px;font-weight:600}
+.reset{background:#fff;border:1px solid #c9d7ee;color:var(--blue);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;min-height:36px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--bg);padding:14px 20px}
+.kpi small{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.kpi b{display:block;font-size:clamp(21px,2.4vw,30px);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:2px;line-height:1.2}
+.kpi span{font-size:12.5px;color:var(--mut)}
+.kpi.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%{background:color-mix(in srgb,var(--blue) 24%,var(--bg))}100%{background:var(--bg)}}
+.dbody{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.dbody{grid-template-columns:220px minmax(0,1fr)}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+@media(min-width:900px){.tabs{flex-direction:column;border-bottom:0;border-right:1px solid var(--line);padding:16px 12px;overflow:visible}}
+.tab{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:0;background:none;color:var(--ink);border-radius:10px;padding:10px 12px;font-weight:600;font-size:14.5px;min-height:44px;white-space:nowrap}
+.tab:hover{background:var(--bg2)}
+.tab[aria-selected=true]{background:color-mix(in srgb,var(--blue) 13%,transparent);color:var(--blue);font-weight:800}
+.tab em{font-style:normal;font-size:12px;font-weight:800;background:var(--warn);color:var(--bg);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.panel{padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px}
+.hint{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14.5px;color:var(--mut);background:var(--bg2);border-radius:12px;padding:10px 14px}
+.hint b{color:var(--ink)}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:1040px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.h3{font-size:14px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.rows{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:var(--bg);text-align:left;color:var(--ink);font-size:14.5px;width:100%}
+.r:last-child{border-bottom:0}
+button.r:hover{background:var(--bg2)}
+.r.c{padding:9px 14px}.r.c .rt{flex-direction:row;align-items:center;gap:10px}
+.more{align-self:flex-start}
+.r.on{background:color-mix(in srgb,var(--blue) 9%,var(--bg));box-shadow:inset 4px 0 0 var(--blue)}
+.r small,.rr small,.bl small{display:block;color:var(--mut);font-size:12.5px}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.amt{font-weight:700;white-space:nowrap;text-align:right}
+.plus{color:var(--good)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tag.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+.tag.wait{background:color-mix(in srgb,var(--warn) 17%,transparent);color:var(--warn)}
+.tag.dr{background:var(--bg2);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+.tag.biz{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.tag.per{background:color-mix(in srgb,var(--per) 15%,transparent);color:var(--per)}
+button.tag{border:1px dashed currentColor;cursor:pointer;font-family:inherit;min-height:28px}
+button.tag:hover{filter:brightness(.95)}
+.kcs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.kc{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 16px}
+.kc:hover{background:var(--bg2)}
+.kc.on.biz{border:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--bg))}
+.kc.on.per{border:2px solid var(--per);background:color-mix(in srgb,var(--per) 7%,var(--bg))}
+.kn{display:flex;gap:8px;align-items:center;font-weight:800;font-size:16px}
+.kn i{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.kc.per .kn i{background:var(--per)}
+.kio{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;color:var(--mut)}
+.kio b{color:var(--ink);font-variant-numeric:tabular-nums}
+.kio b.plus{color:var(--good)}
+.kc small{color:var(--mut);font-size:12.5px}
+.tag.new{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.doc{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--paper);display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 30px -24px rgba(2,15,45,.5)}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.doc h3{font-size:22px;line-height:1.1}
+.dmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 16px;font-size:14px}
+.dmeta small{display:block;color:var(--mut);font-size:12px;font-weight:700}
+.dmeta span{display:block;color:var(--mut)}
+.dmeta b,.dmeta span{overflow-wrap:anywhere}
+.dmeta span{font-size:13px}
+.dl{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.dl.t{border-bottom:0;font-size:18px;font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--blue);background:var(--blue);color:var(--onblue);border-radius:12px;padding:9px 16px;font-weight:700;font-size:14.5px;min-height:44px}
+.btn.gh{background:transparent;color:var(--blue)}
+.note{font-size:14px;color:var(--mut)}
+.okline{font-size:14.5px;font-weight:700;color:var(--good);background:color-mix(in srgb,var(--good) 11%,transparent);border-radius:12px;padding:10px 12px;animation:pop .4s}
+.lnk{display:inline-flex;align-items:center;text-decoration:none;background:none;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;min-height:40px}
+.lnk.sm{padding:3px 10px;font-size:12.5px;min-height:30px}
+/* receipts */
+.rgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:1040px){.rgrid{grid-template-columns:280px minmax(0,1fr)}}
+.camc{background:#1f2633;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;gap:14px;color:#dbe6ff;font-size:13px}
+.camc .rc{width:min(100%,220px)}
+.rcard{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;animation:pop .4s}
+.rcard .dl{font-size:14px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line)}
+.rr:last-child{border-bottom:0}
+.rr.nw{animation:pop .5s;background:color-mix(in srgb,var(--blue) 6%,var(--bg))}
+.rl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.rr select{font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);color:var(--ink);min-height:36px;max-width:100%}
+/* bank */
+.asks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.ask{border:1px solid color-mix(in srgb,var(--warn) 50%,var(--line));border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--warn) 6%,var(--bg));font-size:14.5px}
+.ask.done{border-color:var(--line);background:var(--bg)}
+.bl{display:flex;justify-content:space-between;gap:12px;font-size:14.5px}
+/* summary */
+.sumg{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:1040px){.sumg{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv span:first-child{color:var(--mut)}
+.kv.big{font-weight:800;font-size:16px}
+.kv.big span:first-child{color:var(--ink)}
+.cbars{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.cbar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px}
+.cbar i{height:10px;border-radius:5px;background:var(--blue);display:block;transition:width .5s}
+.mini{border:1px solid var(--line);border-radius:24px;padding:16px;background:var(--bg)}
+.mini>small{display:block;text-align:center;color:var(--mut);font-size:12px;margin-bottom:10px}
+.bubble{background:var(--bg2);border-radius:20px 20px 20px 6px;padding:12px 14px;font-size:14.5px}
+.bubble+.bubble{margin-top:8px}
+.lnx{display:flex;gap:8px;align-items:flex-start;margin-top:6px}
+.lnx svg{flex:none;margin-top:4px}
+/* accountant */
+.fr{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14.5px}
+.fr:last-child{border-bottom:0}
+.fr small{display:block;color:var(--mut);font-size:12.5px}
+.fic{flex:none;width:34px;height:26px;border-radius:6px;background:color-mix(in srgb,var(--blue) 22%,transparent);position:relative;margin-top:4px}
+.fic::before{content:"";position:absolute;left:0;top:-5px;width:14px;height:6px;border-radius:3px 3px 0 0;background:inherit}
+.open{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.open li{display:flex;gap:8px;align-items:flex-start}
+.open svg{flex:none;margin-top:4px}
+/* ask */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px;text-align:left}
+.chip:hover{background:var(--bg2)}
+.chat{display:flex;flex-direction:column;gap:8px;min-height:60px}
+.q{align-self:flex-end;background:var(--blue);color:var(--onblue);border-radius:18px 18px 6px 18px;padding:9px 14px;max-width:85%;font-size:14.5px}
+.a{align-self:flex-start;background:var(--bg2);border-radius:18px 18px 18px 6px;padding:9px 14px;max-width:85%;font-size:14.5px}
+.q.nw{animation:pop .3s}.a.nw{animation:pop .4s .15s both}
+/* activity */
+.act{border-top:1px solid var(--line);padding:14px 20px 16px;background:var(--bg2)}
+.act ul{list-style:none;padding:0;margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.act li{display:flex;gap:12px}
+.act time{flex:none;width:70px;color:var(--mut);font-variant-numeric:tabular-nums}
+.act li.nw{animation:pop .5s}
+
+/* how it works */
+.how{background:var(--bg2)}
+.flow{margin-top:26px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:stretch}
+@media(min-width:900px){.flow{grid-template-columns:minmax(0,1fr) 34px minmax(0,1.15fr) 34px minmax(0,1fr);gap:0}}
+.fcol{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg)}
+.fcol.ai{border:2px solid var(--blue);box-shadow:0 20px 40px -30px rgba(23,90,232,.6)}
+.fcol h3{display:flex;gap:10px;align-items:center;font-size:19px}
+.fcol h3 svg{flex:none;color:var(--blue)}
+.fcol small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.fcol ul{margin-top:12px;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.fcol li{display:flex;gap:10px;font-size:15px}
+.fcol li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:9px}
+.arr{display:grid;place-items:center;color:var(--mut);padding:2px 0}
+.arr svg{transform:rotate(90deg)}
+@media(min-width:900px){.arr svg{transform:none}}
+.tools{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:15px;color:var(--mut)}
+.tools b{color:var(--ink)}
+.loop{margin-top:22px;border-radius:18px;background:var(--bg);border:1px solid var(--line);padding:16px 20px}
+.loop ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));counter-reset:k}
+.loop li{counter-increment:k;font-size:14.5px;display:flex;gap:10px;align-items:flex-start}
+.loop li::before{content:counter(k);flex:none;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font-weight:800;font-size:13px;display:grid;place-items:center}
+
+/* module 1 phone walkthrough */
+.main1{margin-top:26px;display:grid;gap:24px 32px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "phone" "info" "steps"}
+@media(min-width:680px){.main1{grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"phone nav" "phone info" "steps steps";align-items:start}}
+@media(min-width:1080px){.main1{grid-template-columns:minmax(0,300px) 360px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"steps phone nav" "steps phone info"}}
+.nav{grid-area:nav;display:flex;align-items:center;gap:10px}
+.nav .count{flex:1;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:680px){.ct{display:none}}
+.nb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+.nb.go{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.nb:disabled{opacity:.4;cursor:default}
+.phonecol{grid-area:phone}
+.phone{width:min(100%,340px);height:690px;margin-inline:auto;background:#0b0f19;border-radius:48px;padding:11px;box-shadow:0 30px 60px rgba(2,15,45,.28),inset 0 0 0 2px #2a3242}
+.scr{height:100%;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;background:#fff;color:#0f172a;--pm:#64748b;--pl:#e6eaf0;--pb:#175ae8;--ps:#f1f5f9;color-scheme:light}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:12px 26px 6px;font-size:14px;font-weight:700}
+.sb .isl{width:92px;height:26px;background:#0b0f19;border-radius:20px}
+.sb svg{display:block}
+.app{flex:1;overflow:auto;display:flex;flex-direction:column}
+.ah{padding:6px 18px 10px;border-bottom:1px solid var(--pl)}
+.ah small{display:block;color:var(--pb);font-size:13px;font-weight:600}
+.ah b{font-size:19px}
+.pad{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.pb{border:0;border-radius:12px;padding:11px 14px;font-weight:700;background:var(--pb);color:#fff;font-size:15px}
+.pb.gh{background:var(--ps);color:#0f172a}
+.pb.sm{padding:8px 12px;font-size:13.5px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:12px;color:var(--pm);padding:10px 8px}
+.wk b{display:block;font-size:16px;color:#0f172a;margin:4px auto 0;width:32px;height:32px;line-height:32px;border-radius:50%}
+.wk .on b{background:#ef4444;color:#fff}
+.day{position:relative;margin:0 14px 0 56px;border-top:1px solid var(--pl)}
+.hr{height:46px;border-bottom:1px solid var(--pl);position:relative}
+.hr span{position:absolute;left:-46px;top:-9px;font-size:11.5px;color:var(--pm)}
+.ev{position:absolute;left:6px;right:0;top:46px;height:138px;background:#e8efff;border-left:4px solid var(--pb);border-radius:8px;padding:8px 10px;font-size:13px;animation:pop .5s ease-out}
+.ev b{display:block;font-size:15px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.toast{margin:14px;background:#0f172a;color:#fff;border-radius:14px;padding:10px 12px;font-size:13px;animation:pop .5s .3s both}
+.mail h4{font-size:17px;line-height:1.3}
+.from{display:flex;gap:10px;align-items:center;font-size:13px}
+.from small{display:block;color:var(--pm)}
+.av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.mail p{font-size:14px}
+.chk{padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.chk li{display:flex;gap:8px;align-items:flex-start}
+.chk li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border:2px solid #94a3b8;border-radius:4px}
+.okbox{background:#ecfdf3;color:#166534;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;animation:pop .4s}
+.card{border:1px solid var(--pl);border-radius:14px;padding:12px;font-size:13.5px}
+.card small{color:var(--pm)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;border:0}
+.pill.ok{background:#dcfce7;color:#166534}.pill.no{background:#fef3c7;color:#92400e}
+.hw{display:flex;flex-direction:column}
+.hw button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-bottom:1px solid var(--pl);padding:10px 2px;font-size:14.5px;color:#0f172a;min-height:44px}
+.msgs{padding:12px 12px 16px;display:flex;flex-direction:column;gap:8px}
+.ts{font-size:11.5px;color:var(--pm);text-align:center;margin:4px 0}
+.bu{max-width:84%;padding:9px 12px;border-radius:18px;font-size:14px;line-height:1.4;animation:pop .35s both}
+.bu.a1{background:#eef1f5;align-self:flex-start;border-bottom-left-radius:6px}
+.bu.u{background:var(--pb);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.bu .ln{display:flex;gap:7px;align-items:flex-start;margin-top:5px}
+.bu .ln svg{flex:none;margin-top:2px}
+.qr{display:flex;gap:8px;flex-wrap:wrap;align-self:flex-end;justify-content:flex-end}
+.sys{font-size:12px;color:var(--pm);background:var(--ps);border-radius:10px;padding:8px 10px}
+.inp{margin-top:auto;border-top:1px solid var(--pl);padding:10px 12px;display:flex;gap:8px;align-items:center}
+.vnb{display:flex;align-items:center;gap:8px;padding:10px 12px!important}
+.vnb svg{flex:none}
+.vtx{align-self:flex-end;max-width:84%;font-size:12.5px;color:var(--pm);font-style:italic;text-align:right;margin-top:-4px}
+.mic{display:inline-flex;align-items:center;gap:6px}
+.inp span{flex:1;border:1px solid var(--pl);border-radius:20px;padding:8px 14px;font-size:15px;min-height:38px}
+.rc{background:#fbfaf6;padding:14px;transform:rotate(-2deg);font:12px/1.5 ui-monospace,Menlo,monospace;color:#2b2b2b;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.rc b{display:block;text-align:center}
+.rc .x{display:flex;justify-content:space-between;gap:8px}
+.shut{width:64px;height:64px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.25)}
+.shut:disabled{opacity:.5;cursor:default}
+.scan{position:relative;overflow:hidden}
+.scan::after{content:"";position:absolute;left:0;right:0;height:3px;background:#60a5fa;box-shadow:0 0 12px #60a5fa;animation:sweep 1.1s ease-in-out}
+@keyframes sweep{from{top:0}to{top:100%}}
+.info{grid-area:info;display:flex;flex-direction:column;gap:18px}
+.when{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--mut)}
+.stt{font-size:clamp(24px,2.8vw,34px);line-height:1.12;letter-spacing:-.02em;font-weight:700}
+.blk{background:var(--bg2);border-radius:16px;padding:16px 18px}
+.blk h4{font-size:14px;font-weight:800;display:flex;gap:8px;align-items:center;color:var(--mut)}
+.blk p{margin-top:6px;font-size:16.5px}
+.blk.you h4{color:var(--ink)}
+.tip{border:1px dashed var(--line);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--mut);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tip:empty{display:none}
+.steps{grid-area:steps}
+.steps h4{font-size:14px;font-weight:800;margin-bottom:6px}
+.steps ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:680px) and (max-width:1079px){.steps ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}}
+.st{width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:9px 10px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 10px;color:var(--ink)}
+.st:hover{background:var(--bg2)}
+.st .n{grid-row:span 2;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);font-size:12px;font-weight:800;display:grid;place-items:center;color:var(--mut);margin-top:2px}
+.st small{color:var(--mut);font-size:13px}
+.st b{font-weight:600;font-size:15px}
+.st.seen .n{background:var(--bg2)}
+.st.on{background:var(--bg2)}
+.st.on .n{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.st.on b{font-weight:800}
+
+/* end */
+.end{background:var(--bg2)}
+.grid4{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:20px}
+.tile{background:var(--bg);border-radius:18px;padding:20px}
+.tile b{display:block;font-size:40px;line-height:1;color:var(--blue);font-weight:800}
+.tile h3{margin-top:10px;font-size:18px}
+.tile p{margin-top:4px;color:var(--mut)}
+.never{margin-top:24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.never>div{border-radius:18px;padding:20px;border:1px solid var(--line);background:var(--bg)}
+.never h3{font-size:18px}
+.never ul,.never ol{margin-top:8px;padding-left:20px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.safe{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:22px}
+.safe>div{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.safe h3{font-size:17px;display:flex;gap:8px;align-items:center}
+.safe h3 svg{flex:none;color:var(--good)}
+.safe p{color:var(--mut);font-size:15px}
+.safe a{font-size:13px;color:var(--blue);font-weight:700;text-decoration:none}
+.safe a:hover{text-decoration:underline}
+.pgate{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.pgate small{color:var(--mut);font-size:13.5px}
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.plan.main{border:2px solid var(--blue)}
+.plan>small{font-size:13px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+.plan h3{font-size:22px}
+.plan>p{color:var(--mut)}
+.pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.pp>div{background:var(--bg2);border-radius:14px;padding:12px 14px}
+.pp span{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.pp b{display:block;font-size:30px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.pp em{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+#pbody .never{margin-top:16px}
+#pbody .never p{margin-top:8px;color:var(--mut)}
+.foot{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:679px){.phone{height:min(640px,82svh);width:min(100%,330px)}.top h1{font-size:31px}.panel{padding:16px 14px 20px}.kpi{padding:12px 14px}.dtop{padding:12px 14px}.act{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="brand"><img src="/demo/assistant/img/mark.png" alt="Craft Lions logo"><span>CRAFT <i>LIONS</i></span></div>
+    <h1>Invoices, receipts and your tax folder, done for you</h1>
+    <p>You do the training. Your assistant makes the invoices, reads your receipts, tracks who paid and keeps one folder ready for your accountant. Nothing goes out without your OK.</p>
+    <nav class="jump" aria-label="On this page"><a class="p" href="#desk">Try the money desk</a><a href="#how">How it works</a><a href="#safe">Is it safe?</a><a href="#visits">Bonus: visit prep</a></nav>
+    <p class="sample">Demo with made-up names and numbers. Demo Honda is not a real dealership, and the $750 fee is only a sample.</p>
+  </div>
+</header>
+
+<section class="band" id="desk" aria-labelledby="deskh">
+  <div class="wrap">
+    <p class="eye">Module 2 · Money and paperwork</p>
+    <h2 class="sh" id="deskh">Your money desk. Tap around, the numbers change.</h2>
+    <p class="lead">This is November 2026 for a sample trainer. Every tap updates the totals, the month summary and the folder for your accountant.</p>
+    <div class="tries" id="tries"></div>
+    <p class="went" id="went" aria-live="polite"></p>
+    <div class="desk">
+      <div class="dtop"><b><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="3" width="16" height="12" rx="3" fill="none" stroke="#175ae8" stroke-width="1.8"/><path d="M1 7h16" stroke="#175ae8" stroke-width="1.8"/></svg>Money desk</b><small>Today: Mon, Nov 30, 2026</small><button class="reset" data-act="reset">Start over</button></div>
+      <div class="kpis" id="kpis" aria-live="polite"></div>
+      <div class="dbody">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Money desk"></div>
+        <div class="panel" id="panel" role="tabpanel"></div>
+      </div>
+      <div class="act"><p class="h3">What your assistant did today</p><ul id="log" aria-live="polite"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="how" aria-labelledby="howh">
+  <div class="wrap">
+    <p class="eye">How it works</p>
+    <h2 class="sh" id="howh">Three parts. You only touch the first one.</h2>
+    <div class="flow">
+      <div class="fcol"><h3><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="5" y="1.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 17.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>You</h3><small>From your phone, in seconds</small><ul><li>Text “done” after a training</li><li>Snap a receipt, or forward an email receipt</li><li>Tap OK on an invoice draft</li><li>Answer a quick question now and then</li><li>Say the team’s homework in a voice note</li></ul></div>
+      <div class="arr" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M5 14h17M16 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="fcol ai"><h3><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l1.8 4.6L14.5 7l-4.7 1.6L8 13.2 6.2 8.6 1.5 7l4.7-1.4z" fill="currentColor"/></svg>Your assistant</h3><small>Works in the background, day and night</small><ul><li>Makes each invoice and sends it after your OK</li><li>Reads each receipt and puts it in the right category</li><li>Keeps track of which invoices are paid</li><li>Sends one polite reminder when a payment is late</li><li>Writes your month summary on the 1st</li></ul></div>
+      <div class="arr" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M5 14h17M16 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="fcol"><h3><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 6.5a2 2 0 0 1 2-2h4.5l2 2.2H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Where it lands</h3><small>In accounts that belong to you</small><ul><li>Your Wave account: invoices, receipts, bank feed</li><li>One shared folder for your accountant</li><li>Your phone: short texts, nothing new to log in to</li></ul></div>
+    </div>
+    <div class="loop">
+      <p class="h3">One training, from start to paid</p>
+      <ol><li>You text “done 8”</li><li>Invoice draft ready in a minute</li><li>You tap OK, it goes to the dealership</li><li>Payment lands in your bank</li><li>It is matched and marked paid</li></ol>
+    </div>
+    <p class="tools"><span>Built on common tools: <b>Wave</b> for accounting, <b>Gmail</b> and <b>Google Calendar</b>.</span><span>Your bank connects inside Wave, read-only, so we never see your bank password.</span></p>
+  </div>
+</section>
+
+<section class="band" id="safe" aria-labelledby="safeh">
+  <div class="wrap">
+    <p class="eye">Trust</p>
+    <h2 class="sh" id="safeh">Is it safe?</h2>
+    <p class="lead">Short answers you can check yourself. Each one links to its source.</p>
+    <div class="safe"><div><h3><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l6 2.3v4.4c0 3.9-2.6 6.9-6 8.3-3.4-1.4-6-4.4-6-8.3V3.8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Read-only</h3><p>Wave only imports your bank transactions. In Wave’s words: “The connection … is read-only.”</p><span style="margin-top:auto;display:flex;flex-wrap:wrap;gap:0 6px;font-size:13px;color:var(--mut)">Source: <a href="https://support.waveapps.com/hc/en-us/articles/208622176" target="_blank" rel="noopener">Wave Help Center</a></span></div><div><h3><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l6 2.3v4.4c0 3.9-2.6 6.9-6 8.3-3.4-1.4-6-4.4-6-8.3V3.8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>We never see your bank password</h3><p>You connect your bank inside Wave, through Plaid, a bank data company Wave partners with. Craft Lions is not part of that step.</p><span style="margin-top:auto;display:flex;flex-wrap:wrap;gap:0 6px;font-size:13px;color:var(--mut)">Source: <a href="https://support.waveapps.com/hc/en-us/articles/208622176" target="_blank" rel="noopener">Wave Help Center</a></span></div><div><h3><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l6 2.3v4.4c0 3.9-2.6 6.9-6 8.3-3.4-1.4-6-4.4-6-8.3V3.8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Encrypted and certified</h3><p>Wave secures your data with up to 256-bit TLS encryption and is a PCI Level 1 Service Provider.</p><span style="margin-top:auto;display:flex;flex-wrap:wrap;gap:0 6px;font-size:13px;color:var(--mut)">Source: <a href="https://support.waveapps.com/hc/en-us/articles/115004085146" target="_blank" rel="noopener">Wave Help Center</a></span></div><div><h3><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l6 2.3v4.4c0 3.9-2.6 6.9-6 8.3-3.4-1.4-6-4.4-6-8.3V3.8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>A known Canadian company</h3><p>Wave started in Toronto in 2009. H&amp;R Block bought it in 2019.</p><span style="margin-top:auto;display:flex;flex-wrap:wrap;gap:0 6px;font-size:13px;color:var(--mut)">Source: <a href="https://en.wikipedia.org/wiki/Wave_Financial" target="_blank" rel="noopener">Wikipedia</a></span></div><div><h3><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l6 2.3v4.4c0 3.9-2.6 6.9-6 8.3-3.4-1.4-6-4.4-6-8.3V3.8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Your assistant can’t read your bank</h3><p>Wave’s API covers invoices and adding transactions. It does not let outside apps read your bank feed, so your assistant works only with invoices and receipts.</p><span style="margin-top:auto;display:flex;flex-wrap:wrap;gap:0 6px;font-size:13px;color:var(--mut)">Source: <a href="https://developer.waveapps.com/hc/en-us/articles/360020333492-Coming-Soon" target="_blank" rel="noopener">Wave developer docs</a> · <a href="https://waveapps.vanillacommunities.com/discussion/comment/35014" target="_blank" rel="noopener">Wave forum</a></span></div><div><h3><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5l6 2.3v4.4c0 3.9-2.6 6.9-6 8.3-3.4-1.4-6-4.4-6-8.3V3.8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 9l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>One check with your bank</h3><p>Some banks, like TD, ask you not to give apps your online banking password. Links through the bank’s own API need no password. We check which way your bank works before you connect.</p><span style="margin-top:auto;display:flex;flex-wrap:wrap;gap:0 6px;font-size:13px;color:var(--mut)">Source: <a href="https://www.td.com/ca/en/about-td/privacy-and-security/how-you-can-protect-yourself/your-security-and-fintech-apps" target="_blank" rel="noopener">TD</a></span></div></div>
+  </div>
+</section>
+
+<section class="band" id="visits" aria-labelledby="vish">
+  <div class="wrap">
+    <p class="eye">Bonus · Module 1</p>
+    <h2 class="sh" id="vish">Visit prep on autopilot</h2>
+    <p class="lead">Before each training, your assistant reminds the manager and the team, then sends you a short morning summary. Tap through six steps.</p>
+    <div class="main1">
+      <div class="nav">
+        <button class="nb" id="prev" data-act="prev">Back</button>
+        <span class="count" id="count"></span>
+        <button class="nb go" id="next" data-act="next">Next</button>
+      </div>
+      <div class="phonecol"><div class="phone"><div class="scr"><div class="sb"><span id="clock">9:41</span><span class="isl"></span><svg width="44" height="12" viewBox="0 0 44 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1" fill="#0f172a"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#0f172a"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#0f172a"/><rect x="15" y="1" width="3" height="11" rx="1" fill="#0f172a"/><rect x="22" y="1" width="20" height="10" rx="3" fill="none" stroke="#0f172a" stroke-width="1.4"/><rect x="24" y="3" width="13" height="6" rx="1.5" fill="#0f172a"/></svg></div><div class="app" id="app" aria-live="polite"></div></div></div></div>
+      <div class="info" aria-live="polite">
+        <div class="when" id="when"></div>
+        <h3 class="stt" id="title"></h3>
+        <div class="blk you"><h4><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 15c.8-3.2 3.2-5 6-5s5.2 1.8 6 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>What you do</h4><p id="you"></p></div>
+        <div class="blk"><h4><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l1.8 4.6L14.5 7l-4.7 1.6L8 13.2 6.2 8.6 1.5 7l4.7-1.4z" fill="currentColor"/></svg>What your assistant does</h4><p id="ai"></p></div>
+        <div class="tip" id="tip"></div>
+      </div>
+      <nav class="steps" aria-label="Visit prep steps"><h4>Six steps around one visit</h4><ol id="m1"></ol></nav>
+    </div>
+  </div>
+</section>
+
+<section class="band end" aria-labelledby="endh">
+  <div class="wrap">
+    <h2 class="sh" id="endh">Your part is four small things</h2>
+    <div class="grid4">
+      <div class="tile"><b>1</b><h3>Add the visit to your calendar</h3><p>Like you do now. “Honda, Thursday, 9:00.”</p></div>
+      <div class="tile"><b>2</b><h3>Text “done” after the training</h3><p>Add the number of people if you like. A voice note works too.</p></div>
+      <div class="tile"><b>3</b><h3>Snap each receipt</h3><p>Or forward email receipts to one address.</p></div>
+      <div class="tile"><b>4</b><h3>Tap OK on each invoice</h3><p>Or reply OK to the text. Nothing goes out before that.</p></div>
+    </div>
+    <div class="never">
+      <div><h3>Your assistant never</h3><ul><li>sends an invoice before you tap OK</li><li>talks to the dealership about money without your OK</li><li>cancels a visit for you</li><li>asks for your bank password</li><li>files your taxes. Your accountant still does that.</li></ul></div>
+      <div><h3>How we would start</h3><ol><li>A short call: your fee, payment terms, cost categories and who gets the emails.</li><li>You open Wave Pro in your name and connect your bank there, read-only. We never see the password.</li><li>We run it on your real work and fix anything that feels off.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="price" aria-labelledby="priceh">
+  <div class="wrap">
+    <p class="eye">Price</p>
+    <h2 class="sh" id="priceh">What it costs</h2>
+    <p class="lead">Start with the money desk. Add visit prep when you are ready. All prices in Canadian dollars, plus GST.</p>
+    <div class="pgate"><button class="btn" id="pshow" aria-expanded="false" aria-controls="pbody">Show the price</button><small>Open it when you are ready to talk numbers.</small></div>
+    <div id="pbody" hidden>
+      <div class="plans">
+        <div class="plan main"><small>Step 1</small><h3>Money desk</h3><p>Invoices from your text, payment reminders, receipts, bank check, business and personal kept apart, month summary, one folder for your accountant.</p>
+          <div class="pp"><div><span>Setup, one time</span><b>$900</b><em>Standard $1,400</em></div><div><span>Each month</span><b>$99</b><em>Standard $149</em></div></div></div>
+        <div class="plan"><small>Step 2, when you are ready</small><h3>Visit prep</h3><p>Prep email to the manager, homework from your voice note, the 48-hour check and your morning summary.</p>
+          <div class="pp"><div><span>Setup, one time</span><b>+$600</b><em>Standard $900</em></div><div><span>Each month, both together</span><b>$149</b><em>Standard $199</em></div></div></div>
+      </div>
+      <div class="never">
+        <div><h3>First-client price</h3><p>The big numbers are for our first clients. In return, after 30 days you record a short video, 30 to 60 seconds, about how it works for you. If there is no video within 45 days, the difference to the standard price goes on the next invoice. The first-client monthly price is held for 6 months.</p></div>
+        <div><h3>How you pay</h3><ul><li>Setup: half when we start, half when it runs on your real invoices.</li><li>Monthly: paid ahead each month, from launch day.</li><li>No contract. Cancel with 14 days’ notice.</li><li>Paid by you directly to Wave: Wave Pro, $25 a month plus tax. Our own tools are included in the monthly price.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>(()=>{const b=document.getElementById('pshow'),p=document.getElementById('pbody');b.addEventListener('click',()=>{const o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=o?'Hide the price':'Show the price';b.nextElementSibling.hidden=o;if(o)p.scrollIntoView({behavior:'smooth',block:'nearest'})})})();</script>
+
+<footer class="band"><div class="wrap foot"><span>Demo by Craft Lions</span><span>All names, emails and numbers here are samples, not real people or accounts.</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const money=c=>(c<0?'−':'')+'$'+(Math.abs(c)/100).toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ok='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="#16a34a"/><path d="M4 7.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8"/></svg>';
+const al='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="#d97706"/><path d="M7 3.5v4.2M7 9.6v.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const tick='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-5" fill="none" stroke="#fff" stroke-width="2"/></svg>';
+
+/* ---------- MODULE 2: money desk ---------- */
+const FEE=75000,TAX=3750,TOT=78750,EMAIL='accounts@demohonda.example';
+const CATS=['Fuel','Materials','Meals','Parking','Software and courses','Phone and internet','Other'];
+const INIT=()=>({tab:'inv',sel:'0146',snap:0,shared:false,edit:false,qa:[],min:15,focus:null,went:null,bv:'all',
+ tries:{send:0,snap:0,match:0,biz:0,share:0},
+ inv:[
+  {no:'0141',d:'Tue, Nov 3',p:8,st:'paid',sent:'Nov 3',due:'Nov 17',paid:'Nov 9'},
+  {no:'0142',d:'Thu, Nov 12',p:7,st:'paid',sent:'Nov 12',due:'Nov 26',paid:'Nov 20'},
+  {no:'0143',d:'Tue, Nov 17',p:9,st:'paid',sent:'Nov 17',due:'Dec 1',paid:'Nov 25'},
+  {no:'0144',d:'Thu, Nov 19',p:8,st:'sent',sent:'Nov 19',due:'Dec 3'},
+  {no:'0145',d:'Tue, Nov 24',p:6,st:'sent',sent:'Nov 24',due:'Dec 8'},
+  {no:'0146',d:'Mon, Nov 30',p:8,st:'draft',due:'Dec 14'}],
+ rc:[
+  {id:1,s:'Fuel Stop #214',d:'Nov 3',t:6405,g:305,c:'Fuel'},
+  {id:2,s:'Print Shop',d:'Nov 12',t:8400,g:375,c:'Materials',x:'workbooks for the team'},
+  {id:3,s:'Fuel Stop #214',d:'Nov 17',t:5880,g:280,c:'Fuel'},
+  {id:4,s:'Coffee & Co',d:'Nov 19',t:1470,g:70,c:'Meals'},
+  {id:5,s:'City Parking',d:'Nov 24',t:1120,g:50,c:'Parking'},
+  {id:6,s:'Training Videos Inc.',d:'Nov 26',t:4095,g:195,c:'Other',chk:1,x:'online course'}],
+ bank:[
+  {id:1,d:'Nov 3',s:'CARD FUEL STOP 214',a:-6405,k:'biz',m:'Receipt: Fuel Stop #214'},
+  {id:2,d:'Nov 9',s:'DEPOSIT DEMO HONDA',a:78750,k:'biz',m:'Invoice #0141'},
+  {id:3,d:'Nov 12',s:'CARD PRINT SHOP',a:-8400,k:'biz',m:'Receipt: Print Shop'},
+  {id:4,d:'Nov 17',s:'CARD FUEL STOP 214',a:-5880,k:'biz',m:'Receipt: Fuel Stop #214'},
+  {id:5,d:'Nov 19',s:'CARD COFFEE & CO',a:-1470,k:'biz',m:'Receipt: Coffee & Co'},
+  {id:6,d:'Nov 20',s:'DEPOSIT DEMO HONDA',a:78750,k:'biz',m:'Invoice #0142'},
+  {id:7,d:'Nov 21',s:'CARD SQ *BAKERY',n:'Bakery',a:-945,k:null,ask:'biz'},
+  {id:8,d:'Nov 24',s:'CARD CITY PARKING',a:-1120,k:'biz',m:'Receipt: City Parking'},
+  {id:9,d:'Nov 25',s:'DEPOSIT DEMO HONDA',a:78750,k:'biz',m:'Invoice #0143'},
+  {id:10,d:'Nov 26',s:'CARD TRAINING VIDEOS',a:-4095,k:'biz',m:'Receipt: Training Videos Inc.'},
+  {id:11,d:'Nov 30',s:'DEPOSIT DEMO HONDA',a:78750,k:'biz',ask:'match'},
+  {id:12,d:'Nov 30',s:'CARD FUEL STOP 214',a:-6840,k:'biz',ask:'rcpt'},
+  {id:13,d:'Nov 2',s:'CARD GROCERY MART',n:'Grocery Mart',a:-14237,k:'per'},
+  {id:14,d:'Nov 6',s:'E-TRANSFER FROM FAMILY',n:'Family transfer',a:20000,k:'per'},
+  {id:15,d:'Nov 10',s:'CARD STREAMING SERVICE',n:'Streaming Service',a:-1899,k:'per'},
+  {id:16,d:'Nov 14',s:'CARD PHARMACY',n:'Pharmacy',a:-3650,k:'per'}],
+ log:[
+  {t:'12:11 PM',x:'Made invoice draft #0146 from your text “done 8”. It waits for your OK.'},
+  {t:'9:00 AM',x:'A deposit of $787.50 came in. It looks like invoice #0144, so I asked you to check.'},
+  {t:'8:30 AM',x:'Matched 9 bank lines to invoices and receipts.'}]
+});
+let M=INIT(),prevK=null;
+const K=()=>{const iss=M.inv.filter(i=>i.st!=='draft'),paid=M.inv.filter(i=>i.st==='paid'),wait=M.inv.filter(i=>i.st==='sent'),drafts=M.inv.filter(i=>i.st==='draft');
+ const sp=M.rc.reduce((a,r)=>a+r.t,0),gp=M.rc.reduce((a,r)=>a+r.g,0);
+ return {iss,paid,wait,drafts,paidSum:paid.length*TOT,waitSum:wait.length*TOT,spent:sp,gstIn:gp,gstOut:iss.length*TAX,gstNet:iss.length*TAX-gp,profit:iss.length*FEE-(sp-gp),
+  needs:M.bank.filter(b=>b.ask&&!b.res).length,chk:M.rc.filter(r=>r.chk).length,people:M.inv.reduce((a,i)=>a+i.p,0)}};
+const bk=id=>M.bank.find(b=>b.id===id);
+const lines=()=>M.bank.filter(b=>b.k&&(!b.ask||(b.res&&b.res!=='no')));
+const kSum=(kd,dir)=>lines().filter(b=>b.k===kd&&(dir>0?b.a>0:b.a<0)).reduce((s,b)=>s+b.a,0);
+const dnum=d=>+d.split(' ')[1];
+function setKind(x,kd){x.k=kd;if(x.a<0){M.rc=M.rc.filter(r=>r.id!==100+x.id);if(kd==='biz'){M.rc.forEach(r=>r.nw=0);M.rc.push({id:100+x.id,s:`${x.n} (no receipt)`,d:x.d,t:-x.a,g:0,c:x.id===7?'Meals':'Other',nr:1,nw:1})}}}
+const sp=id=>M.focus===id?' spot':'';
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const log=x=>{M.min++;M.log.forEach(l=>l.nw=0);M.log.unshift({t:`12:${String(M.min).padStart(2,'0')} PM`,x,nw:1});M.log=M.log.slice(0,5)};
+const TRY=[['send','Send the draft invoice','inv'],['snap','Snap a receipt','rc'],['match','Match a payment','bank'],['biz','Business or personal?','bank'],['share','Share the tax folder','acc']];
+const TABS=[['inv','Invoices',k=>k.drafts.length],['rc','Receipts',k=>k.chk],['bank','Bank',k=>k.needs],['sum','Month summary'],['acc','For your accountant'],['ask','Ask (bonus)']];
+const status=x=>x.st==='paid'?'<span class="tag ok">Paid</span>':x.st==='sent'?`<span class="tag wait">Due ${x.due}</span>`:'<span class="tag dr">Draft</span>';
+
+const HINT={
+ inv:k=>k.drafts.length?'<span><b>Try:</b> open draft #0146 and tap “OK, send”.</span>':'<span>All sent. Now the desk waits for the money and reminds the client only if a payment is late.</span>',
+ rc:k=>M.snap<2?'<span><b>Try:</b> tap the white button to snap today’s fuel receipt.</span>':'<span>Receipts are read, sorted and matched to your bank. Change a category if it is wrong.</span>',
+ bank:k=>M.focus==='match'&&!bk(11).res?'<span><b>Try:</b> $787.50 came in today. Is it invoice #0144? Tap “Yes, match it” in the highlighted card.</span>':M.focus==='biz'&&!bk(7).res?'<span><b>Try:</b> a $9.45 bakery charge has no receipt. Tap “Business” or “Personal” in the highlighted card.</span>':k.needs?`<span><b>Try:</b> answer the ${plural(k.needs,'line')} that ${k.needs===1?'needs':'need'} you. Everything else matched by itself.</span>`:'<span><b>Try:</b> tap Business or Personal to see only those lines. Your accountant gets only the business ones.</span>',
+ sum:k=>'<span>This text goes to your phone on Tue, Dec 1 at 8:00 AM. It is built from the other tabs, so your taps change it.</span>',
+ acc:k=>M.shared?'<span>Shared. Your accountant still does your taxes. The folder just saves digging through emails and paper.</span>':'<span><b>Try:</b> share the folder. One view-only link instead of a box of papers.</span>',
+ ask:k=>'<span><b>Try:</b> tap a question. Answers come from your own numbers. This part is a bonus for later.</span>'
+};
+
+const P={
+inv(k){const i=M.inv.find(x=>x.no===M.sel)||M.inv[5];
+ const list=`<div class="rows">${[...M.inv].reverse().map(x=>`<button class="r ${x.no===i.no?'on':''}" data-act="sel" data-no="${x.no}" aria-pressed="${x.no===i.no}"><span><b>#${x.no}</b> · ${x.d}<small>Demo Honda · ${x.p} people</small></span><span class="rt"><span class="amt">${money(TOT)}</span>${status(x)}</span></button>`).join('')}</div>`;
+ let foot='';
+ if(i.st==='draft')foot=`<p class="note">Made from your text “done ${i.p}” at 12:10 PM. Nothing goes out until you tap OK. You can also just reply OK to the text.</p>${M.edit?'<p class="note"><b>Edit:</b> in the real setup you can change any line, the date or the email before it goes out.</p>':''}<div class="acts"><button class="btn" data-act="isend">OK, send</button><button class="btn gh" data-act="edit">Edit</button></div>`;
+ else if(i.st==='sent'){const b11=M.bank.find(b=>b.id===11);
+  foot=`<p class="note">Sent ${i.sent} to ${EMAIL}.</p>${i.no==='0144'&&!b11.res?`<div class="hint"><span>A deposit that looks like this invoice came in today.</span><button class="lnk sm" data-act="try" data-t="bank" data-id="match">Check the Bank tab</button></div>`:''}<p class="note">${i.pause?'Reminder paused. Nothing goes out unless you turn it back on.':`Not paid by ${i.due}? One polite reminder goes out the next morning.`}</p><div class="acts"><button class="btn gh" data-act="pause">${i.pause?'Turn the reminder back on':'Pause the reminder'}</button></div>`}
+ else foot=`<div class="okline">Paid ${i.paid}. Matched to a bank deposit of ${money(TOT)}.</div>`;
+ const doc=`<div class="doc${i.no==='0146'?sp('send'):''}" data-spot="${i.no==='0146'?'send':''}"><div class="dh"><div><small class="note">Invoice</small><h3>#${i.no}</h3></div>${status(i)}</div>
+  <div class="dmeta"><div><small>From</small><b>Your training business</b><span>GST 12345 6789 RT0001</span></div><div><small>Bill to</small><b>Demo Honda Dealership</b><span>${EMAIL}</span></div><div><small>Date · Due</small><b>${i.d}</b><span>Due ${i.due} · 14 days</span></div></div>
+  <div><div class="dl"><span>Sales training, ${i.d.split(', ')[1]} (${i.p} people)</span><span class="amt">${money(FEE)}</span></div><div class="dl"><span>GST 5%</span><span class="amt">${money(TAX)}</span></div><div class="dl t"><span>Total</span><span class="amt">${money(TOT)}</span></div></div>${foot}</div>`;
+ return `<div class="split">${list}${doc}</div>`},
+
+rc(k){const cam=M.snap===2?`<div class="rcard${sp('snap')}" data-spot="snap"><span class="tag new" style="align-self:flex-start">Read by your assistant</span><div class="dl"><span>Store</span><b>Fuel Stop #214</b></div><div class="dl"><span>Date</span><span>Nov 30, 6:22 PM</span></div><div class="dl"><span>Total</span><span class="amt">${money(6840)}</span></div><div class="dl"><span>GST</span><span class="amt">${money(326)}</span></div><div class="dl"><span>Category</span><span>Fuel</span></div><div class="okline">Saved and matched to your bank line from Nov 30.</div></div>`
+  :`<div class="camc${sp('snap')}" data-spot="snap"><div class="rc ${M.snap===1?'scan':''}"><b>FUEL STOP #214</b><b>DEMO TOWN, BC</b><br>NOV 30 2026 18:22<br><div class="x"><span>REGULAR 42.10 L</span><span>65.14</span></div><div class="x"><span>GST</span><span>3.26</span></div><div class="x"><b>TOTAL</b><b>68.40</b></div><b>THANK YOU</b></div><button class="shut" data-act="snap" aria-label="Snap the receipt" ${M.snap?'disabled':''}></button><span>${M.snap===1?'Reading the receipt…':'Tap to snap'}</span></div>`;
+ const sum=M.rc.reduce((a,r)=>a+r.t,0),g=M.rc.reduce((a,r)=>a+r.g,0);
+ const list=`<div class="rows">${[...M.rc].reverse().map(r=>`<div class="rr ${r.nw?'nw':''}"><div><b>${r.s}</b><small>${r.d}${r.x?' · '+r.x:''}</small></div><div class="amt">${money(r.t)}</div><div class="rl"><select data-act="cat" data-id="${r.id}" aria-label="Category for ${r.s}, ${r.d}">${CATS.map(c=>`<option${c===r.c?' selected':''}>${c}</option>`).join('')}</select>${r.chk?`<span class="tag wait">Please check</span><button class="lnk sm" data-act="okcat" data-id="${r.id}">Looks right</button>`:''}${r.nr?'<span class="tag wait">No receipt yet</span>':''}${r.nw?'<span class="tag new">New</span>':''}</div><div class="note amt">GST ${money(r.g)}</div></div>`).join('')}</div>`;
+ return `<div class="rgrid"><div style="display:flex;flex-direction:column;gap:10px">${cam}<p class="note">Email receipts: forward them to <b>receipts@yourname.example</b>.</p></div><div style="display:flex;flex-direction:column;gap:10px"><p class="h3">November · ${plural(M.rc.length,'cost')} · ${money(sum)} · GST paid ${money(g)}</p>${list}</div></div>`},
+
+bank(k){const fk={match:'match',biz:'biz',snap:'rcpt'}[M.focus];const asks=M.bank.filter(b=>b.ask).sort((x,y)=>(y.ask===fk)-(x.ask===fk));
+ const amt=b=>`<span class="amt ${b.a>0?'plus':''}">${b.a>0?'+':''}${money(b.a)}</span>`;
+ const card=b=>{let body='';
+  if(b.ask==='match')body=!b.res?`<p>Looks like invoice <b>#0144</b> (${money(TOT)}, sent Nov 19).</p><div class="acts"><button class="btn" data-act="match" data-v="yes">Yes, match it</button><button class="btn gh" data-act="match" data-v="no">Not this one</button></div>`:b.res==='yes'?'<div class="okline">Matched to invoice #0144. It is now marked paid.</div>':'<p class="note">OK, left open. I will ask again tomorrow.</p>';
+  if(b.ask==='biz')body=!b.res?'<p>No receipt found. Is this a business cost?</p><div class="acts"><button class="btn" data-act="biz" data-v="biz">Business</button><button class="btn gh" data-act="biz" data-v="personal">Personal</button></div>':b.k==='biz'?'<div class="okline">Added to Meals. No GST claimed until you find the receipt.</div>':'<p class="note">Marked personal. It stays out of your business numbers.</p>';
+  if(b.ask==='rcpt')body=!b.res?'<p>Waiting for the receipt.</p><div class="acts"><button class="btn" data-act="snapnow">Snap it now</button></div>':'<div class="okline">Matched to your receipt from Fuel Stop #214.</div>';
+  const sk={match:'match',biz:'biz'}[b.ask]||'';return `<div class="ask ${b.res?'done':''}${sk?sp(sk):''}" data-spot="${sk}"><div class="bl"><span><b>${b.s}</b><small>${b.d}</small></span>${amt(b)}</div>${body}</div>`};
+ const L=lines(),vis=L.filter(b=>M.bv==='all'||b.k===M.bv).sort((x,y)=>dnum(y.d)-dnum(x.d));
+ const kc=(kd,label)=>`<button class="kc ${kd} ${M.bv===kd?'on':''}" data-act="bv" data-v="${kd}" aria-pressed="${M.bv===kd}"><span class="kn"><i></i>${label}</span><span class="kio"><span>In <b class="plus">+${money(kSum(kd,1))}</b></span><span>Out <b>${money(kSum(kd,-1))}</b></span></span><small>${plural(L.filter(b=>b.k===kd).length,'line')} in November</small></button>`;
+ const ktag=b=>{const lab=b.k==='biz'?'Business':'Personal';return b.m&&/^(Invoice|Receipt)/.test(b.m)?`<span class="tag ${b.k}">${lab}</span>`:`<button class="tag ${b.k}" data-act="kind" data-id="${b.id}" aria-label="${lab}. Tap to mark as ${b.k==='biz'?'personal':'business'}">${lab} ⇄</button>`};
+ return `<p class="note">Your bank account and card, read-only. You use one account for work and home, so every line is marked Business or Personal. You connect it inside Wave, read-only, so we never see your bank password. In the real setup, this tab is your bank feed in Wave.</p><p class="h3">${k.needs?`Needs a look (${k.needs})`:'Answered today'}</p><div class="asks">${asks.map(card).join('')}</div><p class="h3">Business and personal · November</p><div class="kcs">${kc('biz','Business')}${kc('per','Personal')}</div><p class="note">${M.bv==='all'?'Showing all lines. Tap a card to see only business or only personal.':`Showing only ${M.bv==='biz'?'business':'personal'} lines. <button class="lnk sm" data-act="bv" data-v="all">Show all</button>`} Tap a tag with ⇄ to switch it.</p><div class="rows">${vis.slice(0,M.all?99:6).map(b=>`<div class="r c"><span><b>${b.s}</b><small>${b.d}${b.m?' · '+b.m:''}</small></span><span class="rt">${amt(b)}${ktag(b)}</span></div>`).join('')}</div>${vis.length>6?`<button class="lnk more" data-act="all">${M.all?'Show fewer':`Show all ${vis.length}`}</button>`:''}`},
+
+sum(k){const cats={};M.rc.forEach(r=>cats[r.c]=(cats[r.c]||0)+r.t);const cs=Object.entries(cats).sort((a,b)=>b[1]-a[1]);const mx=cs.length?cs[0][1]:1;
+ const kv=(a,b,big)=>`<div class="kv ${big?'big':''}"><span>${a}</span><span class="amt">${b}</span></div>`;
+ const left=`<div>${kv('Trainings',`${M.inv.length} · ${k.people} people`)}${kv('Invoiced and sent',`${money(k.iss.length*TOT)} · ${k.iss.length} of ${M.inv.length}`)}${kv('Paid to you',money(k.paidSum),1)}${kv('Waiting to be paid',money(k.waitSum))}${kv('Spent',money(k.spent),1)}${kv('GST you charged',money(k.gstOut))}${kv('GST you paid on costs',money(k.gstIn))}${kv('GST to set aside',money(k.gstNet),1)}${kv('Left after costs, before income tax',money(k.profit),1)}${kv('Personal, kept apart',`in +${money(kSum('per',1))} · out ${money(kSum('per',-1))}`)}
+  <p class="h3" style="margin-top:18px">Costs by category</p><div class="cbars">${cs.map(([n,v])=>`<div class="cbar"><span>${n}</span><i style="width:${Math.max(4,v/mx*100)}%"></i><span class="amt">${money(v)}</span></div>`).join('')}</div></div>`;
+ const L=(i,t)=>`<div class="lnx">${i}<span>${t}</span></div>`;
+ const msg=`<div class="bubble"><b>Your November</b>${L(ok,`${M.inv.length} trainings, ${k.people} people`)}${L(ok,`Paid to you: <b>${money(k.paidSum)}</b>`)}${k.wait.length?L(al,`Waiting: <b>${money(k.waitSum)}</b> (${k.wait.map(i=>'#'+i.no).join(', ')})`):L(ok,'Nobody owes you money')}${L(ok,`Spent: <b>${money(k.spent)}</b>`)}${L(ok,`GST to set aside: about <b>${money(k.gstNet)}</b>`)}${k.drafts.length?L(al,`${plural(k.drafts.length,'invoice draft')} ${k.drafts.length===1?'waits':'wait'} for your OK`):''}${k.needs?L(al,`${plural(k.needs,'bank line')} ${k.needs===1?'needs':'need'} a look`):''}</div><div class="bubble">Reply “details” for the full list.</div>`;
+ return `<div class="sumg">${left}<div class="mini"><small>Messages · Assistant · Tue, Dec 1, 8:00 AM</small>${msg}</div></div>`},
+
+acc(k){const files=[['Invoices',`${k.iss.length} sent${k.drafts.length?`, ${k.drafts.length} draft`:''}`],['Receipts',plural(M.rc.filter(r=>!r.nr).length,'photo')],['GST summary','October to December, so far'],['Year summary 2026','January to November']];
+ const open=[];if(k.drafts.length)open.push(`${plural(k.drafts.length,'invoice draft')} not sent yet`);if(k.needs)open.push(`${plural(k.needs,'bank line')} to answer`);if(k.chk)open.push(`${plural(k.chk,'receipt category')} to check`.replace('categorys','categories'));M.rc.filter(r=>r.nr).forEach(r=>open.push(`Receipt missing: ${r.s.replace(' (no receipt)','')}, ${r.d}`));
+ return `<div class="split"><div style="display:flex;flex-direction:column;gap:10px"><p class="h3">Taxes 2026 › November</p><div class="rows">${files.map(([a,b])=>`<div class="fr"><span class="fic"></span><div><b>${a}</b><small>${b}</small></div></div>`).join('')}</div><p class="note">Only business goes in this folder. Personal spending stays out.</p></div>
+  <div style="display:flex;flex-direction:column;gap:12px"><p class="h3">Before you share</p>${open.length?`<ul class="open">${open.map(o=>`<li>${al}<span>${o}</span></li>`).join('')}</ul>`:`<p class="okline">Nothing open. The folder is complete.</p>`}
+  <div data-spot="share" class="${sp('share').trim()}" style="border-radius:12px">${M.shared?'<div class="okline">View-only link ready to send. Your accountant sees this folder, not your bank account.</div>':'<div class="acts"><button class="btn" data-act="share">Share with your accountant</button></div>'}</div><p class="note">You can share before everything is done. The folder keeps itself up to date.</p></div></div>`},
+
+ask(k){const QS=[['owe','Who still owes me money?'],['fuel','How much did I spend on fuel in November?'],['gst','How much GST should I set aside?'],['count','How many trainings did I do in November?'],['per','What went in and out for personal things?']];
+ return `<div class="chips">${QS.map(([id,q])=>`<button class="chip" data-act="q" data-q="${id}">${q}</button>`).join('')}</div><div class="chat" aria-live="polite">${M.qa.slice(-3).map(x=>`<div class="q ${x.nw?'nw':''}">${x.q}</div><div class="a ${x.nw?'nw':''}">${x.a}</div>`).join('')}</div>`}
+};
+function answer(id){const k=K();
+ if(id==='owe')return k.wait.length?`${plural(k.wait.length,'invoice')}: ${k.wait.map(i=>`#${i.no}, ${money(TOT)}, due ${i.due}`).join('; ')}. Total ${money(k.waitSum)}.${k.drafts.length?' One more is still a draft.':''}`:`Nobody. Every sent invoice is paid.${k.drafts.length?' One draft is not sent yet.':''}`;
+ if(id==='fuel'){const f=M.rc.filter(r=>r.c==='Fuel');return `${money(f.reduce((a,r)=>a+r.t,0))} on fuel, from ${plural(f.length,'receipt')}.`}
+ if(id==='gst')return `About ${money(k.gstNet)}. You charged ${money(k.gstOut)} in GST and paid ${money(k.gstIn)} on costs. Your accountant confirms the final number.`;
+ if(id==='per')return `Personal in November: in +${money(kSum('per',1))}, out ${money(kSum('per',-1))}. It stays out of your business numbers and your accountant’s folder.`;
+ return `${M.inv.length} trainings, ${k.people} people. The biggest group was 9 people on Tue, Nov 17.`}
+
+function rDesk(){const k=K();
+ $('went').innerHTML=M.went?`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Opened the ${M.went} tab below. Try the highlighted card.`:'';
+ $('tries').innerHTML=`<span>Try these ${TRY.length} things:</span>`+TRY.map(([id,l,t])=>`<button class="try ${M.tries[id]?'done':''}" data-act="try" data-t="${t}" data-id="${id}"><i>${M.tries[id]?tick:''}</i>${l}</button>`).join('');
+ const ks=[['paid','Paid to you',money(k.paidSum),`${plural(k.paid.length,'invoice')} in November`],['wait','Waiting to be paid',money(k.waitSum),plural(k.wait.length,'invoice')],['spent','Spent',money(k.spent),`${plural(M.rc.length,'cost')} in November`],['gst','GST to set aside',money(k.gstNet),'estimate']];
+ $('kpis').innerHTML=ks.map(([id,l,v,s])=>`<div class="kpi ${prevK&&prevK[id]!==v?'flash':''}"><small>${l}</small><b>${v}</b><span>${s}</span></div>`).join('');
+ prevK=Object.fromEntries(ks.map(x=>[x[0],x[2]]));
+ $('tabs').innerHTML=TABS.map(([id,l,f])=>{const n=f?f(k):0;return `<button class="tab" role="tab" id="tab-${id}" aria-selected="${M.tab===id}" aria-controls="panel" tabindex="${M.tab===id?0:-1}" data-act="tab" data-t="${id}"><span>${l}</span>${n?`<em aria-label="${n} to do">${n}</em>`:''}</button>`}).join('');
+ $('panel').setAttribute('aria-labelledby','tab-'+M.tab);
+ $('panel').innerHTML=`<div class="hint">${HINT[M.tab](k)}</div>`+P[M.tab](k);
+ $('log').innerHTML=M.log.map(l=>`<li class="${l.nw?'nw':''}"><time>${l.t}</time><span>${l.x}</span></li>`).join('');
+}
+function keep(fn){const a=document.activeElement,d=a&&a.dataset;let sel=null;
+ if(d&&d.act){sel=`[data-act="${d.act}"]`;['t','no','id','v','q'].forEach(x=>{if(d[x])sel+=`[data-${x}="${d[x]}"]`})}
+ fn();if(sel){const n=document.querySelector(sel);if(n&&!n.disabled)n.focus({preventScroll:true})}}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function reveal(el,block){if(!el)return;const go=()=>el.scrollIntoView({block,behavior:RM?'auto':'smooth'});if(!('IntersectionObserver' in window)){go();return}const io=new IntersectionObserver(([e])=>{io.disconnect();const need=Math.min(e.boundingClientRect.height,260)*0.95;if(e.intersectionRect.height<need)go()});io.observe(el)}
+function show(t){M.tab=t;M.focus=null;M.went=null;rDesk()}
+function spotOn(id,t){M.focus=id;M.tab=t;M.went=TABS.find(x=>x[0]===t)[1];if(id==='send')M.sel='0146';rDesk();reveal(document.querySelector(`[data-spot="${id}"]`),'center')}
+function snap(){if(M.snap)return;M.snap=1;rDesk();setTimeout(()=>{M.snap=2;M.rc.forEach(r=>r.nw=0);M.rc.push({id:7,s:'Fuel Stop #214',d:'Nov 30',t:6840,g:326,c:'Fuel',nw:1});const b=M.bank.find(b=>b.id===12);b.res='done';b.m='Receipt: Fuel Stop #214';M.tries.snap=1;M.went=null;log('Read a receipt: Fuel Stop #214, $68.40, GST $3.26. Matched it to your bank line.');rDesk()},1200)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT')return;const a=b.dataset.act;
+ if(a==='tab'){keep(()=>show(b.dataset.t));return}
+ if(a==='try'){spotOn(b.dataset.id,b.dataset.t);return}
+ if(a==='reset'){M=INIT();prevK=null;rDesk();return}
+ const deskActs={
+  sel(){M.sel=b.dataset.no;M.edit=false},
+  isend(){const i=M.inv.find(x=>x.no==='0146');i.st='sent';i.sent='Nov 30';M.tries.send=1;log(`Sent invoice #0146 to ${EMAIL}. Reminder planned if it is late.`)},
+  edit(){M.edit=!M.edit},
+  all(){M.all=!M.all},
+  pause(){const i=M.inv.find(x=>x.no===M.sel);i.pause=!i.pause;log(i.pause?`Paused the reminder for #${i.no}.`:`Turned the reminder for #${i.no} back on.`)},
+  snap(){snap()},
+  snapnow(){spotOn('snap','rc');setTimeout(snap,700)},
+  okcat(){const r=M.rc.find(r=>r.id===+b.dataset.id);r.chk=0;log(`Kept ${r.s} under ${r.c}. I will remember it next time.`)},
+  match(){const x=M.bank.find(x=>x.id===11);x.res=b.dataset.v;M.tries.match=1;if(x.res==='yes'){x.m='Invoice #0144';const i=M.inv.find(i=>i.no==='0144');i.st='paid';i.paid='Nov 30';log('Matched the $787.50 deposit to invoice #0144 and marked it paid.')}else log('Left the $787.50 deposit open. I will ask again tomorrow.')},
+  biz(){const x=M.bank.find(x=>x.id===7);x.res=b.dataset.v;M.tries.biz=1;if(x.res==='biz'){x.m='Business cost, no receipt';setKind(x,'biz');log('Added the $9.45 bakery charge to Meals. Reminder set to find the receipt.')}else{setKind(x,'per');log('Marked the $9.45 bakery charge as personal.')}},
+  bv(){M.bv=M.bv===b.dataset.v?'all':b.dataset.v;M.all=false},
+  kind(){const x=M.bank.find(x=>x.id===+b.dataset.id);setKind(x,x.k==='biz'?'per':'biz');log(`Marked ${x.n||x.s} (${money(Math.abs(x.a))}) as ${x.k==='biz'?'business':'personal'}.`)},
+  share(){M.shared=true;M.tries.share=1;log('Made a view-only link to “Taxes 2026” for your accountant.')},
+  q(){const q=b.textContent;M.qa.forEach(x=>x.nw=0);M.qa.push({q,a:answer(b.dataset.q),nw:1})}
+ };
+ if(deskActs[a]){if(a!=='all'&&a!=='snapnow'){M.focus=null;M.went=null}keep(()=>{deskActs[a]();if(a!=='snap'&&a!=='snapnow')rDesk()});if(a==='sel'&&innerWidth<1040)reveal(document.querySelector('.doc'),'start');return}
+ m1Click(a,b);
+});
+document.addEventListener('change',e=>{const s=e.target.closest('select[data-act="cat"]');if(!s)return;M.focus=null;M.went=null;const r=M.rc.find(r=>r.id===+s.dataset.id);r.c=s.value;r.chk=0;log(`Moved ${r.s} to ${r.c}.`);keep(rDesk)});
+$('tabs').addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();M.focus=null;M.went=null;const ids=TABS.map(t=>t[0]);let i=ids.indexOf(M.tab)+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1);i=(i+ids.length)%ids.length;M.tab=ids[i];rDesk();$('tab-'+ids[i]).focus()});
+rDesk();
+
+/* ---------- MODULE 1: visit prep (phone walkthrough) ---------- */
+const S={i:0,seen:new Set([0]),confirmed:false,choice:null,vn:false,hwSent:false,hw:{Chris:true,Priya:true,Daniel:true,Maria:true,Sam:true,Tom:false,Kevin:false,Lisa:false},sentDone:false};
+const head=(s,b)=>`<div class="ah"><small>${s}</small><b>${b}</b></div>`;
+const done=()=>Object.values(S.hw).filter(Boolean).length;
+const notYet=()=>Object.keys(S.hw).filter(k=>!S.hw[k]);
+const chat=(t,inner)=>`${head('Messages','Assistant')}<div class="msgs"><div class="ts">${t}</div>${inner}</div>`;
+const steps=[
+{when:'Fri, Dec 11',clock:'8:15',title:'You add the visit',
+ you:()=>'Add the visit to your calendar like you always do: “Honda training, Thu 9:00 AM”.',
+ ai:()=>'Sees the new visit and plans the reminders for Monday, Tuesday and Thursday. Nothing to set up.',
+ tip:()=>'',
+ view:()=>`${head('December 2026','Calendar')}<div class="wk">${['Mon 14','Tue 15','Wed 16','Thu 17','Fri 18','Sat 19','Sun 20'].map((d,k)=>`<div class="${k===3?'on':''}">${d.split(' ')[0]}<b>${d.split(' ')[1]}</b></div>`).join('')}</div><div class="day">${['8 AM','9 AM','10 AM','11 AM','12 PM','1 PM'].map(h=>`<div class="hr"><span>${h}</span></div>`).join('')}<div class="ev"><b>Honda training</b>Demo Honda Dealership<br>9:00 AM to 12:00 PM</div></div><div class="toast">Assistant: got it. Reminders planned for Mon, Tue and Thu morning.</div>`},
+{when:'Mon, Dec 14 · 9:00 AM',clock:'9:00',title:'The manager gets a prep email',
+ you:()=>'Nothing.',
+ ai:()=>'Sends the sales manager the date, the time and your checklist, with one button to confirm. This is what the manager sees.',
+ tip:()=>S.confirmed?'Confirmed. Go to step 4 to see what happens next.':'Tap “Confirm visit” to play the manager. Or skip it to see what happens when nobody answers.',
+ view:()=>`${head('‹ Inbox','Manager’s inbox')}<div class="pad mail"><div class="from"><span class="av">TA</span><div><b>Training Assistant</b><small>to Mark Ellis, Sales Manager · 9:00 AM</small></div></div><h4>Sales training this Thursday, Dec 17 at 9:00 AM</h4><p>Hi Mark,</p><p>A quick note before Thursday’s training. Please confirm the visit and check that these are ready:</p><ul class="chk"><li>Room with a screen and 10 chairs</li><li>List of salespeople who will attend</li><li>Homework done by the team (we send them reminders)</li></ul>${S.confirmed?'<div class="okbox">Confirmed · Mon 10:42 AM. Thank you, Mark!</div>':'<button class="pb" data-act="confirm">Confirm visit</button><button class="pb gh" data-act="nochange">Ask to change the time</button>'}<p style="color:var(--pm);font-size:12.5px">Sent for your sales trainer. Questions? Just reply to this email.</p></div>`},
+{when:'Mon, Dec 14 · 9:05 AM',clock:'9:05',title:'You dictate the homework',
+ you:()=>S.hwSent?'One short voice note and one tap. That was all.':'Say the homework in your own words, like a voice message. Then check the text and tap Send.',
+ ai:()=>'Turns your voice note into a short email and adds nothing of its own. After your OK it goes to each salesperson with one button: “I did my homework”. It keeps the list for you.',
+ tip:()=>!S.vn?'Tap Record to send the voice note.':!S.hwSent?'Tap “Send to 8” to approve the text. Or “Change” to say it again.':'Tap a name to change who did the homework. The morning summary will follow.',
+ view:()=>S.hwSent?`${head('Training','Homework for Thursday')}<div class="pad"><div class="card"><small>Sent Mon 9:06 AM to 8 salespeople · from your voice note</small><p style="margin-top:4px">Before Thursday: watch the 10-minute video on price objections and write 3 answers to “the price is too high”.</p></div><div class="row"><b>${done()} of 8 done</b><small style="color:var(--pm)">Wed, 6 PM · updates live</small></div><div class="hw">${Object.keys(S.hw).map(n=>`<button data-act="hw" data-n="${n}"><span>${n}</span><span class="pill ${S.hw[n]?'ok':'no'}">${S.hw[n]?'Done':'Not yet'}</span></button>`).join('')}</div></div>`
+  :`${head('Messages','Assistant')}<div class="msgs"><div class="ts">Mon, Dec 14 · 9:00 AM</div><div class="bu a1">Thursday: Demo Honda, 8 salespeople. What homework should they do? Send me a voice note.</div>${S.vn?`<div class="bu u vnb"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="rgba(255,255,255,.25)"/><path d="M7 5.5v7l5.5-3.5z" fill="currentColor"/></svg><svg width="74" height="20" viewBox="0 0 74 20" aria-hidden="true"><rect x="0" y="7.0" width="3" height="6" rx="1.5" fill="currentColor"/><rect x="5" y="5.0" width="3" height="10" rx="1.5" fill="currentColor"/><rect x="10" y="2.0" width="3" height="16" rx="1.5" fill="currentColor"/><rect x="15" y="6.0" width="3" height="8" rx="1.5" fill="currentColor"/><rect x="20" y="4.0" width="3" height="12" rx="1.5" fill="currentColor"/><rect x="25" y="1.0" width="3" height="18" rx="1.5" fill="currentColor"/><rect x="30" y="5.0" width="3" height="10" rx="1.5" fill="currentColor"/><rect x="35" y="7.0" width="3" height="6" rx="1.5" fill="currentColor"/><rect x="40" y="3.0" width="3" height="14" rx="1.5" fill="currentColor"/><rect x="45" y="6.0" width="3" height="8" rx="1.5" fill="currentColor"/><rect x="50" y="2.0" width="3" height="16" rx="1.5" fill="currentColor"/><rect x="55" y="4.0" width="3" height="12" rx="1.5" fill="currentColor"/><rect x="60" y="7.0" width="3" height="6" rx="1.5" fill="currentColor"/><rect x="65" y="5.0" width="3" height="10" rx="1.5" fill="currentColor"/><rect x="70" y="6.0" width="3" height="8" rx="1.5" fill="currentColor"/></svg><small>0:18</small></div><div class="vtx">“Homework for Thursday: watch the ten-minute price video and write three answers to ‘the price is too high’.”</div><div class="bu a1">Here is the email for your 8 salespeople. I only used your words:<div class="card" style="margin-top:8px;background:#fff">Before Thursday: watch the 10-minute video on price objections and write 3 answers to “the price is too high”.</div></div><div class="qr"><button class="pb sm" data-act="hwsend">Send to 8</button><button class="pb sm gh" data-act="vnredo">Change</button></div>`:''}</div>${S.vn?'':`<div class="inp"><span style="color:var(--pm)">Voice note</span><button class="pb sm mic" data-act="vn"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1" width="5" height="9" rx="2.5" fill="currentColor"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Record</button></div>`}`},
+{when:'Tue, Dec 15 · 9:00 AM',clock:'9:00',title:'48 hours before: the check',
+ you:()=>S.confirmed?'Nothing. The visit is confirmed.':'Read one text and decide. You stay in charge.',
+ ai:()=>S.confirmed?'Sees the manager confirmed. Nothing to chase, so it only lets you know.':'Sends the manager one friendly reminder and tells you. It never cancels a visit or talks about money for you.',
+ tip:()=>`<span>${S.confirmed?'This is the path when the manager confirmed.':'This is the path when nobody confirmed.'}</span><button class="lnk" data-act="flip">${S.confirmed?'Show: nobody confirmed':'Show: manager confirmed'}</button>`,
+ view:()=>chat('Tue, Dec 15 · 9:00 AM',S.confirmed?`<div class="bu a1">Good news: Mark confirmed Thursday, 9:00 AM. Room and attendee list are on his checklist. Nothing to do.</div>`:`<div class="sys">Sent to Mark at 8:55 AM: “Just checking: are we still on for Thursday at 9:00 AM? One tap to confirm.”</div><div class="bu a1">Heads up: Demo Honda has not confirmed Thursday’s visit yet.</div><div class="bu a1">I sent Mark one friendly reminder this morning. What would you like to do?</div>${S.choice?`<div class="bu u">${S.choice}</div><div class="bu a1">OK. I’ll put this in your morning summary and tell you if Mark replies.</div>`:'<div class="qr"><button class="pb sm" data-act="choose" data-c="I’ll call Mark">I’ll call Mark</button><button class="pb sm gh" data-act="choose" data-c="Keep the visit as is">Keep the visit as is</button></div>'}`)},
+{when:'Thu, Dec 17 · 7:00 AM',clock:'7:00',title:'Your morning summary',
+ you:()=>'Read one text with your coffee.',
+ ai:()=>'Tells you if the visit is confirmed, if the room is ready and who did the homework.',
+ tip:()=>'This text is built from steps 2 to 4. Change them and it changes too.',
+ view:()=>{const ny=notYet();return chat('Thu, Dec 17 · 7:00 AM',`<div class="bu a1"><b>Good morning! Today: Demo Honda, 9:00 AM.</b>${S.confirmed?`<div class="ln">${ok}<span>Confirmed by Mark (Mon, 10:42 AM)</span></div><div class="ln">${ok}<span>Room with screen: on Mark’s checklist</span></div>`:`<div class="ln">${al}<span>Not confirmed. Mark got 1 reminder.${S.choice?(S.choice.startsWith('I’ll')?' You said you will call him.':' You said: keep the visit.'):''}</span></div><div class="ln">${al}<span>Room: not confirmed</span></div>`}<div class="ln">${ok}<span>8 people on the list</span></div><div class="ln">${ny.length?al:ok}<span>Homework: ${done()} of 8 done${ny.length?`. Not yet: ${ny.join(', ')}`:''}</span></div><div style="margin-top:6px">Drive safe!</div></div>`)}},
+{when:'Thu, Dec 17 · 12:10 PM',clock:'12:10',title:'You text “done”',
+ you:()=>'Text “done” and the number of people. A voice note works too.',
+ ai:()=>'Logs the visit and makes the invoice draft. From here the money desk takes over.',
+ tip:()=>S.sentDone?'<span>That draft lands in your money desk, like #0146.</span><a class="lnk" href="#desk">Open the money desk</a>':'Tap the send button.',
+ view:()=>`${head('Messages','Assistant')}<div class="msgs"><div class="ts">Thu, Dec 17 · 12:10 PM</div>${S.sentDone?'<div class="bu u">done 8</div><div class="bu a1">Logged: Thu, Dec 17, Demo Honda, 8 people. Invoice draft #0147 is ready. Reply OK to send it.</div>':''}</div><div class="inp"><span>${S.sentDone?'':'done 8'}</span><button class="pb sm" data-act="done1" ${S.sentDone?'disabled':''} aria-label="Send">Send</button></div>`}
+];
+function list(){$('m1').innerHTML=steps.map((s,k)=>`<li><button class="st ${k===S.i?'on':''} ${S.seen.has(k)?'seen':''}" data-act="go" data-k="${k}" ${k===S.i?'aria-current="step"':''}><span class="n">${k+1}</span><small>${s.when}</small><b>${s.title}</b></button></li>`).join('')}
+function render(){const s=steps[S.i];$('app').innerHTML=s.view();$('clock').textContent=s.clock;$('when').textContent=s.when;$('title').textContent=s.title;$('you').textContent=s.you();$('ai').textContent=s.ai();$('tip').innerHTML=s.tip();$('count').innerHTML=`Step ${S.i+1} of ${steps.length}<span class="ct"> · ${s.title}</span>`;$('prev').disabled=S.i===0;$('next').disabled=S.i===steps.length-1;list()}
+function go(k){S.i=Math.max(0,Math.min(steps.length-1,k));S.seen.add(S.i);render()}
+function m1Click(a,b){
+ if(a==='next')go(S.i+1);else if(a==='prev')go(S.i-1);else if(a==='go')go(+b.dataset.k);
+ else if(a==='confirm'){S.confirmed=true;S.choice=null;render()}
+ else if(a==='flip'){S.confirmed=!S.confirmed;S.choice=null;render()}
+ else if(a==='choose'){S.choice=b.dataset.c;render()}
+ else if(a==='vn'){S.vn=true;render()}
+ else if(a==='vnredo'){S.vn=false;render()}
+ else if(a==='hwsend'){S.hwSent=true;render()}
+ else if(a==='hw'){S.hw[b.dataset.n]=!S.hw[b.dataset.n];render()}
+ else if(a==='done1'){S.sentDone=true;render()}
+}
+document.addEventListener('keydown',e=>{if(!e.target.closest||!e.target.closest('#visits')||e.target.closest('select'))return;if(e.key==='ArrowRight')go(S.i+1);if(e.key==='ArrowLeft')go(S.i-1)});
+go(0);
+}
+</script>
+</body>
+</html>
