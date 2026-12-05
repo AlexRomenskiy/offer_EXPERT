@@ -5,17 +5,9 @@
        The old courses home lives at /experts and is hidden (noindex), so it is not listed. -->
   <url>
     <loc>https://www.craftlions.ca/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-  </url>
-
-  <!-- Never Miss a Lead -->
-  <url>
-    <loc>https://www.craftlions.ca/leads/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
   </url>
 
   <!-- Legal pages for the local business offers -->
@@ -27,7 +19,7 @@
   </url>
   <url>
     <loc>https://www.craftlions.ca/leads/terms/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

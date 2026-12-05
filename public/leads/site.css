@@ -628,6 +628,7 @@ h2 .ln{font-weight:500}
   .mod .tx{padding:1.3rem 1.1rem 1.2rem}
   .film-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4rem}
   .bgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+  .bgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bcard{display:flex}
   .bcard .ph{aspect-ratio:16/10;min-height:0}
   .bx{padding:1.5rem 1.25rem 1.25rem}
