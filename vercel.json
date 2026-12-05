@@ -29,6 +29,8 @@
     { "source": "/leads/privacy/", "destination": "/leads/privacy/index.html" },
     { "source": "/leads/terms", "destination": "/leads/terms/index.html" },
     { "source": "/leads/terms/", "destination": "/leads/terms/index.html" },
+    { "source": "/ai", "destination": "/ai/index.html" },
+    { "source": "/ai/", "destination": "/ai/index.html" },
     { "source": "/demo/assistant", "destination": "/demo/assistant/index.html" },
     { "source": "/demo/assistant/", "destination": "/demo/assistant/index.html" },
     { "source": "/((?!api/).*)", "destination": "/app.html" }

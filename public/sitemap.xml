@@ -10,6 +10,14 @@
     <priority>1.0</priority>
   </url>
 
+  <!-- AI audit and strategy (UA) -->
+  <url>
+    <loc>https://www.craftlions.ca/ai/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Legal pages for the local business offers -->
   <url>
     <loc>https://www.craftlions.ca/leads/privacy/</loc>
