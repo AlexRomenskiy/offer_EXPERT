@@ -284,11 +284,33 @@
     var px = 0, py = 0;
 
     var phone = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+    // The clip loops by crossfading into a second copy of itself, so there is no jump at the loop point
+    var v2 = null, cur = null, swapping = false, RATE = 0.85, XF = 1.8;
     if (v && !saveData && !phone) {
-      v.muted = true;
-      v.playbackRate = 1.2;
-      v.addEventListener('playing', function () { v.classList.add('on'); });
+      v.muted = true; v.loop = false;
+      v2 = v.cloneNode(true); v2.removeAttribute('class'); v2.muted = true; v2.preload = 'auto';
+      v.parentNode.insertBefore(v2, v.nextSibling);
+      [v, v2].forEach(function (el) {
+        el.defaultPlaybackRate = RATE; el.playbackRate = RATE;
+        el.style.transition = 'opacity ' + XF + 's linear';
+        el.addEventListener('ended', function () { if (el === cur) { swapping = false; xfade(); } });
+      });
+      cur = v;
+      v.addEventListener('playing', function () { if (cur === v) v.classList.add('on'); });
     } else { v = null; }
+    function playEl(el) { el.playbackRate = RATE; var pr = el.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    function xfade() {
+      if (swapping || !cur) return;
+      var old = cur, nx = cur === v ? v2 : v;
+      swapping = true;
+      nx.currentTime = 0; playEl(nx);
+      nx.classList.add('on'); old.classList.remove('on');
+      cur = nx;
+      setTimeout(function () { old.pause(); swapping = false; }, XF * 1000 + 150);
+    }
+    function loopCheck() {
+      if (cur && !swapping && cur.duration && (cur.duration - cur.currentTime) / RATE <= XF) xfade();
+    }
 
     function spawn(p, anywhere) {
       p.x = W * (0.4 + 0.6 * Math.pow(Math.random(), 0.75));
@@ -329,6 +351,7 @@
       if (!visible) return;
       var dt = Math.min((now - (last || now)) / 1000, 0.05); last = now; t += dt;
       px += (ptr.x - px) * 0.04; py += (ptr.y - py) * 0.04;
+      if (v) loopCheck();
       if (move && finePointer) move.style.translate = (-px * 16 * flip).toFixed(2) + 'px ' + (-py * 10).toFixed(2) + 'px';
       if (ctx) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -355,9 +378,9 @@
       visible = on && !document.hidden;
       hbg.classList.toggle('paused', !visible);             // stop the slow drift too
       if (visible) {
-        if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        if (v) playEl(cur);
         if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
-      } else if (v) { v.pause(); }
+      } else if (v) { v.pause(); v2.pause(); swapping = false; }
     }
 
     if (ctx) {
