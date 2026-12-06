@@ -242,19 +242,9 @@
     }, 9000);
   }
 
-  // Living background picture: a looping video over the still image (right side only, see CSS),
-  // a slow camera drift (CSS), twinkling particles and a light pointer parallax.
+  // Living background: the picture, its breathing copy and the soft lights move by CSS alone;
+  // here only the rising particles are drawn. Nothing follows the pointer.
   // Everything runs only while on screen and stays off with reduced motion.
-  var saveData = navigator.connection && navigator.connection.saveData;
-  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var ptr = { x: 0, y: 0 };
-  if (!reduceMotion && finePointer) {
-    window.addEventListener('pointermove', function (e) {
-      ptr.x = e.clientX / window.innerWidth - 0.5;
-      ptr.y = e.clientY / window.innerHeight - 0.5;
-    }, { passive: true });
-  }
-
   function sprite(rgb, soft) {
     var c = document.createElement('canvas'); c.width = c.height = 64;
     var g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -274,43 +264,12 @@
 
   function livingBg(hbg) {
     var move = hbg.querySelector('.hbg-move');
-    var v = hbg.querySelector('video');
     var cv = hbg.querySelector('.hbg-stars');
-    if (!move && !cv && !v) return;                           // a still picture (legal pages)
-    var flip = hbg.classList.contains('flip') ? -1 : 1;
+    if (!move && !cv) return;                                 // a still picture (legal pages)
     var visible = false, raf = 0, last = 0, t = 0;
     var ctx = cv && cv.getContext && cv.getContext('2d');
     var W = 0, H = 0, dpr = 1, parts = [];
-    var px = 0, py = 0;
-
     var phone = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-    // The clip loops by crossfading into a second copy of itself, so there is no jump at the loop point
-    var v2 = null, cur = null, swapping = false, RATE = 0.85, XF = 1.8;
-    if (v && !saveData && !phone) {
-      v.muted = true; v.loop = false;
-      v2 = v.cloneNode(true); v2.removeAttribute('class'); v2.muted = true; v2.preload = 'auto';
-      v.parentNode.insertBefore(v2, v.nextSibling);
-      [v, v2].forEach(function (el) {
-        el.defaultPlaybackRate = RATE; el.playbackRate = RATE;
-        el.style.transition = 'opacity ' + XF + 's linear';
-        el.addEventListener('ended', function () { if (el === cur) { swapping = false; xfade(); } });
-      });
-      cur = v;
-      v.addEventListener('playing', function () { if (cur === v) v.classList.add('on'); });
-    } else { v = null; }
-    function playEl(el) { el.playbackRate = RATE; var pr = el.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    function xfade() {
-      if (swapping || !cur) return;
-      var old = cur, nx = cur === v ? v2 : v;
-      swapping = true;
-      nx.currentTime = 0; playEl(nx);
-      nx.classList.add('on'); old.classList.remove('on');
-      cur = nx;
-      setTimeout(function () { old.pause(); swapping = false; }, XF * 1000 + 150);
-    }
-    function loopCheck() {
-      if (cur && !swapping && cur.duration && (cur.duration - cur.currentTime) / RATE <= XF) xfade();
-    }
 
     function spawn(p, anywhere) {
       p.x = W * (0.4 + 0.6 * Math.pow(Math.random(), 0.75));
@@ -320,7 +279,7 @@
       p.c = warm ? (Math.random() < 0.6 ? 0 : 1) : (Math.random() < 0.65 ? 2 : 3);
       if (Math.random() < 0.12) p.c = 4;
       p.r = 0.6 + Math.pow(Math.random(), 2) * 2.4;
-      p.z = 0.3 + p.r / 2.6;                                  // bigger = closer = more parallax
+      p.z = 0.3 + p.r / 2.6;                                  // bigger = closer = faster
       p.vx = -(1 + Math.random() * 4) * p.z;
       p.vy = -(3 + Math.random() * 7) * p.z;
       p.ph = Math.random() * 6.283; p.sp = 0.5 + Math.random() * 1.4;
@@ -350,9 +309,6 @@
       raf = 0;
       if (!visible) return;
       var dt = Math.min((now - (last || now)) / 1000, 0.05); last = now; t += dt;
-      px += (ptr.x - px) * 0.04; py += (ptr.y - py) * 0.04;
-      if (v) loopCheck();
-      if (move && finePointer) move.style.translate = (-px * 16 * flip).toFixed(2) + 'px ' + (-py * 10).toFixed(2) + 'px';
       if (ctx) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
@@ -366,7 +322,7 @@
           var tw = 0.5 + 0.5 * Math.sin(t * p.sp + p.ph);
           var a = p.base * (p.spark ? 0.15 + 0.85 * Math.pow(tw, 4) : 0.35 + 0.65 * tw);
           var s = p.r * (p.spark ? 7 + 5 * Math.pow(tw, 4) : 7);
-          var x = p.x - px * 34 * p.z * flip, y = p.y - py * 22 * p.z;
+          var x = p.x, y = p.y;
           ctx.globalAlpha = a * Math.min(1, p.age / 1.6);
           ctx.drawImage((p.bokeh ? SOFT : SPR)[p.c], x - s / 2, y - s / 2, s, s);
         }
@@ -377,10 +333,7 @@
     function run(on) {
       visible = on && !document.hidden;
       hbg.classList.toggle('paused', !visible);             // stop the slow drift too
-      if (visible) {
-        if (v) playEl(cur);
-        if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
-      } else if (v) { v.pause(); v2.pause(); swapping = false; }
+      if (visible && ctx && !raf) { last = 0; raf = requestAnimationFrame(frame); }
     }
 
     if (ctx) {
