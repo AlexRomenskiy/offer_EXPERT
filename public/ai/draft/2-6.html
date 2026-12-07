@@ -58,10 +58,13 @@
 .hero .hbg-stars.on{opacity:1}
 .xglow{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .xglow i{position:absolute;border-radius:50%;will-change:transform,opacity}
-.xglow .o{left:-20%;bottom:-38%;width:42%;height:86%;background:radial-gradient(closest-side,rgba(255,122,48,.38),rgba(255,122,48,.1) 58%,transparent);animation:xg-o 19s ease-in-out infinite alternate}
-.xglow .b{left:-22%;top:-40%;width:44%;height:88%;background:radial-gradient(closest-side,rgba(40,104,255,.42),rgba(40,104,255,.12) 58%,transparent);animation:xg-b 23s ease-in-out infinite alternate}
+.xglow .o{left:-17%;bottom:-32%;width:42%;height:86%;background:radial-gradient(closest-side,rgba(255,122,48,.5),rgba(255,122,48,.14) 58%,transparent);animation:xg-o 19s ease-in-out infinite alternate}
+.xglow .b{left:-22%;top:-40%;width:44%;height:88%;background:radial-gradient(closest-side,rgba(40,104,255,.5),rgba(40,104,255,.14) 58%,transparent);animation:xg-b 23s ease-in-out infinite alternate}
 @keyframes xg-o{0%{transform:translate3d(0,0,0) scale(1);opacity:.75}100%{transform:translate3d(4%,-6%,0) scale(1.1);opacity:1}}
 @keyframes xg-b{0%{transform:translate3d(3%,4%,0) scale(1.06);opacity:1}100%{transform:translate3d(-2%,0,0) scale(.96);opacity:.7}}
+/* slow twinkling dots on the left, they fade out before the film */
+.xdots{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 36%,transparent 52%);mask-image:linear-gradient(90deg,#000 0%,#000 36%,transparent 52%)}
+@media (min-width:1024px){.hero-l{max-width:33rem}}
 /* the film */
 .xvids video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
 .xvids video.xon{opacity:1}
@@ -89,7 +92,7 @@
   .xsteps span{display:none}
   .xln{display:inline}
 }
-@media (prefers-reduced-motion:reduce){.xglow{display:none}}
+@media (prefers-reduced-motion:reduce){.xglow,.xdots{display:none}}
 </style>
 </head>
 <body>
@@ -130,6 +133,7 @@
         <div class="hbg-lights"><i class="o"></i><i class="b"></i><i class="w"></i></div>
         <canvas class="hbg-stars"></canvas>
         <div class="xglow"><i class="o"></i><i class="b"></i></div>
+        <canvas class="xdots"></canvas>
       </div>
       <div class="xfilm">
         <div class="xvids">
@@ -869,6 +873,24 @@
 
 <script src="/leads/leads.js" defer></script>
 <script src="/ai/ai.js" defer></script>
+<script>
+(function(){
+  var cv=document.querySelector(".xdots"); if(!cv||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cx=cv.getContext("2d"), W=0, H=0, dpr=Math.min(2,window.devicePixelRatio||1), P=[], last=0, vis=true;
+  function size(){ var r=cv.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+  function mk(y){ var o=Math.random()<.16; return {x:Math.random()*W*.55, y:y==null?Math.random()*H:y, r:.5+Math.random()*1.3, a:.18+Math.random()*.5, s:.4+Math.random()*1.2, p:Math.random()*6.3, vy:2+Math.random()*6, vx:(Math.random()-.5)*2, c:o?"253,186,116":(Math.random()<.5?"191,219,254":"255,255,255")}; }
+  size(); for(var i=0;i<80;i++) P.push(mk());
+  addEventListener("resize",function(){ size(); });
+  new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(cv);
+  function f(t){
+    requestAnimationFrame(f); if(!vis) return;
+    var dt=Math.min(.05,(t-last)/1000||0); last=t; cx.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){ var d=P[i]; d.y-=d.vy*dt; d.x+=d.vx*dt; if(d.y<-4){ P[i]=mk(H+4); continue; }
+      var al=d.a*(.55+.45*Math.sin(t/1000*d.s+d.p)); cx.beginPath(); cx.arc(d.x,d.y,d.r,0,6.283); cx.fillStyle="rgba("+d.c+","+al.toFixed(3)+")"; cx.fill(); }
+  }
+  requestAnimationFrame(f);
+})();
+</script>
 
 <script>
 (function(){
