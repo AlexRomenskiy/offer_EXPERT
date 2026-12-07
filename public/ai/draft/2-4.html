@@ -67,17 +67,17 @@
 /* department tag over the film */
 .dtag{position:absolute;z-index:3;top:6.2rem;right:1.6rem;display:flex;align-items:center;gap:.5rem;padding:.45rem .8rem;border-radius:999px}
 .dtag b{font-weight:600;font-size:.8rem;transition:opacity .4s}
-/* the kit card */
-.vd{justify-self:end;align-self:end;width:100%;max-width:19.5rem;margin-bottom:-.5rem}
-.kit{padding:.95rem 1rem .9rem;border-radius:20px}
-.kh{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
-.kh b{font-size:.98rem;font-weight:600}
-.kh .xm{color:rgba(255,255,255,.5)}
-.kd{display:flex;align-items:center;gap:.45rem;margin-top:.45rem;color:#fdba74}
-.kc{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
-.kc span{font-size:.72rem;font-weight:500;padding:.32rem .6rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.55);transition:background .5s,color .5s,border-color .5s,box-shadow .5s}
+/* the kit card: a low strip along the bottom of the film */
+.hero-in{position:relative}
+.vd{position:absolute;z-index:3;right:0;bottom:.4rem;width:min(40rem,54%)}
+.kit{padding:.8rem .95rem .85rem;border-radius:18px}
+.kh{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.kh b{font-size:.95rem;font-weight:600}
+.kh span{font-size:.74rem;color:rgba(255,255,255,.66)}
+.kc{display:flex;flex-wrap:wrap;align-items:center;gap:.32rem;margin-top:.6rem}
+.kd{display:inline-flex;align-items:center;gap:.4rem;font-style:normal;color:#fdba74;margin-right:.35rem;min-width:9.5rem}
+.kc span[data-k]{font-size:.72rem;font-weight:500;padding:.3rem .58rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.55);transition:background .5s,color .5s,border-color .5s,box-shadow .5s}
 .kc span.xon{background:linear-gradient(135deg,#f97316,#c2410c);border-color:transparent;color:#fff;box-shadow:0 8px 20px -8px rgba(249,115,22,.85)}
-.kf{margin-top:.75rem;padding-top:.65rem;border-top:1px solid rgba(255,255,255,.12);font-size:.76rem;line-height:1.45;color:rgba(255,255,255,.72)}
 </style>
 </head>
 <body>
@@ -139,10 +139,8 @@
           </div>
           <div class="vd anim-fade-up t4">
             <div class="kit xg">
-              <p class="kh"><b>Набір під ваш бізнес</b><span class="xm">приклад</span></p>
-              <p class="kd"><span class="dotp"></span><span class="xm" id="kdep">Відділ заявок</span></p>
-              <p class="kc"><span data-k="ads">Реклама</span><span data-k="crm">CRM</span><span data-k="auto">Автовідповідь на заявку</span><span data-k="orders">Облік замовлень</span><span data-k="bot">AI-асистент</span><span data-k="video">AI-відео</span><span data-k="land">Лендинг</span><span data-k="rev">Відгуки</span><span data-k="sys">Своя система</span></p>
-              <p class="kf">Готовий пакет або свій набір: беремо тільки те, що дасть результат саме вам.</p>
+              <p class="kh"><b>Набір під ваш бізнес</b><span>Готовий пакет або свій набір: тільки те, що дасть результат саме вам</span></p>
+              <p class="kc"><em class="kd"><span class="dotp"></span><span class="xm" id="kdep">Відділ заявок</span></em><span data-k="ads">Реклама</span><span data-k="crm">CRM</span><span data-k="auto">Автовідповідь на заявку</span><span data-k="orders">Облік замовлень</span><span data-k="bot">AI-асистент</span><span data-k="video">AI-відео</span><span data-k="land">Лендинг</span><span data-k="rev">Відгуки</span><span data-k="sys">Своя система</span></p>
             </div>
           </div>
         </div>
@@ -863,7 +861,7 @@
   var SETS={s:["ads","crm","auto"],p:["orders","bot"],d:["rev","video"],a:["sys"]};
   var v=document.querySelector(".hph video"), wrap=document.querySelector(".hph");
   var dep=document.getElementById("kdep"), tag=document.querySelector(".dtag b");
-  var chips=[].slice.call(document.querySelectorAll(".kc span")), cur="";
+  var chips=[].slice.call(document.querySelectorAll(".kc span[data-k]")), cur="";
   function show(k){ if(k===cur) return; cur=k;
     dep.textContent=NAMES[k]; if(tag) tag.textContent=NAMES[k];
     chips.forEach(function(c){ c.classList.toggle("xon", SETS[k].indexOf(c.getAttribute("data-k"))>=0); }); }
