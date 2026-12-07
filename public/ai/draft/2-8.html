@@ -204,10 +204,10 @@
 #ui-crm .xch em{margin-left:auto;font-style:normal;font-size:8.5px;color:#64748b;background:#fff;border-radius:6px;padding:1px 6px}
 #ui-crm .c1{background:#3b82f6}#ui-crm .c2{background:#f59e0b}#ui-crm .c3{background:#16a34a}#ui-crm .c4{background:#8b5cf6}
 #ui-crm .xcard,#ui-crm .xmov{position:absolute;left:8px;right:8px;height:60px;border-radius:10px;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.08);padding:9px 10px;display:grid;align-content:start;gap:2px}
-#ui-crm .xcard.s1{top:34px}
-#ui-crm .xcard.s2{top:116px}
-#ui-crm .xcard.s3{top:184px}
-#ui-crm .xcol:nth-child(4) .xcard.s2{top:102px}
+#ui-crm .xcard.xs1{top:34px}
+#ui-crm .xcard.xs2{top:116px}
+#ui-crm .xcard.xs3{top:184px}
+#ui-crm .xcol:nth-child(4) .xcard.xs2{top:102px}
 #ui-crm .xcard b,#ui-crm .xmov b{font-size:10.5px}
 #ui-crm .xcard span,#ui-crm .xmov span{font-size:9px;color:#64748b}
 #ui-crm .xmov{left:64px;right:auto;width:110px;height:74px;top:86px;z-index:2;box-shadow:0 0 0 2px #fb923c,0 14px 26px -10px rgba(234,88,12,.55);opacity:0}
@@ -223,13 +223,13 @@
 @keyframes chip{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
 
 /* 3. AI assistant */
-#ui-ai .xchat{position:absolute;left:80px;top:20px;width:440px;height:390px;border-radius:18px;background:#f8fafc;opacity:0;overflow:hidden}
+#ui-ai .xchat{position:absolute;left:80px;top:12px;width:440px;height:406px;border-radius:18px;background:#f8fafc;opacity:0;overflow:hidden}
 #ui-ai.run .xchat{animation:x-in .55s ease-out both}
 #ui-ai .xchd{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #e2e8f0;background:#fff}
 #ui-ai .xchd i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#f97316,#2563eb);color:#fff;font-style:normal;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center}
 #ui-ai .xchd b{display:block;font-size:12.5px}
 #ui-ai .xchd span{font-size:9.5px;color:#16a34a}
-#ui-ai .xm1{position:absolute;left:16px;top:68px;width:270px;opacity:0}
+#ui-ai .xm1{position:absolute;left:16px;top:72px;width:270px;opacity:0}
 #ui-ai.run .xm1{animation:x-in .4s .45s both}
 #ui-ai .xwho{display:flex;align-items:center;gap:6px}
 #ui-ai .xwho s{width:18px;height:18px;border-radius:50%;background-size:260%;background-position:42% 30%}
@@ -245,12 +245,12 @@
 #ui-ai .xtr{margin-top:6px!important;font-size:10.5px;line-height:1.45;color:#334155;font-style:italic;clip-path:inset(0 100% 0 0)}
 #ui-ai.run .xtr{animation:reveal 1s 1.35s steps(26) both}
 @keyframes reveal{to{clip-path:inset(0 0 0 0)}}
-#ui-ai .xm2{position:absolute;right:16px;top:178px;width:290px;padding:12px 14px;border-radius:14px 14px 4px 14px;background:#fff;box-shadow:0 0 0 1.5px #fdba74,0 10px 24px -14px rgba(234,88,12,.6);opacity:0}
+#ui-ai .xm2{position:absolute;right:16px;top:174px;width:290px;padding:12px 14px;border-radius:14px 14px 4px 14px;background:#fff;box-shadow:0 0 0 1.5px #fdba74,0 10px 24px -14px rgba(234,88,12,.6);opacity:0}
 #ui-ai.run .xm2{animation:x-in .4s 2.5s both}
 #ui-ai .xm2>b{font-size:11.5px;color:#15803d}
-#ui-ai .xm2 p{display:flex;gap:8px;font-size:10.5px;margin-top:6px!important;opacity:0}
+#ui-ai .xm2 p{display:flex;gap:8px;font-size:10.5px;margin-top:5px!important;opacity:0}
 #ui-ai .xm2 p>span{width:52px;color:#94a3b8;font-size:9.5px}
-#ui-ai .xm2 .xpdf{align-items:center;margin-top:10px!important;padding:7px 9px;border-radius:10px;background:#f1f5f9;gap:8px}
+#ui-ai .xm2 .xpdf{align-items:center;margin-top:9px!important;padding:6px 9px;border-radius:10px;background:#f1f5f9;gap:8px}
 #ui-ai .xpdf i{font-style:normal;font-size:7.5px;font-weight:700;color:#fff;background:#dc2626;border-radius:5px;padding:5px 4px}
 #ui-ai .xpdf b{font-size:10px;color:#0f172a}
 #ui-ai .xpdf span{width:auto!important;margin-left:auto;font-size:9px!important;color:#16a34a!important}
@@ -413,10 +413,10 @@
                 <div class="xside"><i class="on"></i><i></i><i></i><i></i></div>
                 <div class="xtoast"><i></i>New lead from website</div>
                 <div class="xcols">
-                  <div class="xcol"><p class="xch"><i class="c1"></i>New lead<em>3</em></p><div class="xcard s2"><b>Olivia P.</b><span>Closet system</span></div><div class="xcard s3"><b>Raj S.</b><span>Mudroom bench</span></div></div>
-                  <div class="xcol"><p class="xch"><i class="c2"></i>In progress<em>2</em></p><div class="xcard s2"><b>Mike R.</b><span>Bathroom vanity</span></div><div class="xcard s3"><b>Anna W.</b><span>Laundry room</span></div></div>
-                  <div class="xcol"><p class="xch"><i class="c3"></i>Paid<em>2</em></p><div class="xcard s2"><b>Lena K.</b><span>Pantry wall</span></div><div class="xcard s3"><b>Chris D.</b><span>Wet bar</span></div></div>
-                  <div class="xcol"><p class="xch"><i class="c4"></i>Delivery<em>2</em></p><div class="xcard s1"><b>Tom B.</b><span>Kitchen island</span></div><div class="xcard s2"><b>Priya N.</b><span>Vanity unit</span></div></div>
+                  <div class="xcol"><p class="xch"><i class="c1"></i>New lead<em>3</em></p><div class="xcard xs2"><b>Olivia P.</b><span>Closet system</span></div><div class="xcard xs3"><b>Raj S.</b><span>Mudroom bench</span></div></div>
+                  <div class="xcol"><p class="xch"><i class="c2"></i>In progress<em>2</em></p><div class="xcard xs2"><b>Mike R.</b><span>Bathroom vanity</span></div><div class="xcard xs3"><b>Anna W.</b><span>Laundry room</span></div></div>
+                  <div class="xcol"><p class="xch"><i class="c3"></i>Paid<em>2</em></p><div class="xcard xs2"><b>Lena K.</b><span>Pantry wall</span></div><div class="xcard xs3"><b>Chris D.</b><span>Wet bar</span></div></div>
+                  <div class="xcol"><p class="xch"><i class="c4"></i>Delivery<em>2</em></p><div class="xcard xs1"><b>Tom B.</b><span>Kitchen island</span></div><div class="xcard xs2"><b>Priya N.</b><span>Vanity unit</span></div></div>
                 </div>
                 <div class="xmov"><b>Sarah M.</b><span>Kitchen remodel</span>
                   <em class="g1">New</em><em class="g2">Call booked</em><em class="g3">Deposit paid</em></div>
@@ -1218,7 +1218,7 @@
 
 <script>
 (function(){
-  var SEG=[{"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_211310_57d19c8a-5f60-495f-9f9c-c7d835baed88.mp4", "from": 0.3, "to": 3.7, "flip": true, "step": 0}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_213835_4e009cb6-ff20-497e-b2ed-cb83dbfe39d8.mp4", "from": 0.2, "to": 3.0, "zoom": "72% 45%", "step": 0}, {"t": "u", "id": "ui-land", "dur": 5.6, "step": 1}, {"t": "u", "id": "ui-crm", "dur": 5.6, "step": 2}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_213322_d532a2a9-4bdc-44cd-b53f-587d3d5f4b40.mp4", "from": 0.2, "to": 3.8, "step": 3}, {"t": "u", "id": "ui-ai", "dur": 6.2, "step": 3}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_220530_847b8f4d-b38b-441a-9792-b77a3ee36cb2.mp4", "from": 0.6, "to": 3.5, "step": 4}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_220530_847b8f4d-b38b-441a-9792-b77a3ee36cb2.mp4", "from": 0.2, "to": 6.8, "step": 4}, {"t": "u", "id": "ui-sys", "dur": 6.2, "step": 4}], STEPS=[["Реклама з AI-відео", "Відео без знімальної групи, яке зупиняє погляд"], ["Лендинг", "Сторінка, де клієнт одразу залишає заявку"], ["CRM", "Кожна заявка має статус: нова, в роботі, оплачено, доставка"], ["AI-асистент", "Готує рахунки й документи, дані з цеху одразу в CRM"], ["Своя система", "Усе разом і рішення саме під ваш бізнес"]], FADE=0.7;
+  var SEG=[{"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_211310_57d19c8a-5f60-495f-9f9c-c7d835baed88.mp4", "from": 0.3, "to": 3.7, "flip": true, "step": 0}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_213835_4e009cb6-ff20-497e-b2ed-cb83dbfe39d8.mp4", "from": 0.2, "to": 3.0, "zoom": "72% 45%", "step": 0}, {"t": "u", "id": "ui-land", "dur": 5.6, "step": 1}, {"t": "u", "id": "ui-crm", "dur": 5.6, "step": 2}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_213322_d532a2a9-4bdc-44cd-b53f-587d3d5f4b40.mp4", "from": 0.2, "to": 3.8, "step": 3}, {"t": "u", "id": "ui-ai", "dur": 6.2, "step": 3}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_220530_847b8f4d-b38b-441a-9792-b77a3ee36cb2.mp4", "from": 0.6, "to": 3.5, "step": 4}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_224938_13ef5e5c-ff6b-4cba-98e6-353d23223de2.mp4", "from": 0.2, "to": 6.8, "step": 4, "flip": true}, {"t": "u", "id": "ui-sys", "dur": 6.2, "step": 4}], STEPS=[["Реклама з AI-відео", "Відео без знімальної групи, яке зупиняє погляд"], ["Лендинг", "Сторінка, де клієнт одразу залишає заявку"], ["CRM", "Кожна заявка має статус: нова, в роботі, оплачено, доставка"], ["AI-асистент", "Готує рахунки й документи, дані з цеху одразу в CRM"], ["Своя система", "Усе разом і рішення саме під ваш бізнес"]], FADE=0.7;
   var film=document.querySelector(".xfilm"), hero=document.querySelector(".hero"), heroIn=document.querySelector(".hero-in"), box=document.querySelector(".xvids");
   var vids=[].slice.call(box.querySelectorAll("video"));
   var lis=[].slice.call(document.querySelectorAll(".xsteps li")), bars=lis.map(function(l){return l.querySelector("b");});
