@@ -169,10 +169,10 @@
 #ui-crm .c1{background:#3b82f6}#ui-crm .c2{background:#f59e0b}#ui-crm .c3{background:#16a34a}#ui-crm .c4{background:#8b5cf6}
 #ui-crm .xcard,#ui-crm .xmov{position:absolute;left:8px;right:8px;height:60px;border-radius:10px;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.08);padding:9px 10px;display:grid;align-content:start;gap:2px}
 #ui-crm .xcard.s1{top:34px}
-#ui-crm .xcard.s2{top:102px}
+#ui-crm .xcard.s2{top:118px}
 #ui-crm .xcard b,#ui-crm .xmov b{font-size:11px}
 #ui-crm .xcard span,#ui-crm .xmov span{font-size:9.5px;color:#64748b}
-#ui-crm .xmov{left:24px;right:auto;width:118px;top:86px;z-index:2;box-shadow:0 0 0 2px #fb923c,0 14px 26px -10px rgba(234,88,12,.55);opacity:0}
+#ui-crm .xmov{left:24px;right:auto;width:118px;height:74px;top:86px;z-index:2;box-shadow:0 0 0 2px #fb923c,0 14px 26px -10px rgba(234,88,12,.55);opacity:0}
 #ui-crm.run .xmov{animation:crm-move 4.6s .6s both}
 @keyframes crm-move{0%{opacity:0;transform:translateY(-18px)}8%{opacity:1;transform:none}30%{transform:none}40%,62%{transform:translateX(144px)}72%,100%{opacity:1;transform:translateX(288px)}}
 #ui-crm .xmov em{position:absolute;left:10px;bottom:8px;font-style:normal;font-size:8.5px;font-weight:600;padding:2px 7px;border-radius:999px;opacity:0}
@@ -215,7 +215,7 @@
 #ui-ai.run .xmini{animation:x-fade .3s 4.5s both}
 #ui-ai .xmini b{position:absolute;left:60px;top:8px;font-size:10px;padding:4px 10px;border-radius:8px;background:#fff;color:#0f172a;box-shadow:0 0 0 1.5px #a78bfa}
 #ui-ai.run .xmini b{animation:mini 1s 4.8s ease-in-out both}
-@keyframes mini{to{transform:translateX(250px)}}
+@keyframes mini{to{transform:translateX(190px)}}
 
 /* 4. own system */
 #ui-sys .xlines{position:absolute;inset:0;width:600px;height:430px;overflow:visible}
@@ -1123,7 +1123,7 @@
 
 <script>
 (function(){
-  var SEG=[{"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_211310_57d19c8a-5f60-495f-9f9c-c7d835baed88.mp4", "from": 0.3, "to": 3.7, "flip": true, "step": 0}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_213835_4e009cb6-ff20-497e-b2ed-cb83dbfe39d8.mp4", "from": 0.2, "to": 3.0, "zoom": "72% 45%", "step": 0}, {"t": "u", "id": "ui-land", "dur": 5.6, "step": 1}, {"t": "u", "id": "ui-crm", "dur": 5.6, "step": 2}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_213322_d532a2a9-4bdc-44cd-b53f-587d3d5f4b40.mp4", "from": 0.2, "to": 3.8, "step": 3}, {"t": "u", "id": "ui-ai", "dur": 6.2, "step": 3}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_213327_f6e7c507-2d57-4b7e-9635-986689114a7d.mp4", "from": 0.3, "to": 5.0, "step": 4}, {"t": "u", "id": "ui-sys", "dur": 6.2, "step": 4}], STEPS=[["Реклама з AI-відео", "Відео без знімальної групи, яке зупиняє погляд"], ["Лендинг", "Сторінка, де клієнт одразу залишає заявку"], ["CRM", "Кожна заявка має статус: нова, в роботі, оплачено, доставка"], ["AI-асистент", "Готує рахунки й документи, дані з цеху одразу в CRM"], ["Своя система", "Усе разом і рішення саме під ваш бізнес"]], FADE=0.7;
+  var SEG=[{"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_211310_57d19c8a-5f60-495f-9f9c-c7d835baed88.mp4", "from": 0.3, "to": 3.7, "flip": true, "step": 0}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_213835_4e009cb6-ff20-497e-b2ed-cb83dbfe39d8.mp4", "from": 0.2, "to": 3.0, "zoom": "72% 45%", "step": 0}, {"t": "u", "id": "ui-land", "dur": 5.6, "step": 1}, {"t": "u", "id": "ui-crm", "dur": 5.6, "step": 2}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_213322_d532a2a9-4bdc-44cd-b53f-587d3d5f4b40.mp4", "from": 0.2, "to": 3.8, "step": 3}, {"t": "u", "id": "ui-ai", "dur": 6.2, "step": 3}, {"t": "v", "src": "https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/hf_20261207_220530_847b8f4d-b38b-441a-9792-b77a3ee36cb2.mp4", "from": 0.6, "to": 6.8, "step": 4}, {"t": "u", "id": "ui-sys", "dur": 6.2, "step": 4}], STEPS=[["Реклама з AI-відео", "Відео без знімальної групи, яке зупиняє погляд"], ["Лендинг", "Сторінка, де клієнт одразу залишає заявку"], ["CRM", "Кожна заявка має статус: нова, в роботі, оплачено, доставка"], ["AI-асистент", "Готує рахунки й документи, дані з цеху одразу в CRM"], ["Своя система", "Усе разом і рішення саме під ваш бізнес"]], FADE=0.7;
   var film=document.querySelector(".xfilm"), hero=document.querySelector(".hero"), heroIn=document.querySelector(".hero-in"), box=document.querySelector(".xvids");
   var vids=[].slice.call(box.querySelectorAll("video"));
   var lis=[].slice.call(document.querySelectorAll(".xsteps li")), bars=lis.map(function(l){return l.querySelector("b");});
