@@ -486,3 +486,27 @@
   .hero h1{font-size:3.15rem}
   .cs{flex-basis:96%}
 }
+
+/* Dec 9 (Alex): header sits closer to the top and gets slimmer once the page scrolls */
+.top{padding-top:.75rem;transition:padding-top .35s var(--ease)}
+@media (min-width:1024px){
+  .top{padding-top:1rem}
+  .top.scrolled{padding-top:.5rem}
+  .top.scrolled .pill{padding:2px}
+  .top .brand img{transition:width .35s var(--ease),height .35s var(--ease)}
+  .top.scrolled .brand img{width:32px;height:32px}
+  .top.scrolled .btn-top{height:2.35rem}
+}
+
+/* Dec 9 (Alex): cases row runs edge to edge, so no card shadow or edge is cut off at the column,
+   and the cards sit on the page background (no own glass panel) */
+#cases{overflow-x:clip}
+#cases .cs-track{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);gap:2.5rem;padding-bottom:1.5rem}
+#cases .cs.glass{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible;padding:0}
+#cases .cs.glass::before,#cases .cs.glass::after{display:none}
+#cases .cs{transition:opacity .5s var(--ease)}
+#cases .cs:not(.on){opacity:.28}
+@media (min-width:1024px){
+  #cases .cs{flex-basis:100%}
+  #cases .cs-tx{padding:.75rem 0 0 1.5rem}
+}

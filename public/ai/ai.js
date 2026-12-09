@@ -178,21 +178,29 @@
     var dots = [];
     cards.forEach(function () { var i = document.createElement('i'); dotsBox.appendChild(i); dots.push(i); });
     var cur = 0;
+    // the row runs edge to edge (padding = side gutter), so positions are counted from the gutter
+    function gut() { return parseFloat(getComputedStyle(track).paddingLeft) || 0; }
+    function pos(c) { return c.offsetLeft - track.offsetLeft - gut(); }
+    // scroll-padding % counts from the row itself, so the gutter is set in px here
+    function snapPad() { track.style.scrollPaddingInline = gut() + 'px'; }
+    snapPad();
+    track.scrollLeft = 0;
     function idx() {
       var best = 0, bd = Infinity, x = track.scrollLeft;
-      cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft - track.offsetLeft - x); if (d < bd) { bd = d; best = i; } });
+      cards.forEach(function (c, i) { var d = Math.abs(pos(c) - x); if (d < bd) { bd = d; best = i; } });
       return best;
     }
     function paint() {
       cur = idx();
       if (count) count.innerHTML = '<b>' + pad(cur + 1) + '</b> / ' + pad(cards.length);
       dots.forEach(function (d, i) { d.classList.toggle('on', i === cur); });
+      cards.forEach(function (c, i) { c.classList.toggle('on', i === cur); });
       if (prev) prev.disabled = cur === 0;
       if (next) next.disabled = cur === cards.length - 1;
     }
     function go(i) {
       i = Math.max(0, Math.min(cards.length - 1, i));
-      track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      track.scrollTo({ left: pos(cards[i]), behavior: 'smooth' });
     }
     var raf = 0;
     track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, { passive: true });
@@ -202,7 +210,7 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
     });
-    window.addEventListener('resize', paint);
+    window.addEventListener('resize', function () { snapPad(); paint(); });
     paint();
   }
 
