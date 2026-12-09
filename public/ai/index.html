@@ -311,6 +311,9 @@
 
       <div class="cs-tabs" role="group" aria-label="Список кейсів" data-i-aria="csTabsAria"></div>
 
+      <div class="cs-row">
+        <button type="button" class="cs-side cs-prev" aria-label="Попередній кейс" data-i-aria="prevAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="cs-side cs-next" aria-label="Наступний кейс" data-i-aria="nextAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
       <div class="cs-track" tabindex="0" aria-label="Кейси" data-i-aria="csAria">
 
         <!-- Case 1: sausage production, own platform (real screens, client names blurred) -->
@@ -344,39 +347,81 @@
         </article>
         <!-- Case 2: renovation company (name hidden by agreement) -->
         <article class="glass cs" data-name="Продавець плівки">
-          <div class="cs-media" style="--ar:16/11">
-            <div class="cs-stage">
-              <div class="sl on">
-                <div class="pipe">
-                  <div class="pp-col">
-                    <p class="pp-h" data-i="ppH1">Залучення</p>
-                    <span class="pp-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><b data-i="pp1">Просування</b></span>
-                    <span class="pp-n segs"><b data-i="pp2">Лендинг під сегмент</b><em><i>1</i><i>2</i><i>3</i></em></span>
-                  </div>
-                  <span class="pp-ar"></span>
-                  <div class="pp-col">
-                    <p class="pp-h" data-i="ppH2">Заявка</p>
-                    <span class="pp-n hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><b data-i="pp3">SMS-відповідь одразу</b></span>
-                    <span class="pp-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b data-i="pp4">CRM: заявка з міткою сегмента</b></span>
-                  </div>
-                  <span class="pp-ar"></span>
-                  <div class="pp-col">
-                    <p class="pp-h" data-i="ppH3">Відділи</p>
-                    <div class="kanban"><span data-i="pp5">Оплата</span><span data-i="pp6">Склад</span><span data-i="pp7">Доставка</span></div>
-                    <p class="pp-stat"><b>−50%</b><span data-i="pp8">адміністративної роботи</span></p>
+          <div class="cs-media" data-gal>
+            <div class="cs-win">
+              <div class="cs-win-bar" aria-hidden="true"><i></i><i></i><i></i><span data-i="f0bar">Продавець плівки · як працювала система</span></div>
+              <div class="cs-stage fx" style="--ar:16/9">
+
+                <!-- before: Trello, manual documents, one site for everyone -->
+                <div class="sl on">
+                  <div class="fx-before">
+                    <div class="fx-trello">
+                      <p class="fx-h"><b>Trello</b><span data-i="f1h">дошка замовлень</span></p>
+                      <div class="fx-lists">
+                        <div><p data-i="f1l1">Нові</p><span></span><span class="w2"></span><span></span></div>
+                        <div><p data-i="f1l2">В роботі</p><span class="w2"></span><span class="lost"><em data-i="f1lost">Клієнт оплатив 3 дні тому. Склад не знає</em></span></div>
+                        <div><p data-i="f1l3">Відвантажено?</p><span class="q">?</span></div>
+                      </div>
+                    </div>
+                    <div class="fx-side">
+                      <div class="fx-note"><b data-i="f1n1">Документи вручну</b><span data-i="f1n1s">рахунки й накладні пересилали по пошті</span></div>
+                      <div class="fx-note"><b data-i="f1n2">Людський фактор</b><span data-i="f1n2s">щось забули, щось загубилось</span></div>
+                      <div class="fx-site"><p data-i="f1site">Один сайт для всіх</p><div><i>?</i><i>?</i><i>?</i></div><span data-i="f1sites">люди не розуміли, чи це для них</span></div>
+                    </div>
                   </div>
                 </div>
+
+                <!-- ads and a landing for each audience segment -->
+                <div class="sl">
+                  <div class="fx-segs">
+                    <div class="fx-seg sg1"><div class="fx-ad"><em data-i="f2ad1">Реклама</em><b data-i="f2s1">Готелі</b></div><div class="fx-land"><small data-i="f2l1">Свій лендинг</small><i class="w"></i><i class="w2"></i><span data-i="f2btn1">Залишити заявку</span></div></div>
+                    <div class="fx-seg sg2"><div class="fx-ad"><em data-i="f2ad2">Реклама</em><b data-i="f2s2">Лікарні</b></div><div class="fx-land"><small data-i="f2l2">Свій лендинг</small><i class="w"></i><i class="w2"></i><span data-i="f2btn2">Залишити заявку</span></div></div>
+                    <div class="fx-seg sg3"><div class="fx-ad"><em data-i="f2ad3">Реклама</em><b data-i="f2s3">Кафе і ресторани</b></div><div class="fx-land"><small data-i="f2l3">Свій лендинг</small><i class="w"></i><i class="w2"></i><span data-i="f2btn3">Залишити заявку</span></div></div>
+                    <div class="fx-seg sg4"><div class="fx-ad"><em data-i="f2ad4">Реклама</em><b data-i="f2s4">Приватні клієнти: нова кухня</b></div><div class="fx-land"><small data-i="f2l4">Свій лендинг</small><i class="w"></i><i class="w2"></i><span data-i="f2btn4">Залишити заявку</span></div></div>
+                    <p class="fx-segs-cap" data-i="f2cap">4 сегменти: своя реклама і свій лендинг для кожного. Заявка приходить у CRM з міткою сегмента</p>
+                  </div>
+                </div>
+
+                <!-- one Zoho CRM: cards move through stages, departments get notified -->
+                <div class="sl">
+                  <div class="fx-crm">
+                    <p class="fx-h"><b>Zoho CRM</b><span data-i="f3h">угоди</span></p>
+                    <div class="fx-cols">
+                      <div><p data-i="f3c1">Нова заявка</p><span class="t1"></span><span class="t2"></span></div>
+                      <div><p data-i="f3c2">Зв'язались</p><span class="t3"></span></div>
+                      <div><p data-i="f3c3">Оплачено</p><span class="t2"></span><span class="t1"></span></div>
+                      <div><p data-i="f3c4">Склад</p><span class="t3"></span></div>
+                      <div><p data-i="f3c5">Доставлено</p><span class="t1"></span><span class="t3"></span><span class="t2"></span></div>
+                      <span class="fx-move"><b data-i="f3card">Заявка · готель</b><i></i></span>
+                    </div>
+                    <div class="fx-toast"><span class="a" data-i="f3t1">Нова заявка: відділ продажів отримав сповіщення</span><span class="b" data-i="f3t2">Оплату отримано: склад збирає замовлення</span><span class="c" data-i="f3t3">Доставлено: власник бачить це в CRM</span></div>
+                  </div>
+                </div>
+
+                <!-- result -->
+                <div class="sl">
+                  <div class="fx-res">
+                    <div><b>−50%</b><span data-i="f4r1">адміністративної роботи</span></div>
+                    <div><b>×2</b><span data-i="f4r2">клієнтів завдяки рекламі під сегменти</span></div>
+                    <div><b data-i="f4r3b">1 система</b><span data-i="f4r3">замість Trello, пошти й таблиць. Нічого не губиться</span></div>
+                    <p data-i="f4cap">Власник бачить усю картину і, як капітан, вирішує, куди рухатись далі</p>
+                  </div>
+                </div>
+
               </div>
+            </div>
+            <div class="cs-thumbs" role="group" aria-label="Екрани" data-i-aria="scrAria">
+              <button type="button" class="on" data-i="f1t">Було</button><button type="button" data-i="f2t">Реклама і лендинги</button><button type="button" data-i="f3t">Zoho CRM</button><button type="button" data-i="f4t">Результат</button>
             </div>
             <p class="cs-cap" data-i="cap2">Схема системи. Назву компанії не розкриваємо.</p>
           </div>
           <div class="cs-tx">
             <p class="cs-tag" data-i="c2tag">Плівка для ремонту · Канада</p>
-            <h3 data-i="c2h">Продавець плівки: від заявки до доставки без втрат</h3>
+            <h3 data-i="f0h">Продавець плівки: від заявки до доставки без втрат</h3>
             <dl class="bza">
-              <div><dt data-i="lb1b">Було</dt><dd data-i="c2a">Один великий сайт для всіх. Бухгалтерія отримувала оплату, а склад не знав про замовлення: клієнт заплатив і чекав.</dd></div>
-              <div><dt data-i="lb2b">Зробили</dt><dd data-i="c2b">Окремий лендинг і пропозиція для кожного сегмента клієнтів. SMS-відповідь одразу після заявки. Заявка сама йде в CRM, а оплата, склад і доставка пов'язані.</dd></div>
-              <div><dt data-i="lb3b">Змінилось</dt><dd data-i="c2c">Адміністративної роботи на 50% менше.</dd></div>
+              <div><dt data-i="lb1b">Було</dt><dd data-i="f0a">Замовлення в Trello, документи передавали вручну. Людський фактор: клієнт оплатив, а склад про це не знав. Один сайт для всіх, і люди не розуміли, чи це для них.</dd></div>
+              <div><dt data-i="lb2b">Зробили</dt><dd data-i="f0b">Рекламу і окремий лендинг під кожен сегмент. Усе звели в Zoho CRM: у кожної заявки своя картка й етап, відділи отримують сповіщення, продажі, оплата, склад і доставка в одній системі.</dd></div>
+              <div><dt data-i="lb3b">Змінилось</dt><dd data-i="f0c">Адміністративної роботи на 50% менше, клієнтів у 2 рази більше. Нічого не губиться, а власник бачить усю картину й вирішує, куди рухатись далі.</dd></div>
             </dl>
             <p class="fit" data-i="c2fit">Підійде, якщо заявки йдуть з кількох каналів, а відділів більше одного.</p>
           </div>
@@ -537,10 +582,11 @@
         </article>
 
       </div>
+      </div>
       <div class="cs-foot">
         <button type="button" class="cs-prev" aria-label="Попередній кейс" data-i-aria="prevAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
         <div class="cs-dots" aria-hidden="true"></div>
-        <button type="button" class="cs-next"><span class="lb" data-i="csNextLb">Наступний кейс</span><b class="nm"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="cs-next" aria-label="Наступний кейс" data-i-aria="nextAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
   </section>

@@ -170,8 +170,9 @@
   var track = document.querySelector('.cs-track');
   if (track) {
     var cards = track.querySelectorAll('.cs');
-    var prev = document.querySelector('.cs-prev');
-    var next = document.querySelector('.cs-next');
+    // arrows: at the sides of the case on a computer, next to the dots on a phone
+    var prevs = document.querySelectorAll('.cs-prev');
+    var nexts = document.querySelectorAll('.cs-next');
     var count = document.querySelector('.cs-count');
     var dotsBox = document.querySelector('.cs-dots');
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -188,9 +189,6 @@
       b.addEventListener('click', function () { go(i); });
       tabsBox.appendChild(b); tabs.push(b);
     });
-    var nextName = next && next.querySelector('.nm');
-    var nextLb = next && next.querySelector('.lb');
-    var lbNext = nextLb ? nextLb.textContent : '';
     // the row runs edge to edge (padding = side gutter), so positions are counted from the gutter
     function gut() { return parseFloat(getComputedStyle(track).paddingLeft) || 0; }
     function pos(c) { return c.offsetLeft - track.offsetLeft - gut(); }
@@ -209,10 +207,9 @@
       dots.forEach(function (d, i) { d.classList.toggle('on', i === cur); });
       cards.forEach(function (c, i) { c.classList.toggle('on', i === cur); });
       fit();
-      if (prev) prev.disabled = cur === 0;
+      prevs.forEach(function (b) { b.disabled = cur === 0; });
       var last = cur === cards.length - 1;
-      if (nextName) nextName.textContent = cards[last ? 0 : cur + 1].getAttribute('data-name') || '';
-      if (nextLb) nextLb.textContent = last ? 'З початку' : lbNext;
+      nexts.forEach(function (b) { b.disabled = last; });
       tabs.forEach(function (b, i) {
         b.classList.toggle('on', i === cur);
         b.setAttribute('aria-pressed', String(i === cur));
@@ -235,8 +232,8 @@
     }
     var raf = 0;
     track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, { passive: true });
-    if (prev) prev.addEventListener('click', function () { go(cur - 1); });
-    if (next) next.addEventListener('click', function () { go(cur === cards.length - 1 ? 0 : cur + 1); });
+    prevs.forEach(function (b) { b.addEventListener('click', function () { go(cur - 1); }); });
+    nexts.forEach(function (b) { b.addEventListener('click', function () { go(cur + 1); }); });
     // the faded neighbour case is clickable: it slides in
     cards.forEach(function (c, i) {
       c.addEventListener('click', function (e) { if (i !== cur) { e.preventDefault(); e.stopPropagation(); go(i); } }, true);
