@@ -307,17 +307,14 @@
             <span class="anim-italic t3"><span class="acc" data-i="csH2">гортайте</span></span>
           </h2>
         </div>
-        <div class="cs-nav anim-fade-up t3">
-          <button type="button" class="cs-prev" aria-label="Попередній кейс" data-i-aria="prevAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <span class="cs-count"><b>01</b> / 07</span>
-          <button type="button" class="cs-next" aria-label="Наступний кейс" data-i-aria="nextAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
       </div>
+
+      <div class="cs-tabs" role="group" aria-label="Список кейсів" data-i-aria="csTabsAria"></div>
 
       <div class="cs-track" tabindex="0" aria-label="Кейси" data-i-aria="csAria">
 
         <!-- Case 1: sausage production, own platform (real screens, client names blurred) -->
-        <article class="glass cs">
+        <article class="glass cs" data-name="Ковбасний цех">
           <div class="cs-media" data-gal>
             <div class="cs-win">
               <div class="cs-win-bar" aria-hidden="true"><i></i><i></i><i></i><span data-i="w1bar">Платформа цеху · вхід за паролем</span></div>
@@ -346,7 +343,7 @@
           </div>
         </article>
         <!-- Case 2: renovation company (name hidden by agreement) -->
-        <article class="glass cs">
+        <article class="glass cs" data-name="Продавець плівки">
           <div class="cs-media" style="--ar:16/11">
             <div class="cs-stage">
               <div class="sl on">
@@ -386,7 +383,7 @@
         </article>
 
         <!-- Case 3: CV system for tenders (client name hidden) -->
-        <article class="glass cs">
+        <article class="glass cs" data-name="Резюме під тендер">
           <div class="cs-media" style="--ar:16/11">
             <div class="cs-stage">
               <div class="sl on">
@@ -421,7 +418,7 @@
         </article>
 
         <!-- Case 4: developer concept (name hidden by agreement) -->
-        <article class="glass cs">
+        <article class="glass cs" data-name="Забудовник">
           <div class="cs-media" data-gal style="--ar:1400/528">
             <div class="cs-stage shot">
               <div class="sl on"><img src="/ai/img/origin-segments.webp" width="1400" height="528" alt="Чотири групи покупців одного будинку" data-i-alt="o1alt" loading="lazy" decoding="async" data-zoom></div>
@@ -448,7 +445,7 @@
         </article>
 
         <!-- Case 5: sites made with AI -->
-        <article class="glass cs">
+        <article class="glass cs" data-name="Сайти з AI">
           <div class="cs-media" data-gal style="--ar:16/10">
             <div class="cs-stage shot browser-st">
               <div class="sl on" data-url="https://www.craftlions.ca/experts/"><img src="/ai/img/site-experts.webp" width="1280" height="800" alt="Сайт онлайн-курсів" data-i-alt="s1alt" loading="lazy" decoding="async" data-zoom></div>
@@ -479,7 +476,7 @@
         </article>
 
         <!-- Case 6: agency years -->
-        <article class="glass cs">
+        <article class="glass cs" data-name="Воронки продажів">
           <div class="cs-media" style="--ar:16/11">
             <div class="cs-stage">
               <div class="sl on">
@@ -515,7 +512,7 @@
         </article>
 
         <!-- Case 7: English Lions -->
-        <article class="glass cs">
+        <article class="glass cs" data-name="English Lions">
           <div class="cs-media" data-gal style="--ar:1400/580">
             <div class="cs-stage shot">
               <div class="sl on"><img src="/ai/img/el-watch.webp" width="1400" height="580" alt="Відео з субтитрами, слово підсвічується під час звуку" data-i-alt="e1alt" loading="lazy" decoding="async" data-zoom></div>
@@ -540,7 +537,11 @@
         </article>
 
       </div>
-      <div class="cs-dots" aria-hidden="true"></div>
+      <div class="cs-foot">
+        <button type="button" class="cs-prev" aria-label="Попередній кейс" data-i-aria="prevAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="cs-dots" aria-hidden="true"></div>
+        <button type="button" class="cs-next"><span class="lb" data-i="csNextLb">Наступний кейс</span><b class="nm"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
   </section>
   </div>

@@ -178,6 +178,19 @@
     var dots = [];
     cards.forEach(function () { var i = document.createElement('i'); dotsBox.appendChild(i); dots.push(i); });
     var cur = 0;
+    // list of all cases above the row (names from data-name)
+    var tabsBox = document.querySelector('.cs-tabs');
+    var tabs = [];
+    if (tabsBox) cards.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<i>' + pad(i + 1) + '</i>' + (c.getAttribute('data-name') || ('#' + (i + 1)));
+      b.addEventListener('click', function () { go(i); });
+      tabsBox.appendChild(b); tabs.push(b);
+    });
+    var nextName = next && next.querySelector('.nm');
+    var nextLb = next && next.querySelector('.lb');
+    var lbNext = nextLb ? nextLb.textContent : '';
     // the row runs edge to edge (padding = side gutter), so positions are counted from the gutter
     function gut() { return parseFloat(getComputedStyle(track).paddingLeft) || 0; }
     function pos(c) { return c.offsetLeft - track.offsetLeft - gut(); }
@@ -197,11 +210,20 @@
       cards.forEach(function (c, i) { c.classList.toggle('on', i === cur); });
       fit();
       if (prev) prev.disabled = cur === 0;
-      if (next) next.disabled = cur === cards.length - 1;
+      var last = cur === cards.length - 1;
+      if (nextName) nextName.textContent = cards[last ? 0 : cur + 1].getAttribute('data-name') || '';
+      if (nextLb) nextLb.textContent = last ? 'З початку' : lbNext;
+      tabs.forEach(function (b, i) {
+        b.classList.toggle('on', i === cur);
+        b.setAttribute('aria-pressed', String(i === cur));
+        if (i === cur && tabsBox.scrollWidth > tabsBox.clientWidth) {
+          var x = b.offsetLeft - tabsBox.offsetLeft - (tabsBox.clientWidth - b.offsetWidth) / 2;
+          tabsBox.scrollTo({ left: Math.max(0, x), behavior: 'smooth' });
+        }
+      });
     }
-    // phones and tablets: the row is as tall as the case on screen, so the dots stay close to it
+    // the row is as tall as the case on screen, so the dots and the next button stay close to it
     function fit() {
-      if (window.innerWidth >= 1024) { track.style.height = ''; return; }
       var st = getComputedStyle(track);
       track.style.height = (cards[cur].offsetHeight + parseFloat(st.paddingTop) + parseFloat(st.paddingBottom)) + 'px';
     }
@@ -214,7 +236,11 @@
     var raf = 0;
     track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, { passive: true });
     if (prev) prev.addEventListener('click', function () { go(cur - 1); });
-    if (next) next.addEventListener('click', function () { go(cur + 1); });
+    if (next) next.addEventListener('click', function () { go(cur === cards.length - 1 ? 0 : cur + 1); });
+    // the faded neighbour case is clickable: it slides in
+    cards.forEach(function (c, i) {
+      c.addEventListener('click', function (e) { if (i !== cur) { e.preventDefault(); e.stopPropagation(); go(i); } }, true);
+    });
     track.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }

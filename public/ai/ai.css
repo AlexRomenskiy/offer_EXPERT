@@ -523,9 +523,35 @@
 
 /* Dec 9: on phones and tablets the row takes the height of the case on screen,
    so the dots sit right under it (set in ai.js) */
-@media (max-width:1023px){
-  #cases .cs-track{align-items:flex-start;overflow-y:hidden;transition:height .35s var(--ease)}
-}
+#cases .cs-track{align-items:flex-start;overflow-y:hidden;transition:height .35s var(--ease)}
 @media (min-width:1024px){
   #cases .cs:has(.cs-win){grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:1rem}
+}
+
+/* Dec 9 (Alex): clear case navigation. A list of all cases above the row,
+   and under the case: back arrow, dots, "next case: name" button */
+#cases .head-row{margin-bottom:1.25rem}
+.cs-tabs{display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;margin:0 0 1.75rem;padding:.2rem .1rem;scroll-behavior:smooth}
+.cs-tabs::-webkit-scrollbar{display:none}
+.cs-tabs button{flex:none;display:inline-flex;align-items:center;gap:.55rem;height:2.6rem;padding:0 1.1rem 0 .95rem;border-radius:999px;font-size:.86rem;font-weight:600;color:var(--ink-2);background:rgba(255,255,255,.72);border:1px solid rgba(226,232,240,.95);box-shadow:0 6px 16px rgba(15,23,42,.05);transition:background .3s,color .3s,border-color .3s}
+.cs-tabs button i{font-style:normal;font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--muted);transition:color .3s}
+.cs-tabs button:hover{color:var(--blue)}
+.cs-tabs button.on{color:#fff;background:var(--navy);border-color:var(--navy)}
+.cs-tabs button.on i{color:rgba(255,255,255,.55)}
+#cases .cs:not(.on){cursor:pointer}
+.cs-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.75rem}
+.cs-foot .cs-dots{margin:0;flex:1}
+.cs-foot .cs-prev{flex:none;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.8);border:1px solid rgba(226,232,240,.95);color:var(--ink-2);box-shadow:0 8px 20px rgba(15,23,42,.08);transition:background .3s,color .3s,opacity .3s}
+.cs-foot .cs-prev:hover{background:#fff;color:var(--blue)}
+.cs-foot .cs-prev[disabled]{opacity:.3;pointer-events:none}
+.cs-foot .cs-prev svg{width:18px;height:18px}
+.cs-foot .cs-next{flex:none;display:inline-flex;align-items:center;gap:.55rem;height:3rem;padding:0 1.15rem 0 1.4rem;border-radius:999px;font-size:.9rem;font-weight:600;color:#fff;background:linear-gradient(135deg,#0b1f4a,#175ae8);box-shadow:0 14px 30px -12px rgba(23,90,232,.6);transition:transform .3s var(--ease),box-shadow .3s}
+.cs-foot .cs-next:hover{transform:translateX(3px);box-shadow:0 18px 36px -12px rgba(23,90,232,.7)}
+.cs-foot .cs-next .lb{font-weight:500;opacity:.7}
+.cs-foot .cs-next .lb::after{content:" ·"}
+.cs-foot .cs-next svg{width:18px;height:18px}
+@media (max-width:767px){
+  .cs-tabs{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);margin-bottom:1.25rem}
+  .cs-foot{flex-wrap:wrap;gap:.75rem}
+  .cs-foot .cs-next{order:3;width:100%;justify-content:center}
 }
