@@ -195,9 +195,18 @@
       if (count) count.innerHTML = '<b>' + pad(cur + 1) + '</b> / ' + pad(cards.length);
       dots.forEach(function (d, i) { d.classList.toggle('on', i === cur); });
       cards.forEach(function (c, i) { c.classList.toggle('on', i === cur); });
+      fit();
       if (prev) prev.disabled = cur === 0;
       if (next) next.disabled = cur === cards.length - 1;
     }
+    // phones and tablets: the row is as tall as the case on screen, so the dots stay close to it
+    function fit() {
+      if (window.innerWidth >= 1024) { track.style.height = ''; return; }
+      var st = getComputedStyle(track);
+      track.style.height = (cards[cur].offsetHeight + parseFloat(st.paddingTop) + parseFloat(st.paddingBottom)) + 'px';
+    }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { fit(); }); cards.forEach(function (c) { ro.observe(c); }); }
+    window.addEventListener('load', function () { fit(); });
     function go(i) {
       i = Math.max(0, Math.min(cards.length - 1, i));
       track.scrollTo({ left: pos(cards[i]), behavior: 'smooth' });
