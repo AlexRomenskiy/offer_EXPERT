@@ -16,7 +16,8 @@
     { "source": "/app.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/en", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/en/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
-    { "source": "/demo/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+    { "source": "/demo/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/audit/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
   ],
   "rewrites": [
     { "source": "/origin", "destination": "/origin/index.html" },
@@ -31,6 +32,8 @@
     { "source": "/leads/terms/", "destination": "/leads/terms/index.html" },
     { "source": "/demo/assistant", "destination": "/demo/assistant/index.html" },
     { "source": "/demo/assistant/", "destination": "/demo/assistant/index.html" },
+    { "source": "/audit/:slug", "destination": "/audit/:slug/index.html" },
+    { "source": "/audit/:slug/", "destination": "/audit/:slug/index.html" },
     { "source": "/((?!api/).*)", "destination": "/app.html" }
   ]
 }
