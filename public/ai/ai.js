@@ -263,6 +263,70 @@
     show(0);
   });
 
+  // Zoho CRM demo: requests move smoothly stage by stage, new ones arrive; after 5 delivered the board starts again
+  document.querySelectorAll('[data-kanban]').forEach(function (kb) {
+    var cols = Array.prototype.slice.call(kb.children);
+    var sl = kb.closest('.sl'), cs = kb.closest('.cs');
+    var start = cols.map(function (c) { return Array.prototype.slice.call(c.querySelectorAll('.fx-card')); });
+    var all = [].concat.apply([], start);
+    var pool = [2, 3, 0, 4, 1].map(function (i) { return all[i]; }).filter(Boolean);
+    var EASE = 'cubic-bezier(.65,0,.35,1)';
+    var order = [3, 2, 1, 0, -1];
+    var step = 0, arrivals = 0, hold = 0, wait = 0, vis = false, was = false, busy = false;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function cards(c) { return c.querySelectorAll('.fx-card'); }
+    function count() { cols.forEach(function (c) { var e = c.querySelector('p em'); if (e) e.textContent = cards(c).length; }); }
+    function reset() {
+      cols.forEach(function (c, i) {
+        Array.prototype.forEach.call(cards(c), function (k) { k.remove(); });
+        start[i].forEach(function (k) { k.classList.remove('hot'); c.appendChild(k); });
+      });
+      step = 0; arrivals = 0; hold = 0; count();
+    }
+    function flip(mutate) {
+      Array.prototype.forEach.call(kb.querySelectorAll('.fx-card'), function (k) { k._r = k.getBoundingClientRect(); });
+      mutate();
+      Array.prototype.forEach.call(kb.querySelectorAll('.fx-card'), function (k) {
+        var r = k.getBoundingClientRect(), f = k._r; k._r = null;
+        if (!k.animate) return;
+        if (!f) { k.animate([{ opacity: 0, transform: 'translateY(-30%) scale(.95)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' }); return; }
+        var dx = f.left - r.left, dy = f.top - r.top;
+        if (Math.abs(dx) > .5 || Math.abs(dy) > .5) k.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 900, easing: EASE });
+      });
+      count();
+    }
+    function lift(k) { k.classList.add('hot'); setTimeout(function () { k.classList.remove('hot'); }, 1100); }
+    function glow(c) { c.style.background = '#e3ebfb'; setTimeout(function () { c.style.background = ''; }, 1000); }
+    function tick() {
+      if (wait) { wait--; return; }
+      if (cards(cols[4]).length >= 5) {
+        if (++hold < 2) return;
+        busy = true; kb.classList.add('out');
+        setTimeout(function () { reset(); wait = 1; kb.classList.remove('out'); busy = false; }, 500);
+        return;
+      }
+      for (var n = 0; n < order.length; n++) {
+        var a = order[step % order.length]; step++;
+        if (a < 0) {
+          if (cards(cols[0]).length < 2 && pool.length) {
+            var k = pool[arrivals++ % pool.length].cloneNode(true); k.classList.remove('hot');
+            flip(function () { cols[0].appendChild(k); }); glow(cols[0]); return;
+          }
+          continue;
+        }
+        var m = cols[a].querySelector('.fx-card');
+        if (m) { lift(m); flip(function () { cols[a + 1].appendChild(m); }); glow(cols[a + 1]); return; }
+      }
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.4 }).observe(kb);
+    setInterval(function () {
+      var on = vis && !document.hidden && sl && sl.classList.contains('on') && (!cs || cs.classList.contains('on'));
+      if (on && !was && !busy) { reset(); was = on; return; }
+      was = on;
+      if (on && !busy) tick();
+    }, 1250);
+  });
+
   // Zoom a screenshot without leaving the page
   var zoom = document.querySelector('dialog.zoom');
   if (zoom && zoom.showModal) {
