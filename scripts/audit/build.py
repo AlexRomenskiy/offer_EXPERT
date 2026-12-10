@@ -35,18 +35,20 @@ T = {
   'lead': 'Я прошёл путь нового клиента: нашёл вас в Google, открыл сайт и соцсети, почитал отзывы. Ниже то, что уже работает, где люди теряются и что поправить в первую очередь.',
   'role': 'Craft Lions · маркетинг и AI для бизнеса',
   'cta': 'Получить полный аудит', 'wa': 'Написать в WhatsApp', 'pdf': 'Скачать PDF',
-  'k_eb': 'Главное за 30 секунд', 'k_h': 'Три вещи, которые <span class="hl">стоит знать</span>',
-  'a_eb': 'Разбор по направлениям', 'a_h': 'Что видит <span class="hl">ваш клиент</span>',
-  'a_sub': 'Круг показывает, сколько проверок пройдено. Нажмите на круг, чтобы открыть разбор.',
-  'checks': 'проверок', 'of': 'из', 'works': 'Работает', 'hurts': 'Мешает', 'checked': 'Проверено',
-  'r_eb': 'Отзывы Google за 12 месяцев', 'r_h': 'Что говорят <span class="hl">клиенты</span>',
-  'r_ring': 'оценок за год на 4-5★', 'r_of': '{good} из {total}', 'r_text': 'отзывов с текстом: {n}',
-  'praise': 'За что хвалят', 'complain': 'На что жалуются', 'rev': ('отзыв', 'отзыва', 'отзывов'),
+  'j_h': 'Путь клиента к вам', 'j_ok': 'работает', 'j_bad': 'здесь теряете', 'j_more': 'Смотреть разбор',
+  'k_eb': 'Главное за 30 секунд', 'k_h': 'Путь клиента: <span class="hl">где он теряется</span>',
+  'k_sub': 'Нажмите на шаг, чтобы открыть подробности.',
+  'st': {'ok': 'Сильная сторона', 'up': 'Можно усилить', 'risk': 'Есть риск', 'bad': 'Теряете клиентов'},
+  'checked': 'Что я проверил', 'works': 'Работает', 'hurts': 'Мешает',
+  'r_of': '{good} из {total}', 'r_ring': 'оценок за год на 4-5★',
+  'r_cap': 'По отзывам в Google за 12 месяцев: {total} оценок, {text_n} из них с текстом.',
+  'good_t': 'Хорошо: за что хвалят', 'bad_t': 'Плохо: на что жалуются',
+  'up_t': 'Что усилить', 'fix_t': 'Над чем поработать', 'rev': ('отзыв', 'отзыва', 'отзывов'),
   'p_eb': 'План на 2 недели', 'p_h': 'С чего начать: <span class="hl">по неделям</span>',
   'week': 'Неделя', 'self': 'Своими силами', 'help': 'Лучше с помощью',
   'n_eb': 'Что дальше', 'n_h': 'Это 15 минут снаружи. <span class="hl">Полный аудит</span> покажет, что внутри',
-  'n1': ('Тайный покупатель', 'Звоню и оставляю заявку как новый клиент: как быстро отвечают, что говорят, перезванивают ли.'),
-  'n1c': ('скорость ответа', 'что говорят', 'перезвон'),
+  'n1': ('Где уходят клиенты', 'Пройду весь путь клиента от поиска до покупки, в том числе как отвечают на звонок и заявку. Покажу, где люди уходят и почему.'),
+  'n1c': ('поиск', 'сайт', 'звонок', 'покупка'),
   'n2': ('3-5 сильных конкурентов', 'Их процессы, сильные и слабые стороны и что из этого стоит внедрить у вас.'),
   'n2c': 'вы',
   'n3': ('Стратегия в 2-3 вариантах', 'От простого к расширенному: шаги, сроки и бюджет на каждом уровне. Выбираете вы.'),
@@ -60,18 +62,20 @@ T = {
   'lead': 'Я пройшов шлях нового клієнта: знайшов вас у Google, відкрив сайт і соцмережі, почитав відгуки. Нижче те, що вже працює, де люди губляться і що виправити насамперед.',
   'role': 'Craft Lions · маркетинг і AI для бізнесу',
   'cta': 'Отримати повний аудит', 'wa': 'Написати у WhatsApp', 'pdf': 'Завантажити PDF',
-  'k_eb': 'Головне за 30 секунд', 'k_h': 'Три речі, які <span class="hl">варто знати</span>',
-  'a_eb': 'Розбір за напрямками', 'a_h': 'Що бачить <span class="hl">ваш клієнт</span>',
-  'a_sub': 'Коло показує, скільки перевірок пройдено. Натисніть на коло, щоб відкрити розбір.',
-  'checks': 'перевірок', 'of': 'з', 'works': 'Працює', 'hurts': 'Заважає', 'checked': 'Перевірено',
-  'r_eb': 'Відгуки Google за 12 місяців', 'r_h': 'Що кажуть <span class="hl">клієнти</span>',
-  'r_ring': 'оцінок за рік на 4-5★', 'r_of': '{good} з {total}', 'r_text': 'відгуків з текстом: {n}',
-  'praise': 'За що хвалять', 'complain': 'На що скаржаться', 'rev': ('відгук', 'відгуки', 'відгуків'),
+  'j_h': 'Шлях клієнта до вас', 'j_ok': 'працює', 'j_bad': 'тут втрачаєте', 'j_more': 'Дивитися розбір',
+  'k_eb': 'Головне за 30 секунд', 'k_h': 'Шлях клієнта: <span class="hl">де він губиться</span>',
+  'k_sub': 'Натисніть на крок, щоб відкрити подробиці.',
+  'st': {'ok': 'Сильна сторона', 'up': 'Можна посилити', 'risk': 'Є ризик', 'bad': 'Втрачаєте клієнтів'},
+  'checked': 'Що я перевірив', 'works': 'Працює', 'hurts': 'Заважає',
+  'r_of': '{good} з {total}', 'r_ring': 'оцінок за рік на 4-5★',
+  'r_cap': 'За відгуками в Google за 12 місяців: {total} оцінок, {text_n} з них з текстом.',
+  'good_t': 'Добре: за що хвалять', 'bad_t': 'Погано: на що скаржаться',
+  'up_t': 'Що посилити', 'fix_t': 'Над чим попрацювати', 'rev': ('відгук', 'відгуки', 'відгуків'),
   'p_eb': 'План на 2 тижні', 'p_h': 'З чого почати: <span class="hl">по тижнях</span>',
   'week': 'Тиждень', 'self': 'Своїми силами', 'help': 'Краще з допомогою',
   'n_eb': 'Що далі', 'n_h': 'Це 15 хвилин ззовні. <span class="hl">Повний аудит</span> покаже, що всередині',
-  'n1': ('Таємний покупець', 'Телефоную і залишаю заявку як новий клієнт: як швидко відповідають, що кажуть, чи передзвонюють.'),
-  'n1c': ('швидкість відповіді', 'що кажуть', 'передзвін'),
+  'n1': ('Де йдуть клієнти', 'Пройду весь шлях клієнта від пошуку до покупки, зокрема як відповідають на дзвінок і заявку. Покажу, де люди йдуть і чому.'),
+  'n1c': ('пошук', 'сайт', 'дзвінок', 'покупка'),
   'n2': ('3-5 сильних конкурентів', 'Їхні процеси, сильні й слабкі сторони і що з цього варто впровадити у вас.'),
   'n2c': 'ви',
   'n3': ('Стратегія у 2-3 варіантах', 'Від простого до розширеного: кроки, терміни і бюджет на кожному рівні. Обираєте ви.'),
@@ -166,56 +170,54 @@ def shot_html(s, cls=''):
     return f'<div class="f-desk {cls}"><div class="f-bar"><i></i><i></i><i></i><span>{bar}</span></div><img src="{src}" alt="" loading="lazy"></div>'
 
 
-def hero_mock(h):
+def ul(items, cls=''):
+    lis = ''.join(f'<li{bc(b)}>{s}</li>' for s, b in (txt(x) for x in items))
+    return f'<ul class="{cls}">{lis}</ul>' if cls else f'<ul>{lis}</ul>'
+
+
+def hero_journey(chans, d, t):
+    if not chans:
+        return ''
+    nodes = ''
+    for i, c in enumerate(chans):
+        good = c.get('status') in ('ok', 'up')
+        nodes += (f'<a class="jn {"j-ok" if good else "j-bad"}" href="#razbor" data-go="{i}">'
+                  f'<span class="jn-ic">{I.get(c.get("icon"), I["site"])}</span><b>{e(c["title"])}</b></a>')
+    line = f'<p class="jr-line">{e(d["hero_line"])}</p>' if d.get('hero_line') else ''
+    return (f'<div class="jr rv" data-d="150"><div class="jr-h"><span>{t["j_h"]}</span>'
+            f'<span class="jr-leg"><i class="l-ok"></i>{t["j_ok"]}<i class="l-bad"></i>{t["j_bad"]}</span></div>'
+            f'<div class="jr-row">{nodes}</div>{line}'
+            f'<a class="jr-more" href="#razbor">{t["j_more"]}{I["arrow"]}</a></div>')
+
+
+def step_tab(c, i, t):
+    st = c.get('status', 'ok')
+    v, by = txt(c.get('verdict', ''))
+    on = ' on' if i == 0 else ''
+    return (f'<button class="tab s-{st}{on}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-tab="{i}">'
+            f'<span class="tb-n">{i + 1:02d}</span><span class="tb-ic">{I.get(c.get("icon"), I["site"])}</span>'
+            f'<span class="tb-step">{e(c.get("step", ""))}</span><span class="tb-t">{e(c["title"])}</span>'
+            f'<span class="chip-s">{t["st"][st]}</span><span class="tb-v{" by-claude" if by == "claude" else ""}">{v}</span></button>')
+
+
+def panel_head(c, t):
+    url = c.get('url')
+    link = ''
+    if url:
+        label = c.get('url_label') or url.replace('https://', '').replace('http://', '').replace('www.', '').rstrip('/')
+        link = f'<a class="p-link" href="{e(url)}" target="_blank" rel="noopener">{e(label)}</a>'
+    st = c.get('status', 'ok')
+    return (f'<div class="pc-h"><span class="pc-ic">{I.get(c.get("icon"), I["site"])}</span><b>{e(c["title"])}</b>{link}'
+            f'<span class="chip-s s-{st}">{t["st"][st]}</span></div>')
+
+
+def highlight(h):
     if not h:
         return ''
-    out = ''
-    if h.get('desk'):
-        out += shot_html({'file': h['desk'], 'bar': h.get('bar', '')}, 'm-desk')
-    if h.get('phone'):
-        out += shot_html({'file': h['phone'], 'kind': 'phone'}, 'm-phone')
-    for i, b in enumerate(h.get('badges', [])):
-        t_, by = txt(b)
-        ic = I.get(b.get('i', 'ok' if b.get('tone') == 'ok' else 'no'), I['ok'])
-        out += f'<div class="m-badge p-{b.get("pos", "tl")} t-{b.get("tone", "ok")}{" by-claude" if by == "claude" else ""}"><span>{ic}</span>{t_}</div>'
-    return f'<div class="mock rv" data-d="150">{out}</div>'
-
-
-def key_card(k, i):
-    kind = k.get('kind', 'ok')
-    label, _ = txt(k.get('label', ''))
-    title, by = txt(k.get('title', ''))
-    body, by2 = txt(k.get('text', ''))
-    vis = ''
-    if k.get('icons'):
-        cells = ''
-        for c in k['icons']:
-            n = f'<b>{e(str(c["n"]))}</b>' if c.get('n') is not None else ''
-            cells += f'<div class="ki{" x" if c.get("x") else ""}"><span class="ki-ic">{I.get(c["i"], I["ok"])}</span>{n}<small>{e(c.get("l", ""))}</small></div>'
-        vis += f'<div class="k-icons">{cells}</div>'
-    if k.get('big'):
-        vis = f'<div class="k-big">{e(k["big"])}</div>' + vis
-    if k.get('dist'):
-        mx = max(x['n'] for x in k['dist']) or 1
-        rows = ''.join(f'<div class="kd{" hot" if x.get("hl") else ""}"><span>{e(x["l"])}</span><i><b style="--w:{round(x["n"] / mx * 100)}%"></b></i><em>{x["n"]}</em></div>' for x in k['dist'])
-        cap = f'<p class="kd-cap">{e(k["dist_cap"])}</p>' if k.get('dist_cap') else ''
-        dist = f'<div class="k-dist">{cap}{rows}</div>'
-    else:
-        dist = ''
-    foot = f'<p class="k-foot">{e(k["foot"])}</p>' if k.get('foot') else ''
-    return (f'<article class="card kc k-{kind} rv" data-d="{i * 110}"><span class="k-lab">{label}</span>'
-            f'{vis}<h3{bc(by)}>{title}</h3><p{bc(by2)}>{body}</p>{dist}{foot}</article>')
-
-
-def channel_tab(c, i, t):
-    ok = sum(1 for x in c['checks'] if x.get('ok'))
-    n = len(c['checks'])
-    pct = round(ok / n * 100) if n else 0
-    inner = f'<span class="ring-ic">{I.get(c.get("icon"), I["site"])}</span>'
-    on = ' on' if i == 0 else ''
-    return (f'<button class="tab{on}" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-tab="{i}">'
-            f'{ring(pct, 92, 7, tone(pct), inner)}<span class="tab-l">{e(c["title"])}</span>'
-            f'<span class="tab-n"><b style="color:{tone(pct)}">{ok} {t["of"]} {n}</b> {t["checks"]}</span></button>')
+    cells = ''.join(f'<div class="ki{" x" if x.get("x") else ""}"><span class="ki-ic">{I.get(x["i"], I["ok"])}</span><small>{e(x.get("l", ""))}</small></div>' for x in h.get('icons', []))
+    t_, by = txt(h.get('text', ''))
+    return (f'<div class="pc-hl t-{h.get("tone", "bad")}"><b class="hl-big">{e(h.get("big", ""))}</b>'
+            f'<div class="k-icons">{cells}</div><p{bc(by)}>{t_}</p></div>')
 
 
 def channel_panel(c, i, t):
@@ -224,26 +226,17 @@ def channel_panel(c, i, t):
     combo = 'combo' if kinds == {'desk', 'phone'} else ('solo-phone' if kinds == {'phone'} else 'solo')
     vis = ''.join(shot_html(s, 'p-' + s.get('kind', 'desk')) for s in shots)
     checks = ''
-    for x in c['checks']:
+    for x in c.get('checks', []):
         t_, by = txt(x)
         y = 'y' if x.get('ok') else 'n'
         checks += f'<li{bc(by, y)}>{I["ok"] if x.get("ok") else I["no"]}<span>{t_}</span></li>'
-    url = c.get('url')
-    link = ''
-    if url:
-        label = url.replace('https://', '').replace('http://', '').replace('www.', '').rstrip('/')
-        link = f'<a class="p-link" href="{e(url)}" target="_blank" rel="noopener">{e(label)}</a>'
     groups = ''
     for key, cls in (('works', 'g-ok'), ('hurts', 'g-bad')):
         if c.get(key):
-            lis = ''.join(f'<li{bc(b)}>{s}</li>' for s, b in (txt(x) for x in c[key]))
-            groups += f'<div class="grp {cls}"><h4>{t[key]}</h4><ul>{lis}</ul></div>'
-    on = ' on' if i == 0 else ''
-    ok = sum(1 for x in c['checks'] if x.get('ok'))
-    head = (f'<div class="pc-h"><span class="pc-ic">{I.get(c.get("icon"), I["site"])}</span><b>{e(c["title"])}</b>{link}'
-            f'<span class="pc-n">{ok} {t["of"]} {len(c["checks"])} {t["checks"]}</span></div>')
+            groups += f'<div class="grp {cls}"><h4>{t[key]}</h4>{ul(c[key])}</div>'
     date_ = f'<span>{e(c.get("checked", ""))}</span>' if c.get('checked') else ''
-    return (f'<div class="panel-c{on}" role="tabpanel" data-panel="{i}">{head}'
+    on = ' on' if i == 0 else ''
+    return (f'<div class="panel-c{on}" role="tabpanel" data-panel="{i}">{panel_head(c, t)}{highlight(c.get("hl"))}'
             f'<div class="pc-top"><div class="pc-vis {combo}">{vis}</div>'
             f'<div class="pc-checks"><div class="pc-ch">{t["checked"]}{date_}</div><ul class="checks">{checks}</ul></div></div>'
             f'<div class="pc-txt">{groups}</div></div>')
@@ -260,22 +253,29 @@ def bars(items, kind, t):
     return out
 
 
-def reviews_html(r, t):
-    if not r:
-        return ''
+def reviews_panel(c, i, t):
+    r = c['summary']
     pct = round(r['good'] / r['total'] * 100)
     inner = f'<b data-count="{pct}">{pct}</b><small>%</small>'
-    summ = (f'<div class="card rev-sum rv">{ring(pct, 150, 12, tone(pct), inner, "big")}'
-            f'<p><b>{t["r_of"].format(good=r["good"], total=r["total"])}</b> {t["r_ring"]}</p>'
-            f'<span>{t["r_text"].format(n=r["text_n"])}</span></div>')
-    praise = f'<div class="card rev-col rv" data-d="100"><h4 class="rc-ok">{I["heart"]}{t["praise"]}</h4>{bars(r["praise"], "ok", t)}</div>'
-    comp = f'<div class="card rev-col rv" data-d="200"><h4 class="rc-bad">{I["alert"]}{t["complain"]}</h4>{bars(r["complain"], "bad", t)}</div>'
-    ins = ''
-    for j, x in enumerate(r.get('insights', [])):
-        t_, by = txt(x)
-        ins += f'<div class="ins t-{x.get("tone", "go")} rv{" by-claude" if by == "claude" else ""}" data-d="{j * 90}"><span>{I.get(x.get("i"), I["zap"])}</span><p>{t_}</p></div>'
-    return (f'<section class="sec rev-sec"><div class="wrap"><div class="sec-head rv"><span class="eyebrow">{t["r_eb"]}</span><h2>{t["r_h"]}</h2></div>'
-            f'<div class="rev-grid">{summ}{praise}{comp}</div><div class="ins-row">{ins}</div></div></section>')
+    dist = ''
+    if r.get('dist'):
+        mx = max(x['n'] for x in r['dist']) or 1
+        dist = '<div class="k-dist">' + ''.join(
+            f'<div class="kd{" hot" if x.get("hl") else ""}"><span>{e(x["l"])}</span><i><b style="--w:{round(x["n"] / mx * 100)}%"></b></i><em>{x["n"]}</em></div>'
+            for x in r['dist']) + '</div>'
+    top = (f'<div class="rv-top"><div class="rv-ring">{ring(pct, 128, 11, tone(pct), inner)}'
+           f'<p><b>{t["r_of"].format(good=r["good"], total=r["total"])}</b> {t["r_ring"]}</p></div>{dist}'
+           f'<p class="rv-cap">{t["r_cap"].format(total=r["total"], text_n=r["text_n"])}</p></div>')
+
+    def col(kind, title, icon, items, shots):
+        sh = ''.join(f'<img class="rv-shot" src="{e(s)}" alt="" loading="lazy">' for s in shots)
+        return f'<div class="rv-col c-{kind}"><h4>{I[icon]}{title}</h4>{bars(items, kind, t)}<div class="rv-shots">{sh}</div></div>'
+    cols = ('<div class="rv-cols">' + col('ok', t['good_t'], 'heart', c['praise'], c.get('praise_shots', []))
+            + col('bad', t['bad_t'], 'alert', c['complain'], c.get('complain_shots', [])) + '</div>')
+    act = (f'<div class="rv-act"><div class="ra a-up"><h4>{I["zap"]}{t["up_t"]}</h4>{ul(c.get("strengthen", []))}</div>'
+           f'<div class="ra a-fix"><h4>{I["reply"]}{t["fix_t"]}</h4>{ul(c.get("fix", []))}</div></div>')
+    on = ' on' if i == 0 else ''
+    return f'<div class="panel-c rvp{on}" role="tabpanel" data-panel="{i}">{panel_head(c, t)}{top}{cols}{act}</div>'
 
 
 def plan_html(plan, t):
@@ -313,11 +313,9 @@ def build(data_path, review=False):
     biz = e(d['business'])
     dt = fmt_date(d['date'], t)
     pdf_name = d.get('pdf', f"craft-lions-audit-{slug.rsplit('-', 1)[0]}.pdf")
-    keys = ''.join(key_card(k, i) for i, k in enumerate(d.get('keys', [])))
     chans = d.get('channels', [])
-    tabs = ''.join(channel_tab(c, i, t) for i, c in enumerate(chans))
-    panels = ''.join(channel_panel(c, i, t) for i, c in enumerate(chans))
-    reviews = reviews_html(d.get('reviews'), t)
+    tabs = ''.join(step_tab(c, i, t) for i, c in enumerate(chans))
+    panels = ''.join((reviews_panel if c.get('kind') == 'reviews' else channel_panel)(c, i, t) for i, c in enumerate(chans))
     plan = plan_html(d.get('plan', []), t)
     sources = ' · '.join(e(x) for x in d.get('sources', []))
     hooks = ''
@@ -326,7 +324,7 @@ def build(data_path, review=False):
     banner = '<div class="rev-banner">Черновик для Алекса, клиент его не видит. Метка <b>Claude</b> = пункт добавил Claude: оставь или убери.</div>' if review else ''
     lead = e(d.get('lead') or t['lead'])
     sub = e(d.get('sub') or t['sub'])
-    n1c = ''.join(f'<span>{e(x)}</span>' for x in t['n1c'])
+    n1c = ''.join(f'<span class="{"drop" if j == 2 else ""}"><i></i>{e(x)}</span>' for j, x in enumerate(t['n1c']))
     n3c = ''.join(f'<span style="--h:{h}rem"><i></i>{e(x)}</span>' for x, h in zip(t['n3c'], (.9, 1.7, 2.6)))
     btns = (f'<a class="btn btn-beam" href="{CONTACT["calendly"]}" target="_blank" rel="noopener">{I["cal"]}{t["cta"]}</a>'
             f'<a class="btn btn-glass" href="{CONTACT["whatsapp"]}" target="_blank" rel="noopener">{I["wa"]}{t["wa"]}</a>')
@@ -345,7 +343,7 @@ def build(data_path, review=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/audit/_a/audit.css?v=2">
+<link rel="stylesheet" href="/audit/_a/audit.css?v=3">
 </head>
 <body>
 {banner}
@@ -362,24 +360,19 @@ def build(data_path, review=False):
         <div class="ctas">{btns}</div>
         <a class="pdf-link no-print" href="/audit/{slug}/{pdf_name}" download>{I['dl']}{t['pdf']}</a>
       </div>
-      {hero_mock(d.get('hero'))}
+      {hero_journey(chans, d, t)}
     </div>
   </div>
 </header>
 {hooks}
 <main>
-  <section class="sec"><div class="wrap">
-    <div class="sec-head rv"><span class="eyebrow">{t['k_eb']}</span><h2>{t['k_h']}</h2></div>
-    <div class="keys">{keys}</div>
-  </div></section>
-  <section class="sec"><div class="wrap">
-    <div class="sec-head rv"><span class="eyebrow">{t['a_eb']}</span><h2>{t['a_h']}</h2><p class="no-print">{t['a_sub']}</p></div>
-    <div class="abox card rv">
+  <section class="sec" id="razbor"><div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">{t['k_eb']}</span><h2>{t['k_h']}</h2><p class="no-print">{t['k_sub']}</p></div>
+    <div class="abox rv">
       <div class="tabs n{len(chans)}" role="tablist">{tabs}</div>
-      <div class="panels">{panels}</div>
+      <div class="panels card">{panels}</div>
     </div>
   </div></section>
-  {reviews}
   <section class="sec plan-sec"><div class="wrap">
     <div class="sec-head rv"><span class="eyebrow">{t['p_eb']}</span><h2>{t['p_h']}</h2></div>
     <div class="weeks n{len(d.get('plan', []))}">{plan}</div>
@@ -389,9 +382,9 @@ def build(data_path, review=False):
     <div class="wrap">
       <div class="rv"><span class="eyebrow">{t['n_eb']}</span><h2>{t['n_h']}</h2></div>
       <div class="nsteps">
-        <div class="nstep rv"><div class="ns-top"><span class="ns-ic">{I['phone']}</span><span class="ns-n">01</span></div><b>{t['n1'][0]}</b><p>{t['n1'][1]}</p><div class="ns-vis v-chips">{n1c}</div></div>
+        <div class="nstep rv"><div class="ns-top"><span class="ns-ic">{I['route']}</span><span class="ns-n">01</span></div><b>{t['n1'][0]}</b><p>{t['n1'][1]}</p><div class="ns-vis v-path">{n1c}</div></div>
         <div class="nstep rv" data-d="100"><div class="ns-top"><span class="ns-ic">{I['search']}</span><span class="ns-n">02</span></div><b>{t['n2'][0]}</b><p>{t['n2'][1]}</p><div class="ns-vis v-dots"><span class="me">{t['n2c']}</span><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="nstep rv" data-d="200"><div class="ns-top"><span class="ns-ic">{I['route']}</span><span class="ns-n">03</span></div><b>{t['n3'][0]}</b><p>{t['n3'][1]}</p><div class="ns-vis v-lvls">{n3c}</div></div>
+        <div class="nstep rv" data-d="200"><div class="ns-top"><span class="ns-ic">{I['bars']}</span><span class="ns-n">03</span></div><b>{t['n3'][0]}</b><p>{t['n3'][1]}</p><div class="ns-vis v-lvls">{n3c}</div></div>
       </div>
       <div class="ctas rv">{btns}</div>
       <div class="contacts rv"><a href="{CONTACT['telegram']}" target="_blank" rel="noopener">{I['tg']}{CONTACT['telegram_label']}</a><a href="{CONTACT['phone']}">{I['phone']}{CONTACT['phone_label']}</a><a href="{CONTACT['site']}" target="_blank" rel="noopener">{I['web']}craftlions.ca</a></div>
@@ -399,7 +392,7 @@ def build(data_path, review=False):
   </section>
 </main>
 <footer class="foot"><div class="wrap"><span class="brand sm"><img src="/audit/_a/mark.png" alt=""><span>CRAFT<i>LIONS</i></span></span><span class="src">{t['note'].format(date=dt)} {t['sources']}: {sources}<br>{t['online']}: <a href="https://craftlions.ca/audit/{slug}">craftlions.ca/audit/{slug}</a></span></div></footer>
-<script src="/audit/_a/audit.js?v=2" defer></script>
+<script src="/audit/_a/audit.js?v=3" defer></script>
 </body>
 </html>
 '''

@@ -1,4 +1,4 @@
-// Craft Lions express audit (v2): reveal on scroll, rings, counters, channel tabs.
+// Craft Lions express audit (v3): reveal on scroll, rings, counters, journey steps as tabs.
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,6 +35,18 @@
         tabs.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
         panels.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-panel') === k); });
       });
+    });
+  });
+
+  // hero journey: a click on a step opens that step below
+  document.querySelectorAll('[data-go]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var tab = document.querySelector('.tab[data-tab="' + a.getAttribute('data-go') + '"]');
+      if (!tab) return;
+      ev.preventDefault();
+      tab.click();
+      var box = document.querySelector('.abox');
+      if (box) box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
   });
 

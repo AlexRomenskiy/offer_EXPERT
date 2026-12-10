@@ -14,13 +14,22 @@ One hidden page per business (noindex, random slug) plus a PDF copy of the same 
 - Languages: `"lang": "ru"` or `"uk"`. Text items are strings or `{"t": "...", "by": "claude"}`.
   Any template text can be overridden per audit in `"text": {...}` (keys of `T` in build.py).
 
-Page blocks (data.json keys):
-- `hero`: their site screenshots (`desk`, `phone`, `bar`) + 1-2 `badges` (`pos` tl/bl/tr, `tone` ok/bad, icon `i`).
-- `keys`: 3 cards, `kind` ok/bad/risk, `label`, `title`, `text`, optional `big` ("0 из 3"), `icons`
-  ([{i, n, l, x}], x = crossed out), `dist` (rating rows, `hl` marks the bad one), `foot`.
-- `channels`: one tab with a ring each: `title`, `icon` (site/google/insta/fb/ads), `url`, `checked`,
-  `shots` ([{file, kind desk/phone, bar}]), `checks` ([{ok, t}] -> ring = share of ok), `works`, `hurts`.
-  No "what to do" here: actions live only in `plan`.
-- `reviews`: `total`, `good` (4-5★), `text_n`, `praise`/`complain` ([{t, n}]), `insights` ([{i, tone, t}]).
+Page blocks (data.json keys), v3:
+- `lead`, `hero_line`: hero text. The hero shows no screenshots: only a "client path" card built from `channels`
+  (one node per channel, green = ok, orange pulse = problem). Clicking a node opens that step below.
+- `channels`: the steps of the client path, in order. Each is one clickable tab + one panel ("Главное за 30 секунд").
+  Common: `title`, `icon` (site/google/insta/fb/ads/star), `step` (e.g. "Ищет в Google"), `status`
+  (ok = Сильная сторона, up = Можно усилить, risk = Есть риск, bad = Теряете клиентов), `verdict` (one line on the tab),
+  `url`, `url_label`, `checked` (date).
+  - Normal channel: `shots` ([{file: "img/x.jpg", kind desk/phone, bar}], desk+phone = combo), optional `hl`
+    ({big: "0 из 3", tone, icons: [{i, l, x}], text}), `checks` ([{ok, t}] shown as ✓/✗ under "Что я проверил"),
+    `works`, `hurts`. No "what to do" here: actions live only in `plan`.
+  - `"kind": "reviews"`: `summary` ({total, good (4-5★), text_n, dist: [{l, n, hl}]}), `praise`/`complain` ([{t, n}]
+    = number of Google reviews mentioning it), `praise_shots`/`complain_shots` (["img/rev-*.jpg"], cropped review
+    screenshots with names and photos blurred), `strengthen`, `fix`.
 - `plan`: weeks [{week, items: [{i, t, d, eff, who self/help}]}].
 - `sources`, `hooks` (call hooks, review draft only).
+- Image paths in the page are rewritten to absolute `/audit/<slug>/img/...` (the page is served without a trailing slash).
+
+Review screenshots (Google Maps in Alex's browser): open the place, Отзывы, sort newest, clone
+`div[data-review-id]` into a white overlay, blur the name/avatar, hide photos and buttons, screenshot, crop.
