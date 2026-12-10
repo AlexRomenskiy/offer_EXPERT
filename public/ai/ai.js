@@ -271,7 +271,7 @@
     var all = [].concat.apply([], start);
     var pool = [2, 3, 0, 4, 1].map(function (i) { return all[i]; }).filter(Boolean);
     var EASE = 'cubic-bezier(.65,0,.35,1)';
-    var order = [3, 2, 1, 0, -1];
+    var phases = [[3, 1, -1], [2, 0]];
     var step = 0, arrivals = 0, hold = 0, wait = 0, vis = false, was = false, busy = false;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     function cards(c) { return c.querySelectorAll('.fx-card'); }
@@ -305,18 +305,22 @@
         setTimeout(function () { reset(); wait = 1; kb.classList.remove('out'); busy = false; }, 500);
         return;
       }
-      for (var n = 0; n < order.length; n++) {
-        var a = order[step % order.length]; step++;
+      // two moves at once in columns that are not next to each other, so a loop takes about 17 s
+      var ph = phases[step % 2], moves = [], arrive = null; step++;
+      ph.forEach(function (a) {
         if (a < 0) {
-          if (cards(cols[0]).length < 2 && pool.length) {
-            var k = pool[arrivals++ % pool.length].cloneNode(true); k.classList.remove('hot');
-            flip(function () { cols[0].appendChild(k); }); glow(cols[0]); return;
-          }
-          continue;
+          if (cards(cols[0]).length < 2 && pool.length) { arrive = pool[arrivals++ % pool.length].cloneNode(true); arrive.classList.remove('hot'); }
+          return;
         }
         var m = cols[a].querySelector('.fx-card');
-        if (m) { lift(m); flip(function () { cols[a + 1].appendChild(m); }); glow(cols[a + 1]); return; }
-      }
+        if (m) moves.push([m, a + 1]);
+      });
+      moves.forEach(function (mv) { lift(mv[0]); glow(cols[mv[1]]); });
+      if (arrive) glow(cols[0]);
+      flip(function () {
+        moves.forEach(function (mv) { cols[mv[1]].appendChild(mv[0]); });
+        if (arrive) cols[0].appendChild(arrive);
+      });
     }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.4 }).observe(kb);
     setInterval(function () {
@@ -324,7 +328,7 @@
       if (on && !was && !busy) { reset(); was = on; return; }
       was = on;
       if (on && !busy) tick();
-    }, 1250);
+    }, 1400);
   });
 
   // Zoom a screenshot without leaving the page
