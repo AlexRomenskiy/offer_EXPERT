@@ -403,6 +403,8 @@ def build(data_path, review=False):
 </body>
 </html>
 '''
+    # absolute image paths: the page is served at /audit/<slug> without a trailing slash
+    page = page.replace('src="img/', f'src="/audit/{slug}/img/')
     fn = 'review.html' if review else 'index.html'
     with open(os.path.join(out_dir, fn), 'w', encoding='utf-8') as f:
         f.write(page)
