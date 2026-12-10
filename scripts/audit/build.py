@@ -36,6 +36,8 @@ T = {
   'role': 'Craft Lions · маркетинг и AI для бизнеса',
   'cta': 'Получить полный аудит', 'wa': 'Написать в WhatsApp', 'pdf': 'Скачать PDF',
   'ph_src': 'фото: {src}',
+  'snd_hint': 'Нажмите, чтобы включить звук', 'snd_on': 'Включить звук', 'snd_off': 'Выключить звук',
+  'v_print': 'Видеообращение: в онлайн-версии',
   'j_h': 'Путь клиента к вам', 'j_ok': 'работает', 'j_bad': 'здесь теряете', 'j_more': 'Смотреть разбор',
   'k_eb': 'Главное за 30 секунд', 'k_h': 'Путь клиента: <span class="hl">где он теряется</span>',
   'k_sub': 'Нажмите на шаг, чтобы открыть подробности.',
@@ -64,6 +66,8 @@ T = {
   'role': 'Craft Lions · маркетинг і AI для бізнесу',
   'cta': 'Отримати повний аудит', 'wa': 'Написати у WhatsApp', 'pdf': 'Завантажити PDF',
   'ph_src': 'фото: {src}',
+  'snd_hint': 'Натисніть, щоб увімкнути звук', 'snd_on': 'Увімкнути звук', 'snd_off': 'Вимкнути звук',
+  'v_print': 'Відеозвернення: в онлайн-версії',
   'j_h': 'Шлях клієнта до вас', 'j_ok': 'працює', 'j_bad': 'тут втрачаєте', 'j_more': 'Дивитися розбір',
   'k_eb': 'Головне за 30 секунд', 'k_h': 'Шлях клієнта: <span class="hl">де він губиться</span>',
   'k_sub': 'Натисніть на крок, щоб відкрити подробиці.',
@@ -113,6 +117,9 @@ I = {
  'bars': f'<svg viewBox="0 0 24 24" {_S}><path d="M4 20V14M10 20V9M16 20V4M2 20h20"/></svg>',
  'route': f'<svg viewBox="0 0 24 24" {_S}><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>',
  'zap': f'<svg viewBox="0 0 24 24" {_S}><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+ 'mute': f'<svg class="i-mute" viewBox="0 0 24 24" {_S}><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>',
+ 'vol': f'<svg class="i-vol" viewBox="0 0 24 24" {_S}><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M18.6 5.4a9.5 9.5 0 0 1 0 13.2"/></svg>',
+ 'play': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>',
  'arrow': f'<svg viewBox="0 0 24 24" {_S}><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
  'dl': f'<svg viewBox="0 0 24 24" {_S}><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
  'cal': f'<svg viewBox="0 0 24 24" {_S}><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
@@ -200,6 +207,30 @@ def hero_photo(d, t):
     place = f'<i>{e(p["place"])}</i>' if p.get('place') else ''
     return (f'<figure class="hp rv" data-d="150"><div class="hp-img"><img src="{e(p["file"])}" alt="{e(d["business"])}"{pos}></div>'
             f'<figcaption><span class="hp-pin">{I["pin"]}</span><span class="hp-t"><b>{e(d["business"])}</b>{place}</span>{src}</figcaption></figure>')
+
+
+def hero_video(d, t):
+    """Right side of the hero: Alex's (or Tania's) video in a phone frame, muted autoplay, subtitles,
+    a hint to turn the sound on. The photo of their place (hero_photo), if any, sits behind the phone."""
+    v = d['hero_video']
+    subs = json.dumps(v.get('subs', []), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    who = v.get('who', NAME)
+    bg = ''
+    if d.get('hero_photo'):
+        p = d['hero_photo']
+        pos = f' style="object-position:{e(p["pos"])}"' if p.get('pos') else ''
+        place = f'<i>{e(p["place"])}</i>' if p.get('place') else ''
+        bg = (f'<figure class="hv-photo"><div class="hp-img"><img src="{e(p["file"])}" alt="{e(d["business"])}"{pos}></div>'
+              f'<figcaption><span class="hp-pin">{I["pin"]}</span><span class="hp-t"><b>{e(d["business"])}</b>{place}</span></figcaption></figure>')
+    return (f'<div class="hv rv{" has-photo" if bg else ""}" data-d="150">{bg}'
+            f'<div class="hv-phone"><video class="hv-v" muted playsinline loop preload="auto" poster="{e(v["poster"])}">'
+            f'<source src="{e(v["file"])}" type="video/mp4"></video>'
+            f'<div class="hv-top"><div class="hv-bar"><i></i></div><div class="hv-who"><img src="/audit/_a/alex.webp" alt=""><span><b>{e(who)}</b>Craft Lions</span></div></div>'
+            f'<div class="hv-subs" aria-hidden="true"></div>'
+            f'<button class="hv-snd" type="button" data-on="{e(t["snd_on"])}" data-off="{e(t["snd_off"])}" aria-label="{e(t["snd_on"])}">'
+            f'<span class="hv-ic">{I["mute"]}{I["vol"]}</span><span class="hv-tx">{t["snd_hint"]}</span></button>'
+            f'<div class="hv-print"><span>{I["play"]}</span>{t["v_print"]}</div>'
+            f'<script type="application/json" class="hv-data">{subs}</script></div></div>')
 
 
 def step_tab(c, i, t):
@@ -355,7 +386,7 @@ def build(data_path, review=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/audit/_a/audit.css?v=4">
+<link rel="stylesheet" href="/audit/_a/audit.css?v=5">
 </head>
 <body>
 {banner}
@@ -372,7 +403,7 @@ def build(data_path, review=False):
         <div class="ctas">{btns}</div>
         <a class="pdf-link no-print" href="/audit/{slug}/{pdf_name}" download>{I['dl']}{t['pdf']}</a>
       </div>
-      {hero_photo(d, t) if d.get('hero_photo') else hero_journey(chans, d, t)}
+      {hero_video(d, t) if d.get('hero_video') else hero_photo(d, t) if d.get('hero_photo') else hero_journey(chans, d, t)}
     </div>
   </div>
 </header>
@@ -404,12 +435,12 @@ def build(data_path, review=False):
   </section>
 </main>
 <footer class="foot"><div class="wrap"><span class="brand sm"><img src="/audit/_a/mark.png" alt=""><span>CRAFT<i>LIONS</i></span></span><span class="src">{t['note'].format(date=dt)} {t['sources']}: {sources}<br>{t['online']}: <a href="https://craftlions.ca/audit/{slug}">craftlions.ca/audit/{slug}</a></span></div></footer>
-<script src="/audit/_a/audit.js?v=4" defer></script>
+<script src="/audit/_a/audit.js?v=5" defer></script>
 </body>
 </html>
 '''
     # absolute image paths: the page is served at /audit/<slug> without a trailing slash
-    page = page.replace('src="img/', f'src="/audit/{slug}/img/')
+    page = page.replace('src="img/', f'src="/audit/{slug}/img/').replace('poster="img/', f'poster="/audit/{slug}/img/')
     fn = 'review.html' if review else 'index.html'
     with open(os.path.join(out_dir, fn), 'w', encoding='utf-8') as f:
         f.write(page)
