@@ -170,39 +170,79 @@
   var track = document.querySelector('.cs-track');
   if (track) {
     var cards = track.querySelectorAll('.cs');
-    var prev = document.querySelector('.cs-prev');
-    var next = document.querySelector('.cs-next');
+    // arrows: at the sides of the case on a computer, next to the dots on a phone
+    var prevs = document.querySelectorAll('.cs-prev');
+    var nexts = document.querySelectorAll('.cs-next');
     var count = document.querySelector('.cs-count');
     var dotsBox = document.querySelector('.cs-dots');
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var dots = [];
     cards.forEach(function () { var i = document.createElement('i'); dotsBox.appendChild(i); dots.push(i); });
     var cur = 0;
+    // list of all cases above the row (names from data-name)
+    var tabsBox = document.querySelector('.cs-tabs');
+    var tabs = [];
+    if (tabsBox) cards.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<i>' + pad(i + 1) + '</i>' + (c.getAttribute('data-name') || ('#' + (i + 1)));
+      b.addEventListener('click', function () { go(i); });
+      tabsBox.appendChild(b); tabs.push(b);
+    });
+    // the row runs edge to edge (padding = side gutter), so positions are counted from the gutter
+    function gut() { return parseFloat(getComputedStyle(track).paddingLeft) || 0; }
+    function pos(c) { return c.offsetLeft - track.offsetLeft - gut(); }
+    // scroll-padding % counts from the row itself, so the gutter is set in px here
+    function snapPad() { track.style.scrollPaddingInline = gut() + 'px'; }
+    snapPad();
+    track.scrollLeft = 0;
     function idx() {
       var best = 0, bd = Infinity, x = track.scrollLeft;
-      cards.forEach(function (c, i) { var d = Math.abs(c.offsetLeft - track.offsetLeft - x); if (d < bd) { bd = d; best = i; } });
+      cards.forEach(function (c, i) { var d = Math.abs(pos(c) - x); if (d < bd) { bd = d; best = i; } });
       return best;
     }
     function paint() {
       cur = idx();
       if (count) count.innerHTML = '<b>' + pad(cur + 1) + '</b> / ' + pad(cards.length);
       dots.forEach(function (d, i) { d.classList.toggle('on', i === cur); });
-      if (prev) prev.disabled = cur === 0;
-      if (next) next.disabled = cur === cards.length - 1;
+      cards.forEach(function (c, i) { c.classList.toggle('on', i === cur); });
+      fit();
+      prevs.forEach(function (b) { b.disabled = cur === 0; });
+      var last = cur === cards.length - 1;
+      nexts.forEach(function (b) { b.disabled = last; });
+      tabs.forEach(function (b, i) {
+        b.classList.toggle('on', i === cur);
+        b.setAttribute('aria-pressed', String(i === cur));
+        if (i === cur && tabsBox.scrollWidth > tabsBox.clientWidth) {
+          var x = b.offsetLeft - tabsBox.offsetLeft - (tabsBox.clientWidth - b.offsetWidth) / 2;
+          tabsBox.scrollTo({ left: Math.max(0, x), behavior: 'smooth' });
+        }
+      });
     }
+    // the row is as tall as the case on screen, so the dots and the next button stay close to it
+    function fit() {
+      var st = getComputedStyle(track);
+      track.style.height = (cards[cur].offsetHeight + parseFloat(st.paddingTop) + parseFloat(st.paddingBottom)) + 'px';
+    }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { fit(); }); cards.forEach(function (c) { ro.observe(c); }); }
+    window.addEventListener('load', function () { fit(); });
     function go(i) {
       i = Math.max(0, Math.min(cards.length - 1, i));
-      track.scrollTo({ left: cards[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      track.scrollTo({ left: pos(cards[i]), behavior: 'smooth' });
     }
     var raf = 0;
     track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, { passive: true });
-    if (prev) prev.addEventListener('click', function () { go(cur - 1); });
-    if (next) next.addEventListener('click', function () { go(cur + 1); });
+    prevs.forEach(function (b) { b.addEventListener('click', function () { go(cur - 1); }); });
+    nexts.forEach(function (b) { b.addEventListener('click', function () { go(cur + 1); }); });
+    // the faded neighbour case is clickable: it slides in
+    cards.forEach(function (c, i) {
+      c.addEventListener('click', function (e) { if (i !== cur) { e.preventDefault(); e.stopPropagation(); go(i); } }, true);
+    });
     track.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
     });
-    window.addEventListener('resize', paint);
+    window.addEventListener('resize', function () { snapPad(); paint(); });
     paint();
   }
 
@@ -221,6 +261,74 @@
     }
     pills.forEach(function (p, j) { p.addEventListener('click', function () { show(j); }); });
     show(0);
+  });
+
+  // Zoho CRM demo: requests move smoothly stage by stage, new ones arrive; after 5 delivered the board starts again
+  document.querySelectorAll('[data-kanban]').forEach(function (kb) {
+    var cols = Array.prototype.slice.call(kb.children);
+    var sl = kb.closest('.sl'), cs = kb.closest('.cs');
+    var start = cols.map(function (c) { return Array.prototype.slice.call(c.querySelectorAll('.fx-card')); });
+    var all = [].concat.apply([], start);
+    var pool = [2, 3, 0, 4, 1].map(function (i) { return all[i]; }).filter(Boolean);
+    var EASE = 'cubic-bezier(.65,0,.35,1)';
+    var phases = [[3, 1, -1], [2, 0]];
+    var step = 0, arrivals = 0, hold = 0, wait = 0, vis = false, was = false, busy = false;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function cards(c) { return c.querySelectorAll('.fx-card'); }
+    function count() { cols.forEach(function (c) { var e = c.querySelector('p em'); if (e) e.textContent = cards(c).length; }); }
+    function reset() {
+      cols.forEach(function (c, i) {
+        Array.prototype.forEach.call(cards(c), function (k) { k.remove(); });
+        start[i].forEach(function (k) { k.classList.remove('hot'); c.appendChild(k); });
+      });
+      step = 0; arrivals = 0; hold = 0; count();
+    }
+    function flip(mutate) {
+      Array.prototype.forEach.call(kb.querySelectorAll('.fx-card'), function (k) { k._r = k.getBoundingClientRect(); });
+      mutate();
+      Array.prototype.forEach.call(kb.querySelectorAll('.fx-card'), function (k) {
+        var r = k.getBoundingClientRect(), f = k._r; k._r = null;
+        if (!k.animate) return;
+        if (!f) { k.animate([{ opacity: 0, transform: 'translateY(-30%) scale(.95)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' }); return; }
+        var dx = f.left - r.left, dy = f.top - r.top;
+        if (Math.abs(dx) > .5 || Math.abs(dy) > .5) k.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 900, easing: EASE });
+      });
+      count();
+    }
+    function lift(k) { k.classList.add('hot'); setTimeout(function () { k.classList.remove('hot'); }, 1100); }
+    function glow(c) { c.style.background = '#e3ebfb'; setTimeout(function () { c.style.background = ''; }, 1000); }
+    function tick() {
+      if (wait) { wait--; return; }
+      if (cards(cols[4]).length >= 5) {
+        if (++hold < 2) return;
+        busy = true; kb.classList.add('out');
+        setTimeout(function () { reset(); wait = 1; kb.classList.remove('out'); busy = false; }, 500);
+        return;
+      }
+      // two moves at once in columns that are not next to each other, so a loop takes about 17 s
+      var ph = phases[step % 2], moves = [], arrive = null; step++;
+      ph.forEach(function (a) {
+        if (a < 0) {
+          if (cards(cols[0]).length < 2 && pool.length) { arrive = pool[arrivals++ % pool.length].cloneNode(true); arrive.classList.remove('hot'); }
+          return;
+        }
+        var m = cols[a].querySelector('.fx-card');
+        if (m) moves.push([m, a + 1]);
+      });
+      moves.forEach(function (mv) { lift(mv[0]); glow(cols[mv[1]]); });
+      if (arrive) glow(cols[0]);
+      flip(function () {
+        moves.forEach(function (mv) { cols[mv[1]].appendChild(mv[0]); });
+        if (arrive) cols[0].appendChild(arrive);
+      });
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.4 }).observe(kb);
+    setInterval(function () {
+      var on = vis && !document.hidden && sl && sl.classList.contains('on') && (!cs || cs.classList.contains('on'));
+      if (on && !was && !busy) { reset(); was = on; return; }
+      was = on;
+      if (on && !busy) tick();
+    }, 1400);
   });
 
   // Zoom a screenshot without leaving the page

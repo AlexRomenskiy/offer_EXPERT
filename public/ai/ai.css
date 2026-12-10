@@ -486,3 +486,221 @@
   .hero h1{font-size:3.15rem}
   .cs{flex-basis:96%}
 }
+
+/* Dec 9 (Alex): header sits closer to the top and gets slimmer once the page scrolls */
+.top{padding-top:.75rem;transition:padding-top .35s var(--ease)}
+@media (min-width:1024px){
+  .top{padding-top:1rem}
+  .top.scrolled{padding-top:.5rem}
+  .top.scrolled .pill{padding:2px}
+  .top .brand img{transition:width .35s var(--ease),height .35s var(--ease)}
+  .top.scrolled .brand img{width:32px;height:32px}
+  .top.scrolled .btn-top{height:2.35rem}
+}
+
+/* Dec 9 (Alex): cases row runs edge to edge, so no card shadow or edge is cut off at the column,
+   and the cards sit on the page background (no own glass panel) */
+#cases{overflow-x:clip}
+#cases .cs-track{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);gap:2.5rem;padding-bottom:1.5rem}
+#cases .cs.glass{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible;padding:0}
+#cases .cs.glass::before,#cases .cs.glass::after{display:none}
+#cases .cs{transition:opacity .5s var(--ease)}
+#cases .cs:not(.on){opacity:.28}
+@media (min-width:1024px){
+  #cases .cs{flex-basis:100%}
+  #cases .cs-tx{padding:.75rem 0 0 1.5rem}
+}
+
+/* Dec 9: a case shown as a real app window (bar + screenshot) */
+.cs-win{border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(15,23,42,.1);box-shadow:0 36px 70px -34px rgba(2,15,45,.5),0 12px 26px -14px rgba(2,15,45,.25)}
+.cs-win-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:linear-gradient(180deg,#13213d,#0b1730)}
+.cs-win-bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}
+.cs-win-bar i:nth-child(2){background:#febc2e}
+.cs-win-bar i:nth-child(3){background:#28c840}
+.cs-win-bar span{margin-left:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs-win .cs-stage{border-radius:0;background:#fff}
+.cs-win .cs-stage.shot img{object-position:top left}
+
+/* Dec 9: on phones and tablets the row takes the height of the case on screen,
+   so the dots sit right under it (set in ai.js) */
+#cases .cs-track{align-items:flex-start;overflow-y:hidden;transition:height .35s var(--ease)}
+@media (min-width:1024px){
+  #cases .cs:has(.cs-win){grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:1rem}
+}
+
+/* Dec 9 (Alex): clear case navigation. A list of all cases above the row,
+   and under the case: back arrow, dots, "next case: name" button */
+#cases .head-row{margin-bottom:1.25rem}
+.cs-tabs{display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;margin:0 0 1.75rem;padding:.2rem .1rem;scroll-behavior:smooth}
+.cs-tabs::-webkit-scrollbar{display:none}
+.cs-tabs button{flex:none;display:inline-flex;align-items:center;gap:.55rem;height:2.6rem;padding:0 1.1rem 0 .95rem;border-radius:999px;font-size:.86rem;font-weight:600;color:var(--ink-2);background:rgba(255,255,255,.72);border:1px solid rgba(226,232,240,.95);box-shadow:0 6px 16px rgba(15,23,42,.05);transition:background .3s,color .3s,border-color .3s}
+.cs-tabs button i{font-style:normal;font-family:var(--mono);font-size:.7rem;font-weight:500;color:var(--muted);transition:color .3s}
+.cs-tabs button:hover{color:var(--blue)}
+.cs-tabs button.on{color:#fff;background:var(--navy);border-color:var(--navy)}
+.cs-tabs button.on i{color:rgba(255,255,255,.55)}
+#cases .cs:not(.on){cursor:pointer}
+.cs-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.75rem}
+.cs-foot .cs-dots{margin:0;flex:1}
+.cs-foot .cs-prev{flex:none;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.8);border:1px solid rgba(226,232,240,.95);color:var(--ink-2);box-shadow:0 8px 20px rgba(15,23,42,.08);transition:background .3s,color .3s,opacity .3s}
+.cs-foot .cs-prev:hover{background:#fff;color:var(--blue)}
+.cs-foot .cs-prev[disabled]{opacity:.3;pointer-events:none}
+.cs-foot .cs-prev svg{width:18px;height:18px}
+@media (max-width:767px){
+  .cs-tabs{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);margin-bottom:1.25rem}
+}
+
+/* Dec 9: case 2 (film seller) as 4 screens: before, segments, Zoho CRM, result */
+.cs-stage.fx{container-type:inline-size;background:#f4f7fb}
+.fx-h{display:flex;align-items:baseline;gap:.5em;font-size:max(10px,1.9cqw);color:#64748b}
+.fx-h b{font-size:max(12px,2.5cqw);color:#0f172a}
+.fx-before{position:absolute;inset:0;display:grid;grid-template-columns:1.35fr 1fr;gap:3cqw;padding:4cqw;background:#eef1f5;align-items:center}
+.fx-trello{background:linear-gradient(135deg,#1d6fb8,#2a8ad1);border-radius:1.6cqw;padding:2.2cqw;box-shadow:0 2cqw 4cqw -2cqw rgba(15,23,42,.35)}
+.fx-trello .fx-h,.fx-trello .fx-h b{color:#fff}
+.fx-trello .fx-h span{opacity:.75}
+.fx-lists{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;margin-top:1.6cqw;align-items:start}
+.fx-lists > div{background:#ebecf0;border-radius:1cqw;padding:1.2cqw;display:grid;gap:.9cqw}
+.fx-lists p{font-size:max(9px,1.6cqw);font-weight:700;color:#172b4d}
+.fx-lists span{display:block;height:4.2cqw;border-radius:.7cqw;background:#fff;box-shadow:0 1px 0 rgba(9,30,66,.2)}
+.fx-lists span.w2{height:6.2cqw}
+.fx-lists span.lost{height:auto;padding:1cqw;border-left:.6cqw solid #ef4444;animation:fxPulse 2.4s ease-in-out infinite}
+.fx-lists span.lost em{font-style:normal;font-size:max(9px,1.45cqw);font-weight:600;line-height:1.3;color:#b91c1c}
+.fx-lists span.q{display:grid;place-items:center;height:6cqw;background:transparent;border:2px dashed #94a3b8;box-shadow:none;font-size:max(12px,2.6cqw);font-weight:700;color:#94a3b8}
+@keyframes fxPulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}50%{box-shadow:0 0 0 .6cqw rgba(239,68,68,.25)}}
+.fx-side{display:grid;gap:1.6cqw}
+.fx-note,.fx-site{background:#fff;border-radius:1.2cqw;padding:1.5cqw 1.8cqw;box-shadow:0 1cqw 2.4cqw -1.4cqw rgba(15,23,42,.3)}
+.fx-note{border:1px solid #fecaca}
+.fx-note b{display:flex;align-items:center;gap:.6em;font-size:max(10px,1.8cqw);color:#b91c1c}
+.fx-note b::before{content:"";width:.9cqw;height:.9cqw;min-width:6px;min-height:6px;border-radius:50%;background:#ef4444}
+.fx-note span,.fx-site span{display:block;margin-top:.4cqw;font-size:max(9px,1.45cqw);color:#64748b;line-height:1.3}
+.fx-site p{font-size:max(10px,1.8cqw);font-weight:700;color:#0f172a}
+.fx-site div{display:flex;gap:1cqw;margin-top:1cqw}
+.fx-site i{width:4.4cqw;height:4.4cqw;min-width:22px;min-height:22px;border-radius:50%;display:grid;place-items:center;background:#e2e8f0;color:#64748b;font-style:normal;font-weight:700;font-size:max(10px,1.8cqw)}
+.fx-segs{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;padding:4cqw 5cqw 3cqw;align-content:center;background:radial-gradient(ellipse at 50% 0%,#dde8ff,#f4f7fb 70%)}
+.fx-seg{background:#fff;border-radius:1.6cqw;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 2.4cqw 4cqw -2.4cqw rgba(15,23,42,.35);animation:fxFloat 6s ease-in-out infinite}
+.fx-seg.sg2{animation-delay:-2s}
+.fx-seg.sg3{animation-delay:-4s}
+@keyframes fxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1cqw)}}
+.fx-ad{height:12cqw;padding:1.5cqw;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(135deg,#0b1f4a,#175ae8)}
+.fx-seg.sg2 .fx-ad{background:linear-gradient(135deg,#7c2d12,#f97316)}
+.fx-seg.sg3 .fx-ad{background:linear-gradient(135deg,#064e3b,#10b981)}
+.fx-ad em{font-style:normal;font-family:var(--mono);font-size:max(8px,1.2cqw);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.fx-ad b{font-size:max(11px,2.1cqw)}
+.fx-land{padding:1.6cqw;display:grid;gap:.9cqw}
+.fx-land i{display:block;height:1.1cqw;min-height:5px;width:80%;border-radius:1cqw;background:#e2e8f0}
+.fx-land i.w{width:95%}
+.fx-land i.w2{width:55%}
+.fx-land span{margin-top:.6cqw;text-align:center;font-size:max(9px,1.35cqw);font-weight:700;color:#fff;background:#175ae8;border-radius:99px;padding:.9cqw .6cqw}
+.fx-seg.sg2 .fx-land span{background:#f97316}
+.fx-seg.sg3 .fx-land span{background:#10b981}
+.fx-segs-cap{grid-column:1/-1;text-align:center;font-size:max(10px,1.6cqw);color:#475569}
+.fx-crm{position:absolute;inset:0;padding:3.4cqw 3.6cqw;background:#f4f7fb;display:flex;flex-direction:column;gap:2cqw}
+.fx-cols{position:relative;flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:1.4cqw}
+.fx-cols > div{background:#e9eef5;border-radius:1.1cqw;padding:1.2cqw;display:flex;flex-direction:column;gap:.9cqw;border-top:.5cqw solid #94a3b8}
+.fx-cols > div:nth-child(2){border-top-color:#175ae8}
+.fx-cols > div:nth-child(3){border-top-color:#10b981}
+.fx-cols > div:nth-child(4){border-top-color:#f59e0b}
+.fx-cols > div:nth-child(5){border-top-color:#0f172a}
+@media (max-width:767px){
+  .cs-media .cs-stage.fx{aspect-ratio:4/5}
+  .fx-before{grid-template-columns:1fr;align-content:center;gap:2.4cqw}
+  .fx-segs{gap:2cqw;padding:4cqw}
+  .fx-ad{height:22cqw}
+  .fx-cols p{min-height:7cqw}
+}
+@media (prefers-reduced-motion:reduce){.fx-seg,.fx-lists span.lost{animation:none!important}}
+
+/* Dec 9 (Alex): 4 segments, softer active states, arrows instead of the big next button */
+.fx-segs{grid-template-columns:repeat(4,1fr);gap:2.2cqw;padding:4cqw 4cqw 3cqw}
+.fx-seg.sg4{animation-delay:-3s}
+.fx-seg.sg4 .fx-ad{background:linear-gradient(135deg,#3b0764,#a855f7)}
+.fx-seg.sg4 .fx-land span{background:#a855f7}
+.fx-ad b{line-height:1.15}
+.fx-land small{font-size:max(8px,1.2cqw);font-weight:600;color:#64748b}
+.fx-lists span.lost em{display:block}
+/* the case list: plain text tabs, the open one gets a thin blue-orange line */
+.cs-tabs{gap:.25rem;padding:0;border-bottom:1px solid rgba(15,23,42,.1);overflow-y:hidden}
+.cs-tabs button{position:relative;height:auto;padding:.85rem 1rem;border:0;border-radius:0;background:none;box-shadow:none;color:var(--muted);font-weight:600}
+.cs-tabs button::after{content:"";position:absolute;left:1rem;right:1rem;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),#f97316);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.cs-tabs button:hover{color:var(--ink)}
+.cs-tabs button.on{background:none;color:var(--ink);border:0}
+.cs-tabs button.on::after{transform:scaleX(1)}
+.cs-tabs button.on i{color:var(--blue)}
+/* screen pills inside a case: no black fill */
+.cs-thumbs button.on{color:var(--blue);background:#fff;border-color:rgba(23,90,232,.45);box-shadow:0 0 0 3px rgba(23,90,232,.08)}
+/* arrows */
+.cs-row{position:relative}
+.cs-side{display:none}
+.cs-foot{justify-content:center}
+.cs-foot .cs-dots{flex:none}
+.cs-foot .cs-prev,.cs-foot .cs-next,.cs-side{flex:none;width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);border:1px solid rgba(226,232,240,.95);color:var(--ink-2);box-shadow:0 10px 24px rgba(15,23,42,.1);transition:background .3s,color .3s,opacity .3s,transform .3s var(--ease)}
+.cs-foot .cs-prev:hover,.cs-foot .cs-next:hover,.cs-side:hover{background:#fff;color:var(--blue);transform:none}
+.cs-foot [disabled],.cs-side[disabled]{opacity:.3;pointer-events:none}
+.cs-foot svg,.cs-side svg{width:18px;height:18px}
+@media (min-width:1024px){
+  .cs-side{display:grid;position:absolute;z-index:3;top:50%;margin-top:-1.75rem;width:3.5rem;height:3.5rem}
+  .cs-side.cs-prev{left:-4.75rem}
+  .cs-side.cs-next{right:-4.75rem}
+  .cs-foot .cs-prev,.cs-foot .cs-next{display:none}
+}
+@media (max-width:767px){
+  .fx-segs{grid-template-columns:repeat(2,1fr);gap:3cqw;padding:5cqw}
+  .fx-ad{height:17cqw}
+}
+/* Dec 10 (Alex): no arrows on phones, swipe + dots only */
+@media (max-width:1023px){
+  .cs-foot .cs-prev,.cs-foot .cs-next{display:none}
+}
+
+/* Dec 10 (Alex): no notifications, no overlapping cards, bright result with his approximate numbers */
+.fx-cols > div{transition:background .5s ease}
+.fx-cols p{display:flex;justify-content:space-between;align-items:flex-start;gap:.4em;font-size:max(9px,1.4cqw);font-weight:700;color:#334155;line-height:1.2;min-height:3.4cqw}
+.fx-cols p em{flex:none;font-style:normal;font-family:var(--mono);font-weight:600;font-size:max(8px,1.15cqw);color:#64748b;background:#fff;border-radius:99px;padding:.15em .55em}
+.fx-card{position:relative;display:block;padding:1cqw 1.1cqw;border-radius:.8cqw;background:#fff;border-left:.5cqw solid #175ae8;box-shadow:0 .3cqw .8cqw rgba(15,23,42,.07);transition:opacity .45s ease,box-shadow .5s ease,border-color .5s ease}
+.fx-card.k2{border-left-color:#f97316}
+.fx-card.k3{border-left-color:#10b981}
+.fx-card.k4{border-left-color:#a855f7}
+.fx-card b{display:flex;align-items:center;gap:.4em;font-size:max(8px,1.25cqw);font-weight:600;line-height:1.2;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-card i{display:block;height:.8cqw;min-height:3px;width:62%;margin-top:.8cqw;border-radius:1cqw;background:#e2e8f0}
+.fx-cols > div:last-child .fx-card:not(.hot) b::after{content:"";flex:none;width:1.4cqw;height:.8cqw;min-width:7px;min-height:4px;margin-left:auto;border:solid #10b981;border-width:0 0 2px 2px;transform:translateY(-25%) rotate(-45deg)}
+.fx-card.hot{z-index:3;box-shadow:0 1.6cqw 3cqw -1cqw rgba(23,90,232,.45),0 0 0 2px rgba(23,90,232,.35)}
+.fx-cols.out .fx-card{opacity:0}
+
+.fx-res{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:1fr 1fr auto;gap:1.8cqw;padding:3.4cqw 3.6cqw;color:#0f172a;background:radial-gradient(ellipse 70% 60% at 100% 0%,rgba(23,90,232,.16),transparent 70%),radial-gradient(ellipse 60% 60% at 0% 100%,rgba(249,115,22,.14),transparent 70%),linear-gradient(160deg,#f5f9ff,#fff7f0)}
+.fx-cmp,.fx-tile{background:#fff;border:1px solid #e3eaf4;border-radius:1.6cqw;box-shadow:0 1.6cqw 3.2cqw -2cqw rgba(15,23,42,.25)}
+.fx-cmp{grid-row:1/3;display:grid;gap:2.6cqw;align-content:center;padding:2.4cqw 2.8cqw}
+.fx-k{font-family:var(--mono);font-size:max(8px,1.15cqw);letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin-bottom:1.2cqw}
+.fx-bar{display:flex;align-items:center;gap:1.2cqw;margin-top:.9cqw}
+.fx-bar i{flex:none;width:calc(var(--w) * .5);height:2.4cqw;min-height:10px;border-radius:99px;background:#cbd5e1;transform-origin:left center}
+.fx-bar.now i{background:linear-gradient(90deg,#175ae8,#3b82f6);box-shadow:0 .6cqw 1.4cqw -.6cqw rgba(23,90,232,.6)}
+.fx-bar span{font-size:max(9px,1.3cqw);color:#64748b;line-height:1.2}
+.fx-bar b{font-size:max(12px,2.2cqw);font-weight:700;color:#94a3b8;margin-right:.3em;letter-spacing:-.01em}
+.fx-bar.now b{color:#0f172a}
+.sl.on .fx-bar i{animation:fxGrow 1.1s cubic-bezier(.22,1,.36,1) both}
+.sl.on .fx-bar.now i{animation-delay:.25s}
+@keyframes fxGrow{from{transform:scaleX(0)}}
+.fx-tile{display:flex;flex-direction:column;justify-content:center;padding:2cqw 2.4cqw}
+.fx-tile b{font-size:max(24px,4.6cqw);font-weight:600;line-height:1;letter-spacing:-.02em;color:#f97316}
+.fx-tile:nth-of-type(3) b{font-size:max(20px,3.4cqw);color:#175ae8}
+.fx-tile span{display:block;margin-top:.8cqw;font-size:max(9px,1.35cqw);line-height:1.35;color:#475569}
+.fx-cap{grid-column:1/-1;display:flex;align-items:center;gap:1.6cqw;padding:1.6cqw 2.4cqw;border-radius:1.6cqw;color:#fff;background:linear-gradient(100deg,#1550d4,#175ae8 45%,#3b82f6);box-shadow:0 1.6cqw 3cqw -2cqw rgba(23,90,232,.6)}
+.fx-cap svg{flex:none;box-sizing:content-box;padding:.9cqw;width:3cqw;height:3cqw;min-width:18px;min-height:18px;border-radius:50%;background:#f97316;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;box-shadow:0 0 0 .5cqw rgba(249,115,22,.25)}
+.fx-cap span{font-size:max(10px,1.45cqw);line-height:1.4;font-weight:500}
+@media (max-width:767px){
+  .fx-res{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:2.6cqw;padding:4.4cqw;align-content:center}
+  .fx-cmp{grid-row:auto;grid-column:1/-1;padding:4cqw;gap:4cqw}
+  .fx-bar i{width:calc(var(--w) * .5);height:3.6cqw}
+  .fx-tile{padding:3.4cqw}
+  .fx-cap{padding:3cqw 3.6cqw}
+}
+@media (prefers-reduced-motion:reduce){.sl.on .fx-bar i{animation:none!important}}
+.fx-cols{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fx-cols p span{min-width:0}
+@media (max-width:767px){
+  .fx-cols{gap:1.2cqw}
+  .fx-cols > div{padding:1.2cqw 1cqw}
+  .fx-cols p{font-size:8px;min-height:7cqw}
+  .fx-cols p em{display:none}
+  .fx-card{padding:1.4cqw 1.2cqw}
+  .fx-card b{white-space:normal;font-size:8px;overflow-wrap:anywhere}
+  .fx-cols > div:last-child .fx-card b::after{display:none}
+}
