@@ -46,3 +46,4 @@ design-refs/
 
 # express-audit drafts for Alex (never published)
 public/audit/*/review.html
+__pycache__/
