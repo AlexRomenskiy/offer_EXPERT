@@ -211,18 +211,12 @@ def hero_photo(d, t):
 
 def hero_video(d, t):
     """Right side of the hero: Alex's (or Tania's) video in a phone frame, muted autoplay, subtitles,
-    a hint to turn the sound on. The photo of their place (hero_photo), if any, sits behind the phone."""
+    a hint to turn the sound on. Alone on the right (Alex, Dec 10: no photo behind it, phone straight).
+    The PDF never shows the video: print uses the no-video variant (hero_photo) instead."""
     v = d['hero_video']
     subs = json.dumps(v.get('subs', []), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     who = v.get('who', NAME)
-    bg = ''
-    if d.get('hero_photo'):
-        p = d['hero_photo']
-        pos = f' style="object-position:{e(p["pos"])}"' if p.get('pos') else ''
-        place = f'<i>{e(p["place"])}</i>' if p.get('place') else ''
-        bg = (f'<figure class="hv-photo"><div class="hp-img"><img src="{e(p["file"])}" alt="{e(d["business"])}"{pos}></div>'
-              f'<figcaption><span class="hp-pin">{I["pin"]}</span><span class="hp-t"><b>{e(d["business"])}</b>{place}</span></figcaption></figure>')
-    return (f'<div class="hv rv{" has-photo" if bg else ""}" data-d="150">{bg}'
+    return (f'<div class="hv rv no-print" data-d="150">'
             f'<div class="hv-phone"><video class="hv-v" muted playsinline loop preload="auto" poster="{e(v["poster"])}">'
             f'<source src="{e(v["file"])}" type="video/mp4"></video>'
             f'<div class="hv-top"><div class="hv-bar"><i></i></div><div class="hv-who"><img src="/audit/_a/alex.webp" alt=""><span><b>{e(who)}</b>Craft Lions</span></div></div>'
@@ -231,6 +225,25 @@ def hero_video(d, t):
             f'<span class="hv-ic">{I["mute"]}{I["vol"]}</span><span class="hv-tx">{t["snd_hint"]}</span></button>'
             f'<div class="hv-print"><span>{I["play"]}</span>{t["v_print"]}</div>'
             f'<script type="application/json" class="hv-data">{subs}</script></div></div>')
+
+
+def hero_mode(d):
+    """video = personal/common video on the right; photo = their place on the right (only if "hero": "photo");
+    center = no right side, text centered with Alex's photo (the no-video variant, also used for every PDF)."""
+    if d.get('hero_video'):
+        return 'video'
+    if d.get('hero') == 'photo' and d.get('hero_photo'):
+        return 'photo'
+    return 'center'
+
+
+def hero_right(d, chans, t):
+    m = hero_mode(d)
+    if m == 'video':
+        return hero_video(d, t)
+    if m == 'photo':
+        return hero_photo(d, t)
+    return ''
 
 
 def step_tab(c, i, t):
@@ -386,7 +399,7 @@ def build(data_path, review=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/audit/_a/audit.css?v=5">
+<link rel="stylesheet" href="/audit/_a/audit.css?v=6">
 </head>
 <body>
 {banner}
@@ -394,16 +407,16 @@ def build(data_path, review=False):
   <span class="glow g1"></span><span class="glow g2"></span>
   <div class="wrap">
     <div class="topbar"><a class="brand" href="{CONTACT['site']}" target="_blank" rel="noopener"><img src="/audit/_a/mark.png" alt=""><span>CRAFT<i>LIONS</i></span></a><span class="tag"><span class="tk">{t['kind']} · </span>{dt}</span></div>
-    <div class="hero-grid">
+    <div class="hero-grid{' hc' if hero_mode(d) == 'center' else ''}{' hv-page' if hero_mode(d) == 'video' else ''}">
       <div class="rv">
         <span class="eyebrow">{t['kind']} {t['for']}</span>
         <h1>{biz}<span class="h1-sub">{sub}</span></h1>
         <p class="lead">{lead}</p>
-        <div class="author"><img src="/audit/_a/alex.webp" alt=""><div><b>{NAME}</b><span>{t['role']}</span></div></div>
+        <div class="author"><img src="/audit/_a/alex-lg.webp" alt=""><div><b>{NAME}</b><span>{t['role']}</span></div></div>
         <div class="ctas">{btns}</div>
         <a class="pdf-link no-print" href="/audit/{slug}/{pdf_name}" download>{I['dl']}{t['pdf']}</a>
       </div>
-      {hero_video(d, t) if d.get('hero_video') else hero_photo(d, t) if d.get('hero_photo') else hero_journey(chans, d, t)}
+      {hero_right(d, chans, t)}
     </div>
   </div>
 </header>
@@ -435,7 +448,7 @@ def build(data_path, review=False):
   </section>
 </main>
 <footer class="foot"><div class="wrap"><span class="brand sm"><img src="/audit/_a/mark.png" alt=""><span>CRAFT<i>LIONS</i></span></span><span class="src">{t['note'].format(date=dt)} {t['sources']}: {sources}<br>{t['online']}: <a href="https://craftlions.ca/audit/{slug}">craftlions.ca/audit/{slug}</a></span></div></footer>
-<script src="/audit/_a/audit.js?v=5" defer></script>
+<script src="/audit/_a/audit.js?v=6" defer></script>
 </body>
 </html>
 '''
