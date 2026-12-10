@@ -35,6 +35,7 @@ T = {
   'lead': 'Я прошёл путь нового клиента: нашёл вас в Google, открыл сайт и соцсети, почитал отзывы. Ниже то, что уже работает, где люди теряются и что поправить в первую очередь.',
   'role': 'Craft Lions · маркетинг и AI для бизнеса',
   'cta': 'Получить полный аудит', 'wa': 'Написать в WhatsApp', 'pdf': 'Скачать PDF',
+  'ph_src': 'фото: {src}',
   'j_h': 'Путь клиента к вам', 'j_ok': 'работает', 'j_bad': 'здесь теряете', 'j_more': 'Смотреть разбор',
   'k_eb': 'Главное за 30 секунд', 'k_h': 'Путь клиента: <span class="hl">где он теряется</span>',
   'k_sub': 'Нажмите на шаг, чтобы открыть подробности.',
@@ -62,6 +63,7 @@ T = {
   'lead': 'Я пройшов шлях нового клієнта: знайшов вас у Google, відкрив сайт і соцмережі, почитав відгуки. Нижче те, що вже працює, де люди губляться і що виправити насамперед.',
   'role': 'Craft Lions · маркетинг і AI для бізнесу',
   'cta': 'Отримати повний аудит', 'wa': 'Написати у WhatsApp', 'pdf': 'Завантажити PDF',
+  'ph_src': 'фото: {src}',
   'j_h': 'Шлях клієнта до вас', 'j_ok': 'працює', 'j_bad': 'тут втрачаєте', 'j_more': 'Дивитися розбір',
   'k_eb': 'Головне за 30 секунд', 'k_h': 'Шлях клієнта: <span class="hl">де він губиться</span>',
   'k_sub': 'Натисніть на крок, щоб відкрити подробиці.',
@@ -188,6 +190,16 @@ def hero_journey(chans, d, t):
             f'<span class="jr-leg"><i class="l-ok"></i>{t["j_ok"]}<i class="l-bad"></i>{t["j_bad"]}</span></div>'
             f'<div class="jr-row">{nodes}</div>{line}'
             f'<a class="jr-more" href="#razbor">{t["j_more"]}{I["arrow"]}</a></div>')
+
+
+def hero_photo(d, t):
+    """Right side of the hero: a photo of their place (shop, counter, storefront) with a quiet caption."""
+    p = d['hero_photo']
+    pos = f' style="object-position:{e(p["pos"])}"' if p.get('pos') else ''
+    src = f'<span class="hp-src">{e(t["ph_src"].format(src=p["src"]))}</span>' if p.get('src') else ''
+    place = f'<i>{e(p["place"])}</i>' if p.get('place') else ''
+    return (f'<figure class="hp rv" data-d="150"><div class="hp-img"><img src="{e(p["file"])}" alt="{e(d["business"])}"{pos}></div>'
+            f'<figcaption><span class="hp-pin">{I["pin"]}</span><span class="hp-t"><b>{e(d["business"])}</b>{place}</span>{src}</figcaption></figure>')
 
 
 def step_tab(c, i, t):
@@ -343,7 +355,7 @@ def build(data_path, review=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/audit/_a/audit.css?v=3">
+<link rel="stylesheet" href="/audit/_a/audit.css?v=4">
 </head>
 <body>
 {banner}
@@ -360,7 +372,7 @@ def build(data_path, review=False):
         <div class="ctas">{btns}</div>
         <a class="pdf-link no-print" href="/audit/{slug}/{pdf_name}" download>{I['dl']}{t['pdf']}</a>
       </div>
-      {hero_journey(chans, d, t)}
+      {hero_photo(d, t) if d.get('hero_photo') else hero_journey(chans, d, t)}
     </div>
   </div>
 </header>
@@ -392,7 +404,7 @@ def build(data_path, review=False):
   </section>
 </main>
 <footer class="foot"><div class="wrap"><span class="brand sm"><img src="/audit/_a/mark.png" alt=""><span>CRAFT<i>LIONS</i></span></span><span class="src">{t['note'].format(date=dt)} {t['sources']}: {sources}<br>{t['online']}: <a href="https://craftlions.ca/audit/{slug}">craftlions.ca/audit/{slug}</a></span></div></footer>
-<script src="/audit/_a/audit.js?v=3" defer></script>
+<script src="/audit/_a/audit.js?v=4" defer></script>
 </body>
 </html>
 '''
