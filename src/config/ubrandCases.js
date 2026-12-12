@@ -5,7 +5,7 @@
 export const CASES_SPOTS = 3;
 export const CASES_DAYS = 15;
 // Monday Dec 14, 2026, 12:00 PM Vancouver time (PST, UTC-8)
-export const CASES_DEADLINE = '2026-12-14T12:00:00-08:00';
+export const CASES_DEADLINE = '2026-12-14T12:00:00-07:00';
 export const CASES_DEADLINE_LABEL = 'Monday, Dec 14 at 12:00 PM';
 export const isCasesOpen = () => Date.now() < new Date(CASES_DEADLINE).getTime();
 

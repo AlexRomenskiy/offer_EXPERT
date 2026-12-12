@@ -140,16 +140,6 @@ export function WarmHero() {
         )}
       </div>
 
-      <div className="max-w-[880px] mx-auto mt-10">
-        <div className="w-full aspect-[16/10] rounded-[28px] overflow-hidden shadow-[0_30px_60px_rgba(90,0,22,0.12)]">
-          <img
-            src="/ubrand/path-stairs.jpg"
-            alt="Glass steps rising into warm light"
-            className="w-full h-full object-cover"
-            style={{ objectPosition: '60% 55%' }}
-          />
-        </div>
-      </div>
     </section>
   );
 }

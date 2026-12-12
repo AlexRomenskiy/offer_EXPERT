@@ -7,7 +7,7 @@
 // Until the dedicated bot is set, applications go through the existing
 // U-Brand lead bot: TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_IDS.
 
-const DEADLINE = new Date('2026-12-14T12:00:00-08:00').getTime();
+const DEADLINE = new Date('2026-12-14T12:00:00-07:00').getTime();
 
 const LABELS = [
   ['name', 'Name'],
