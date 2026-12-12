@@ -1,4 +1,4 @@
-// Printable brochure for the U-Brand "5 free cases" offer (event Dec 12, 2026).
+// Printable brochure for the U-Brand "3 free cases" offer (event Dec 12, 2026).
 // Craft Lions blue flowing into Tania's warm red, no images, little text.
 // Run: npm i --no-save qrcode pdfkit && node scripts/make-ubrand-brochure.mjs <outDir>
 // Output: U-Brand-5-cases-A5.pdf and U-Brand-5-cases-A4.pdf (same layout, scaled).
@@ -38,7 +38,7 @@ const BASE_W = 419.53; // A5 width (pt); layout drawn for A5, scaled for A4
 const BASE_H = 595.28;
 
 async function make(size, file) {
-  const doc = new PDFDocument({ size, margin: 0, info: { Title: 'U-Brand: 5 free spots', Author: 'Craft Lions' } });
+  const doc = new PDFDocument({ size, margin: 0, info: { Title: 'U-Brand: 3 free spots', Author: 'Craft Lions' } });
   const font = (k, fallback) => (has(F[k]) ? doc.font(F[k]) : doc.font(fallback));
   const stream = fs.createWriteStream(path.join(OUT_DIR, file));
   doc.pipe(stream);
@@ -70,7 +70,7 @@ async function make(size, file) {
 
   // Headline
   font('semi', 'Helvetica-Bold').fontSize(46).fillColor(ink)
-    .text('5 free spots', 0, 106, { width: W, align: 'center', characterSpacing: -1.2 });
+    .text('3 free spots', 0, 106, { width: W, align: 'center', characterSpacing: -1.2 });
   font('med', 'Helvetica').fontSize(17).fillColor(burgundy)
     .text('15 days to build your brand', 0, 162, { width: W, align: 'center' });
 

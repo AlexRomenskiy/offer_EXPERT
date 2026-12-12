@@ -1,4 +1,4 @@
-// U-Brand "5 free cases" landing at /ubrand.
+// U-Brand "3 free cases" landing at /ubrand.
 // Reached by the QR on the printed brochure at the business-women event (Dec 12, 2026).
 // Blocks: hero, what you get, the 15 days, point A to B, conditions, application form.
 // Visual style: docs/ubrand-craftlions-brand-style.md
@@ -12,7 +12,7 @@ import UBrandFooter from '../sections/ubrand/UBrandFooter';
 
 export default function UBrandCasesPage() {
   useEffect(() => {
-    document.title = 'U-Brand · 5 free spots · Craft Lions × Tania Lav';
+    document.title = 'U-Brand · 3 free spots · Craft Lions × Tania Lav';
   }, []);
 
   return (

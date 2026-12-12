@@ -216,7 +216,7 @@ export default function CasesForm() {
           {current.key === 'agree' && (
             <>
               <Check checked={values.ready} onChange={(c) => setVal('ready', c)}>
-                I can give about 15 minutes a day for {CASES_DAYS} days.
+                I can give about 15 minutes a day on average for {CASES_DAYS} days, reply on time and come to the meetings.
               </Check>
               <Check checked={values.review} onChange={(c) => setVal('review', c)}>
                 At the end I’ll record a short video review on my phone (1 to 2 minutes), and Craft Lions can share my case.

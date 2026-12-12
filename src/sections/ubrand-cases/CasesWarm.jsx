@@ -116,8 +116,8 @@ export function WarmHero() {
           </span>
         </h1>
         <p className="mt-5 text-[1.02rem] leading-[1.6] max-w-[30rem] mx-auto" style={{ color: muted, fontFamily: font }}>
-          We work on your personal brand and marketing together with you, about 15 minutes a day of your time.
-          No payment. In return: honest feedback and a short video review.
+          We build your personal brand and the system that sells it, together with you. No payment for our work.
+          From you: about 15 minutes a day on average, honest feedback and a short video review.
         </p>
 
         <div className="mt-7 flex items-center justify-center gap-3">
@@ -157,7 +157,7 @@ export function WarmHero() {
 // 2. What you get
 const gets = [
   { img: '/ubrand/strategy-blocks.jpg', alt: 'Blocks stacked into one column next to a pen', title: 'A clear strategy', text: 'Who you speak to, what you post, and a plan you can keep running on your own.' },
-  { img: '/ubrand/offer-cube.jpg', alt: 'A glass cube catching the light', title: 'A fast launch', text: 'Your profile and offer packaged, first content out in days.' },
+  { img: '/ubrand/offer-cube.jpg', alt: 'A glass cube catching the light', title: 'Your sales system', text: 'A landing page, Stripe payments with alerts, an email newsletter and help setting up ads. All in your name.' },
   { img: '/ubrand/camera-lens.jpg', alt: 'A glass sphere like a camera lens in soft light', title: 'Confidence on camera', text: 'Tania films with you, so the camera stops feeling scary.' },
 ];
 
@@ -184,9 +184,9 @@ export function WarmWhatYouGet() {
 
 // 3. The 15 days, step by step
 const timeline = [
-  ['Days 1–2', 'Meet & point A', 'We meet with Tania and look at where you are now and where you want to be.'],
-  ['Days 3–5', 'Strategy & packaging', 'Your positioning, content plan and offer, ready to use.'],
-  ['Days 6–13', 'Launch', 'We film together and go live on your social media.'],
+  ['Days 1–2', 'Strategy session', 'Together we decide what you sell, who it’s for and how we work. The scope is fixed here.'],
+  ['Days 3–5', 'Packaging', 'Your positioning, content plan, landing page and payments.'],
+  ['Days 6–13', 'Launch', 'One in-person meeting to film, then we go live on your social media, online.'],
   ['Days 14–15', 'Results', 'Your strategy is in your hands, and you record a short video review.'],
 ];
 
@@ -211,7 +211,7 @@ export function WarmTimeline() {
           ))}
         </ol>
         <p className="mt-6 text-[0.88rem] text-center" style={{ color: muted, fontFamily: font }}>
-          We agree the start date together with the five of you after selection, with the holidays in mind.
+          We agree the start date together after selection, with the holidays in mind.
         </p>
       </div>
     </section>
@@ -239,10 +239,12 @@ export function WarmAtoB() {
 // 5. Conditions
 const terms = [
   ['solar:users-group-rounded-linear', 'Only for women at the event'],
-  ['solar:star-linear', `${CASES_SPOTS} spots, we pick personally`],
-  ['solar:clock-circle-linear', 'About 15 minutes a day from you'],
+  ['solar:star-linear', `Up to ${CASES_SPOTS} spots, we pick personally`],
+  ['solar:clock-circle-linear', 'About 15 minutes a day on average. The filming day takes a couple of hours'],
+  ['solar:chat-round-check-linear', 'Reply on time and come to the meetings'],
   ['solar:videocamera-record-linear', 'A 1 to 2 minute video review on your phone at the end'],
-  ['solar:wallet-linear', 'No payment, no obligation to continue'],
+  ['solar:wallet-linear', 'Our work is free. Ads and services (domain, hosting, newsletter, Stripe fees) are on you'],
+  ['solar:hourglass-line-linear', 'No reply for 2 days? The deadline stays, and we hand over what’s done'],
   ['solar:calendar-linear', `Apply by ${CASES_DEADLINE_LABEL}`],
 ];
 
@@ -275,10 +277,12 @@ export function WarmTerms() {
 
 // 6. Questions people ask
 const faq = [
-  ['Is it online or in person?', 'The main work is online. When it helps, we meet in person, for example to film your first videos together.'],
-  ['When does it start?', 'After we pick the five, we agree a start date that works for everyone. With the holidays coming, it may be in the new year.'],
+  ['Is it online or in person?', 'We start with a strategy session, then meet once in person to film. Everything else is online.'],
+  ['When does it start?', 'After we pick the participants, we agree a start date that works for everyone. With the holidays coming, it may be in the new year.'],
+  ['What exactly is free?', 'Our work for 15 days, within the scope we agree at the strategy session. Anything outside it we discuss separately.'],
+  ['Who owns the site and accounts?', 'You do. Everything is set up in your name from day one.'],
   ['How will I know if I’m picked?', 'We contact you ourselves, the way you prefer: social media, email, or a call from Tania.'],
-  ['Do I need to pay for ads?', 'Our work is free. If your strategy calls for paid ads, we tell you upfront, and the ad budget is yours to pay.'],
+  ['What will I pay for?', 'Only third-party costs: ad budget if your strategy needs ads (you launch them with our help), plus domain, hosting, a paid newsletter tool and Stripe fees. We tell you upfront.'],
 ];
 
 export function WarmFAQ() {
