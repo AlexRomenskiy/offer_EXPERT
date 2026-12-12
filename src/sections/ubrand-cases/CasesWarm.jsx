@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { CASES_SPOTS, CASES_DAYS, CASES_DEADLINE, CASES_DEADLINE_LABEL, isCasesOpen } from '../../config/ubrandCases';
 import { TANIA_PHOTO, OLEXANDR_PHOTO } from '../../config/ubrand';
+import { ArtPath, ArtStrategy, ArtLaunch, ArtCamera } from './CasesArt';
 
 export const font = "'Montserrat', sans-serif";
 export const burgundy = '#800020';
@@ -10,34 +11,6 @@ export const blue = '#175ae8';
 export const blend = 'linear-gradient(135deg, #175ae8 0%, #5a2a8a 45%, #800020 100%)';
 const ink = '#1a1a1a';
 const muted = '#555555';
-
-const HF = 'https://d8j0ntlcm91z4.cloudfront.net/user_3AmGMQGTTgKVebTVlRJ3y9cKf5n/';
-const IMG = {
-  studio: HF + 'hf_20261212_063655_11dccce3-0beb-4e48-bb4a-322d85097e03.png',
-  plan: HF + 'hf_20261212_063657_77385d29-09d2-4601-8213-27869deadd32.png',
-  camera: HF + 'hf_20261212_063659_feabc8c4-41b6-4d1f-9c3c-3211625fe900.png',
-};
-
-// Vercel image optimizer (remotePatterns in vercel.json), falls back to the original file.
-function Pic({ src, alt, className, w = 800 }) {
-  const opt = (width) => `/_vercel/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
-  return (
-    <img
-      src={opt(w)}
-      srcSet={`${opt(480)} 480w, ${opt(800)} 800w, ${opt(1200)} 1200w`}
-      sizes="(min-width: 768px) 33vw, 92vw"
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      className={className}
-      onError={(e) => {
-        e.currentTarget.onerror = null;
-        e.currentTarget.removeAttribute('srcset');
-        e.currentTarget.src = src;
-      }}
-    />
-  );
-}
 
 export function WarmBackground() {
   return (
@@ -168,7 +141,9 @@ export function WarmHero() {
       </div>
 
       <div className="max-w-[880px] mx-auto mt-10">
-        <Pic src={IMG.studio} alt="A cozy corner set up for filming content" w={1200} className="w-full aspect-[16/10] object-cover rounded-[28px] shadow-[0_30px_60px_rgba(90,0,22,0.15)]" />
+        <div className="w-full aspect-[2/1] rounded-[28px] overflow-hidden shadow-[0_30px_60px_rgba(90,0,22,0.12)]">
+          <ArtPath className="w-full h-full block" />
+        </div>
       </div>
     </section>
   );
@@ -176,9 +151,9 @@ export function WarmHero() {
 
 // 2. What you get
 const gets = [
-  { img: IMG.plan, title: 'A clear strategy', text: 'Who you speak to, what you post, and a plan you can keep running on your own.' },
-  { img: IMG.studio, title: 'A fast launch', text: 'Your profile and offer packaged, first content out in days.' },
-  { img: IMG.camera, title: 'Confidence on camera', text: 'Tania films with you, so the camera stops feeling scary.' },
+  { Art: ArtStrategy, title: 'A clear strategy', text: 'Who you speak to, what you post, and a plan you can keep running on your own.' },
+  { Art: ArtLaunch, title: 'A fast launch', text: 'Your profile and offer packaged, first content out in days.' },
+  { Art: ArtCamera, title: 'Confidence on camera', text: 'Tania films with you, so the camera stops feeling scary.' },
 ];
 
 export function WarmWhatYouGet() {
@@ -187,15 +162,11 @@ export function WarmWhatYouGet() {
       <div className="max-w-[1080px] mx-auto">
         <H2>What you get in {CASES_DAYS} days</H2>
         <div className="grid md:grid-cols-3 gap-5">
-          {gets.map((g, i) => (
+          {gets.map((g) => (
             <div key={g.title} className="rounded-[24px] bg-white overflow-hidden border border-[#e6e0da]" style={{ boxShadow: '0 20px 50px rgba(90,0,22,0.08)' }}>
-              {i === 1 ? (
-                <div className="w-full aspect-[4/3] flex items-center justify-center" style={{ background: blend }}>
-                  <iconify-icon icon="solar:rocket-2-linear" width="64" height="64" style={{ color: '#fff' }} />
-                </div>
-              ) : (
-                <Pic src={g.img} alt={g.title} className="w-full aspect-[4/3] object-cover" />
-              )}
+              <div className="w-full aspect-[4/3]">
+                <g.Art className="w-full h-full block" />
+              </div>
               <div className="p-6">
                 <h3 className="text-[1.1rem] font-semibold mb-1.5" style={{ color: ink, fontFamily: font }}>{g.title}</h3>
                 <p className="text-[0.92rem] leading-[1.55]" style={{ color: muted, fontFamily: font }}>{g.text}</p>
