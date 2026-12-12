@@ -1,5 +1,5 @@
 // Printable brochure for the U-Brand "5 free cases" offer (event Dec 12, 2026).
-// Craft Lions blue flowing into Tania's warm red, one U-Brand image, little text.
+// Craft Lions blue flowing into Tania's warm red, no images, little text.
 // Run: npm i --no-save qrcode pdfkit && node scripts/make-ubrand-brochure.mjs <outDir>
 // Output: U-Brand-5-cases-A5.pdf and U-Brand-5-cases-A4.pdf (same layout, scaled).
 
@@ -10,7 +10,6 @@ import PDFDocument from 'pdfkit';
 
 const OUT_DIR = path.resolve(process.argv[2] || '.');
 const LOGO = path.resolve('public/logo/mark-on-light.png');
-const STAIRS = path.resolve('public/ubrand/path-stairs.jpg');
 const TARGET_URL = 'https://www.craftlions.ca/ubrand';
 
 const FONT_DIR = '/usr/share/fonts/opentype/inter';
@@ -75,17 +74,8 @@ async function make(size, file) {
   font('med', 'Helvetica').fontSize(17).fillColor(burgundy)
     .text('15 days to build your brand', 0, 162, { width: W, align: 'center' });
 
-  // Visual: glass steps into warm light (U-Brand image set), the 15-day path up
-  const iw = 250, ih = 82, iy = 190;
-  if (has(STAIRS)) {
-    doc.save();
-    doc.roundedRect(cx - iw / 2, iy, iw, ih, 14).clip();
-    doc.image(STAIRS, cx - iw / 2, iy, { cover: [iw, ih], align: 'center', valign: 'center' });
-    doc.restore();
-  }
-
   // QR card
-  const qr = 150, qy = 300;
+  const qr = 168, qy = 252;
   doc.save();
   doc.roundedRect(cx - qr / 2 - 16, qy - 16, qr + 32, qr + 58, 20).fill('#ffffff');
   doc.restore();
@@ -102,7 +92,7 @@ async function make(size, file) {
     .text('Apply by Mon, Dec 14 · 12:00 PM', cx - barW / 2, barY + 11, { width: barW, align: 'center' });
 
   font('reg', 'Helvetica').fontSize(8.5).fillColor(muted)
-    .text('Tania Lav & Olexandr  ·  craftlions.ca/ubrand', 0, barY + 44, { width: W, align: 'center' });
+    .text('Tania Lav & Oleksandr Romenskyi  ·  craftlions.ca/ubrand', 0, barY + 44, { width: W, align: 'center' });
 
   doc.end();
   await new Promise((res) => stream.on('finish', res));

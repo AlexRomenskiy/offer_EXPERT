@@ -135,7 +135,7 @@ export default function CasesForm() {
         </div>
         <h3 className="text-[1.3rem] font-semibold mb-2" style={{ color: ink, fontFamily: font }}>Thank you, your application is in</h3>
         <p className="text-[0.95rem] leading-[1.6]" style={{ color: muted, fontFamily: font }}>
-          We read every one. If you’re one of the {CASES_SPOTS}, Tania or Olexandr will contact you personally after {CASES_DEADLINE_LABEL}.
+          We read every one. If you’re one of the {CASES_SPOTS}, Tania or Oleksandr will contact you personally after {CASES_DEADLINE_LABEL}.
         </p>
       </div>
     );

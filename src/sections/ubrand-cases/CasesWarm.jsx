@@ -123,10 +123,10 @@ export function WarmHero() {
         <div className="mt-7 flex items-center justify-center gap-3">
           <div className="flex -space-x-3">
             <img src={TANIA_PHOTO} alt="Tania Lav" className="w-12 h-12 rounded-full object-cover border-2 border-white" />
-            <img src={OLEXANDR_PHOTO} alt="Olexandr" className="w-12 h-12 rounded-full object-cover border-2 border-white" />
+            <img src={OLEXANDR_PHOTO} alt="Oleksandr Romenskyi" className="w-12 h-12 rounded-full object-cover border-2 border-white" />
           </div>
           <p className="text-[0.85rem] text-left leading-[1.35]" style={{ color: ink, fontFamily: font }}>
-            With Tania Lav & Olexandr
+            With Tania Lav & Oleksandr Romenskyi
             <span className="block text-[0.78rem]" style={{ color: muted }}>10+ years on screen · 7+ years in marketing</span>
           </p>
         </div>
