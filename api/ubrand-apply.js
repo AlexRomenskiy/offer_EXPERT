@@ -11,19 +11,16 @@ const DEADLINE = new Date('2026-12-14T12:00:00-08:00').getTime();
 
 const LABELS = [
   ['name', 'Name'],
-  ['business', 'Business'],
+  ['contact', 'Contact'],
   ['link', 'Instagram / site'],
   ['what', 'What & for whom'],
-  ['social', 'Social media now'],
   ['goal', 'Goal (3 months)'],
   ['blockers', 'Holds back'],
-  ['ready', '15 min/day x 15 days'],
+  ['ready', '15 min a day'],
   ['review', 'Video review + case'],
-  ['why', 'Why her'],
-  ['contact', 'Contact'],
 ];
 
-const REQUIRED = ['name', 'business', 'what', 'social', 'goal', 'ready', 'review', 'why', 'contact'];
+const REQUIRED = ['name', 'contact', 'what', 'goal', 'ready', 'review'];
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {

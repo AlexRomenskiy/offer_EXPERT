@@ -116,7 +116,8 @@ export function WarmHero() {
           </span>
         </h1>
         <p className="mt-5 text-[1.02rem] leading-[1.6] max-w-[30rem] mx-auto" style={{ color: muted, fontFamily: font }}>
-          We work on your personal brand and marketing together with you. Free, in exchange for honest feedback.
+          We work on your personal brand and marketing together with you, about 15 minutes a day of your time.
+          No payment. In return: honest feedback and a short video review.
         </p>
 
         <div className="mt-7 flex items-center justify-center gap-3">
@@ -126,7 +127,7 @@ export function WarmHero() {
           </div>
           <p className="text-[0.85rem] text-left leading-[1.35]" style={{ color: ink, fontFamily: font }}>
             With Tania Lav & Olexandr
-            <span className="block text-[0.78rem]" style={{ color: muted }}>Co-founders of Craft Lions</span>
+            <span className="block text-[0.78rem]" style={{ color: muted }}>10+ years on screen · 7+ years in marketing</span>
           </p>
         </div>
 
@@ -236,7 +237,9 @@ export function WarmAtoB() {
 const terms = [
   ['solar:users-group-rounded-linear', 'Only for women at the event'],
   ['solar:star-linear', `${CASES_SPOTS} spots, we pick personally`],
-  ['solar:videocamera-record-linear', 'A video review at the end is required'],
+  ['solar:clock-circle-linear', 'About 15 minutes a day from you'],
+  ['solar:videocamera-record-linear', 'A 1 to 2 minute video review on your phone at the end'],
+  ['solar:wallet-linear', 'No payment, no obligation to continue'],
   ['solar:calendar-linear', `Apply by ${CASES_DEADLINE_LABEL}`],
 ];
 
@@ -244,7 +247,7 @@ export function WarmTerms() {
   return (
     <section className="px-5 py-12">
       <div className="max-w-[760px] mx-auto">
-        <H2>The conditions</H2>
+        <H2>The conditions, plainly</H2>
         <ul className="grid sm:grid-cols-2 gap-3">
           {terms.map(([icon, t]) => (
             <li key={t} className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-[#e6e0da]">
@@ -255,6 +258,13 @@ export function WarmTerms() {
             </li>
           ))}
         </ul>
+        <div className="mt-5 p-5 rounded-2xl border border-[#e6e0da] bg-white/60">
+          <p className="text-[0.95rem] font-semibold mb-1" style={{ color: ink, fontFamily: font }}>Why is it free?</p>
+          <p className="text-[0.92rem] leading-[1.55]" style={{ color: muted, fontFamily: font }}>
+            We’re building the first U-Brand case studies. Your before and after, with your permission, becomes one of them.
+            After the {CASES_DAYS} days you keep your strategy and decide yourself whether to continue with us.
+          </p>
+        </div>
       </div>
     </section>
   );
