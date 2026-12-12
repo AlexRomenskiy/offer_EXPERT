@@ -1,6 +1,6 @@
 // Printable brochure for the U-Brand "5 free cases" offer (event Dec 12, 2026).
-// Warm U-Brand look: beige gradient, burgundy accents, real photos, little text.
-// Run: npm i --no-save qrcode pdfkit && node scripts/make-ubrand-brochure.mjs <outDir> [taniaJpg] [olexandrJpg]
+// Craft Lions blue flowing into Tania's warm red, one abstract motif, little text.
+// Run: npm i --no-save qrcode pdfkit && node scripts/make-ubrand-brochure.mjs <outDir>
 // Output: U-Brand-5-cases-A5.pdf and U-Brand-5-cases-A4.pdf (same layout, scaled).
 
 import fs from 'node:fs';
@@ -9,8 +9,6 @@ import QRCode from 'qrcode';
 import PDFDocument from 'pdfkit';
 
 const OUT_DIR = path.resolve(process.argv[2] || '.');
-const TANIA = path.resolve(process.argv[3] || 'public/tania-lav.jpg');
-const OLEX = path.resolve(process.argv[4] || 'public/olexandr.jpg');
 const LOGO = path.resolve('public/logo/mark-on-light.png');
 const TARGET_URL = 'https://www.craftlions.ca/ubrand';
 
@@ -76,19 +74,22 @@ async function make(size, file) {
   font('med', 'Helvetica').fontSize(17).fillColor(burgundy)
     .text('15 days to build your brand', 0, 162, { width: W, align: 'center' });
 
-  // Photos
-  const r = 30, py = 222;
-  const photo = (p, x) => {
-    doc.save();
-    doc.circle(x, py, r + 2.5).fill('#ffffff');
-    doc.circle(x, py, r).clip();
-    doc.image(p, x - r, py - r, { cover: [2 * r, 2 * r], align: 'center', valign: 'center' });
-    doc.restore();
-  };
-  photo(TANIA, cx - 26);
-  photo(OLEX, cx + 26);
-  font('med', 'Helvetica').fontSize(9.5).fillColor(ink)
-    .text('With Tania Lav & Olexandr', 0, py + 40, { width: W, align: 'center' });
+  // Abstract motif: the path from point A (blue) to point B (warm red), same as the landing
+  const my = 240;
+  doc.save().lineWidth(1.1).strokeColor('#ffffff').strokeOpacity(0.9);
+  doc.circle(cx + 52, my - 6, 34).stroke();
+  doc.strokeOpacity(0.5).circle(cx + 52, my - 6, 48).stroke();
+  doc.restore();
+  const pathGrad = doc.linearGradient(cx - 120, 0, cx + 90, 0);
+  blendStops(pathGrad);
+  doc.save().lineWidth(3.2).lineCap('round')
+    .moveTo(cx - 120, my + 24)
+    .bezierCurveTo(cx - 70, my + 24, cx - 50, my - 22, cx, my - 12)
+    .bezierCurveTo(cx + 40, my - 4, cx + 60, my + 14, cx + 90, my - 30)
+    .stroke(pathGrad).restore();
+  doc.circle(cx - 120, my + 24, 5.5).fill(blue);
+  doc.circle(cx + 90, my - 30, 6.5).fill(burgundy);
+  doc.save().lineWidth(1).strokeColor(burgundy).strokeOpacity(0.35).circle(cx + 90, my - 30, 12).stroke().restore();
 
   // QR card
   const qr = 150, qy = 300;
@@ -108,7 +109,7 @@ async function make(size, file) {
     .text('Apply by Mon, Dec 14 · 12:00 PM', cx - barW / 2, barY + 11, { width: barW, align: 'center' });
 
   font('reg', 'Helvetica').fontSize(8.5).fillColor(muted)
-    .text('craftlions.ca/ubrand', 0, barY + 44, { width: W, align: 'center' });
+    .text('Tania Lav & Olexandr  ·  craftlions.ca/ubrand', 0, barY + 44, { width: W, align: 'center' });
 
   doc.end();
   await new Promise((res) => stream.on('finish', res));
