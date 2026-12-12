@@ -4,6 +4,7 @@
 const STROKE = 2.2;
 
 function Field({ id, children, viewBox = '0 0 400 300', className = '' }) {
+  const vbW = Number(viewBox.split(' ')[2]);
   return (
     <svg viewBox={viewBox} className={className} role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -12,7 +13,7 @@ function Field({ id, children, viewBox = '0 0 400 300', className = '' }) {
           <stop offset="0.55" stopColor="#efe9ec" />
           <stop offset="1" stopColor="#f0d6d4" />
         </linearGradient>
-        <linearGradient id={`${id}-ink`} x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id={`${id}-ink`} gradientUnits="userSpaceOnUse" x1={vbW * 0.12} y1="0" x2={vbW * 0.85} y2="0">
           <stop offset="0" stopColor="#175ae8" />
           <stop offset="0.5" stopColor="#5a2a8a" />
           <stop offset="1" stopColor="#800020" />
