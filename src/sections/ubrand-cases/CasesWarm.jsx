@@ -5,6 +5,9 @@ import { TANIA_PHOTO, OLEXANDR_PHOTO } from '../../config/ubrand';
 
 export const font = "'Montserrat', sans-serif";
 export const burgundy = '#800020';
+export const blue = '#175ae8';
+// Brand blend: Craft Lions blue -> Tania's burgundy
+export const blend = 'linear-gradient(135deg, #175ae8 0%, #5a2a8a 45%, #800020 100%)';
 const ink = '#1a1a1a';
 const muted = '#555555';
 
@@ -41,7 +44,7 @@ export function WarmBackground() {
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
       <div
         className="absolute rounded-full"
-        style={{ width: 640, height: 640, right: '-18%', top: '-10%', filter: 'blur(80px)', background: 'radial-gradient(circle, rgba(128,0,32,0.10), transparent 70%)' }}
+        style={{ width: 640, height: 640, right: '-18%', top: '-10%', filter: 'blur(80px)', background: 'radial-gradient(circle, rgba(23,90,232,0.14), transparent 70%)' }}
       />
       <div
         className="absolute rounded-full"
@@ -55,7 +58,7 @@ function Badge({ children }) {
   return (
     <span
       className="inline-block text-white text-[0.68rem] font-semibold uppercase tracking-[0.2em] px-5 py-2 rounded-full"
-      style={{ background: burgundy, boxShadow: '0 6px 20px rgba(128,0,32,.22)', fontFamily: font }}
+      style={{ background: blend, boxShadow: '0 6px 20px rgba(90,42,138,.25)', fontFamily: font }}
     >
       {children}
     </span>
@@ -77,7 +80,7 @@ function ApplyButton({ label = 'Apply for a spot' }) {
       type="button"
       onClick={go}
       className="inline-flex items-center justify-center gap-2 h-[56px] px-10 rounded-full text-white text-[0.98rem] font-semibold transition-all hover:translate-y-[-1px] active:scale-[0.98]"
-      style={{ fontFamily: font, background: `linear-gradient(135deg, #5a0016 0%, ${burgundy} 100%)`, boxShadow: '0 14px 34px rgba(128,0,32,0.30)' }}
+      style={{ fontFamily: font, background: blend, boxShadow: '0 14px 34px rgba(90,42,138,0.30)' }}
     >
       {label}
       <iconify-icon icon="solar:arrow-down-linear" width="18" height="18" />
@@ -122,7 +125,9 @@ export function WarmHero() {
       <div className="max-w-[1080px] mx-auto flex items-center justify-between">
         <div className="flex items-center gap-2">
           <img src="/logo/mark-on-light.png" alt="Craft Lions" className="w-8 h-8 object-contain" />
-          <span className="text-[14px] font-semibold tracking-[0.02em]" style={{ color: ink, fontFamily: font }}>CRAFT LIONS</span>
+          <span className="text-[14px] font-semibold tracking-[0.02em]" style={{ color: ink, fontFamily: font }}>
+            CRAFT <span style={{ color: blue }}>LIONS</span>
+          </span>
         </div>
         <span className="text-[13px] font-semibold tracking-[-0.01em]" style={{ color: burgundy, fontFamily: font }}>U&#8209;Brand</span>
       </div>
@@ -131,7 +136,10 @@ export function WarmHero() {
         <Badge>{open ? 'Only for women at the event' : 'Applications are closed'}</Badge>
         <h1 className="mt-6 font-semibold tracking-[-0.03em] leading-[1.05]" style={{ color: ink, fontFamily: font }}>
           <span className="block text-[2.7rem] sm:text-[3.8rem]">{CASES_SPOTS} free spots</span>
-          <span className="block text-[1.5rem] sm:text-[2rem] mt-2 font-medium" style={{ color: burgundy }}>
+          <span
+            className="block text-[1.5rem] sm:text-[2rem] mt-2 font-medium"
+            style={{ background: blend, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
+          >
             {CASES_DAYS} days to build your brand
           </span>
         </h1>
@@ -182,7 +190,7 @@ export function WarmWhatYouGet() {
           {gets.map((g, i) => (
             <div key={g.title} className="rounded-[24px] bg-white overflow-hidden border border-[#e6e0da]" style={{ boxShadow: '0 20px 50px rgba(90,0,22,0.08)' }}>
               {i === 1 ? (
-                <div className="w-full aspect-[4/3] flex items-center justify-center" style={{ background: `linear-gradient(135deg, #5a0016 0%, ${burgundy} 100%)` }}>
+                <div className="w-full aspect-[4/3] flex items-center justify-center" style={{ background: blend }}>
                   <iconify-icon icon="solar:rocket-2-linear" width="64" height="64" style={{ color: '#fff' }} />
                 </div>
               ) : (
@@ -205,8 +213,8 @@ export function WarmAtoB() {
   return (
     <section className="px-5 py-12">
       <div className="max-w-[760px] mx-auto grid sm:grid-cols-2 gap-4">
-        <div className="p-6 rounded-[24px] bg-white/60 border border-[#e6e0da]">
-          <p className="text-[0.7rem] uppercase tracking-[0.2em] font-semibold mb-2" style={{ color: muted, fontFamily: font }}>Day 1</p>
+        <div className="p-6 rounded-[24px] border border-[#cfdcf0]" style={{ background: 'rgba(23,90,232,0.07)' }}>
+          <p className="text-[0.7rem] uppercase tracking-[0.2em] font-semibold mb-2" style={{ color: blue, fontFamily: font }}>Day 1</p>
           <p className="text-[1.05rem] leading-[1.5]" style={{ color: ink, fontFamily: font }}>Lots of ideas, doubts, and no clear plan.</p>
         </div>
         <div className="p-6 rounded-[24px] text-white" style={{ background: `linear-gradient(135deg, #5a0016 0%, ${burgundy} 100%)`, boxShadow: '0 20px 50px rgba(128,0,32,0.25)' }}>

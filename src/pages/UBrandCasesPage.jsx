@@ -19,7 +19,8 @@ export default function UBrandCasesPage() {
       className="relative min-h-screen"
       style={{
         fontFamily: "'Montserrat', sans-serif",
-        background: 'linear-gradient(180deg,#f8f7f5 0%,#f0ece8 30%,#e6e0da 60%,#ddd6ce 85%,#d4ccc3 100%)',
+        // Craft Lions cool blue at the top flowing into Tania's warm red at the bottom
+        background: 'linear-gradient(180deg,#dbe7f6 0%,#e9eef6 18%,#f3efec 45%,#f1e3df 70%,#ead0cd 100%)',
       }}
     >
       <WarmBackground />

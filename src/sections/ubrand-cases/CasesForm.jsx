@@ -208,7 +208,7 @@ export default function CasesForm() {
           className="w-full mt-2 inline-flex h-[54px] items-center justify-center gap-2 rounded-full text-white text-[0.98rem] font-medium transition-all hover:translate-y-[-1px] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
           style={{
             fontFamily: fontStack,
-            background: 'linear-gradient(135deg, #5a0016 0%, #800020 100%)',
+            background: 'linear-gradient(135deg, #175ae8 0%, #5a2a8a 45%, #800020 100%)',
             boxShadow: '0 14px 38px rgba(128,0,32,0.28), inset 0 1px 0 rgba(255,255,255,0.20)',
           }}
         >

@@ -26,6 +26,10 @@ const ink = '#1a1a1a';
 const muted = '#5b5350';
 const burgundy = '#800020';
 const burgundyDark = '#5a0016';
+const blue = '#175ae8';
+const violet = '#5a2a8a';
+// Brand blend: Craft Lions blue at the top flowing into Tania's warm red
+const blendStops = (g) => g.stop(0, blue).stop(0.45, violet).stop(1, burgundy);
 
 const qrBuffer = await QRCode.toBuffer(TARGET_URL, {
   type: 'png', width: 900, margin: 1, errorCorrectionLevel: 'M',
@@ -45,23 +49,25 @@ async function make(size, file) {
 
   // Warm background
   const bg = doc.linearGradient(0, 0, 0, H);
-  bg.stop(0, '#f8f7f5').stop(0.45, '#f0ece8').stop(1, '#e2dad2');
+  bg.stop(0, '#d6e4f6').stop(0.2, '#e8eef6').stop(0.5, '#f3efec').stop(0.78, '#f0e0dc').stop(1, '#e6c6c3');
   doc.rect(0, 0, W, H).fill(bg);
   // soft burgundy glow
   const glow = doc.radialGradient(cx, H + 40, 10, cx, H + 40, 300);
-  glow.stop(0, burgundy, 0.16).stop(1, burgundy, 0);
+  glow.stop(0, burgundy, 0.18).stop(1, burgundy, 0);
   doc.rect(0, 0, W, H).fill(glow);
 
   // Top line
   if (has(LOGO)) doc.image(LOGO, 28, 24, { width: 18 });
-  font('semi', 'Helvetica-Bold').fontSize(8.5).fillColor(ink).text('CRAFT LIONS', 50, 29, { lineBreak: false });
+  font('semi', 'Helvetica-Bold').fontSize(8.5).fillColor(ink).text('CRAFT ', 50, 29, { continued: true }).fillColor(blue).text('LIONS');
   font('semi', 'Helvetica-Bold').fontSize(9).fillColor(burgundy).text('U-Brand', W - 28 - 50, 29, { width: 50, align: 'right' });
 
   // Badge
   const bText = 'ONLY FOR WOMEN AT THE EVENT';
   font('semi', 'Helvetica-Bold').fontSize(7);
   const bW = doc.widthOfString(bText, { characterSpacing: 1.6 }) + 30;
-  doc.roundedRect(cx - bW / 2, 70, bW, 22, 11).fill(burgundy);
+  const bGrad = doc.linearGradient(cx - bW / 2, 0, cx + bW / 2, 0);
+  blendStops(bGrad);
+  doc.roundedRect(cx - bW / 2, 70, bW, 22, 11).fill(bGrad);
   doc.fillColor('#ffffff').text(bText, cx - bW / 2, 77.5, { width: bW, align: 'center', characterSpacing: 1.6 });
 
   // Headline
@@ -96,7 +102,7 @@ async function make(size, file) {
   // Deadline bar
   const barY = 528, barW = 320, barH = 34;
   const bar = doc.linearGradient(cx - barW / 2, 0, cx + barW / 2, 0);
-  bar.stop(0, burgundyDark).stop(1, burgundy);
+  blendStops(bar);
   doc.roundedRect(cx - barW / 2, barY, barW, barH, 17).fill(bar);
   font('semi', 'Helvetica-Bold').fontSize(10.5).fillColor('#ffffff')
     .text('Apply by Mon, Dec 14 · 12:00 PM', cx - barW / 2, barY + 11, { width: barW, align: 'center' });
