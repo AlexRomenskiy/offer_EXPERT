@@ -275,7 +275,7 @@ export function WarmTerms() {
 
 // 6. Questions people ask
 const faq = [
-  ['Is it online or in person?', 'You meet us in person at the event. After that we work mostly online, and meet in person when it helps, for example to film your first videos together.'],
+  ['Is it online or in person?', 'The main work is online. When it helps, we meet in person, for example to film your first videos together.'],
   ['When does it start?', 'After we pick the five, we agree a start date that works for everyone. With the holidays coming, it may be in the new year.'],
   ['How will I know if I’m picked?', 'We contact you ourselves, the way you prefer: social media, email, or a call from Tania.'],
   ['Do I need to pay for ads?', 'Our work is free. If your strategy calls for paid ads, we tell you upfront, and the ad budget is yours to pay.'],
