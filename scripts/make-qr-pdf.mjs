@@ -102,7 +102,7 @@ doc
   .font('Helvetica')
   .fontSize(10)
   .fillColor(slate)
-  .text('Tania Lav  &  Olexandr — Co-founders, Craft Lions', 0, 795, {
+  .text('Tania Lav  &  Oleksandr Romenskyi — Co-founders, Craft Lions', 0, 795, {
     align: 'center',
   });
 
@@ -148,7 +148,7 @@ const html = `<!doctype html>
     <div class="qr">${qrSvg}</div>
     <div class="url">craftlions.ca/u-brand</div>
     <div class="pill">−20% for everyone here&nbsp;&nbsp;·&nbsp;&nbsp;book your call by June 2</div>
-    <div class="foot">Tania Lav &amp; Olexandr — Co-founders, Craft Lions</div>
+    <div class="foot">Tania Lav &amp; Oleksandr Romenskyi — Co-founders, Craft Lions</div>
   </div>
 </body></html>`;
 fs.writeFileSync(path.resolve('public/U-Brand-QR.html'), html);

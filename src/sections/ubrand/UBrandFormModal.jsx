@@ -54,7 +54,7 @@ function LeadForm() {
           Your spot is reserved
         </h3>
         <p className="text-[0.95rem] text-slate-600 leading-[1.6]" style={{ fontFamily: fontStack }}>
-          We’ve got your details — Tania &amp; Olexandr will reach out personally, very soon.
+          We’ve got your details — Tania &amp; Oleksandr will reach out personally, very soon.
           {discount ? ` Your −${UBRAND_DISCOUNT_PCT}% is locked.` : ''}
         </p>
       </div>

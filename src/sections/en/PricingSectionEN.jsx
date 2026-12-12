@@ -31,7 +31,7 @@ export const pricingEN = [
     testimonials: [
       {
         quote:
-          'Olexandr, thank you. For 2 years I wrote posts «for everyone who wants to lose weight» and couldn’t understand why there were no clients — the problem is popular enough. Now I have clear positioning and an understanding of my audience, and clients say «oh, it’s like you’re writing about me». A great feeling to be useful, to get feedback that inspires, and, of course, to earn from it.',
+          'Oleksandr, thank you. For 2 years I wrote posts «for everyone who wants to lose weight» and couldn’t understand why there were no clients — the problem is popular enough. Now I have clear positioning and an understanding of my audience, and clients say «oh, it’s like you’re writing about me». A great feeling to be useful, to get feedback that inspires, and, of course, to earn from it.',
         attribution: 'Olena · Nutritionist',
       },
       {
@@ -83,7 +83,7 @@ export const pricingEN = [
       },
       {
         quote:
-          'Olexandr, sorry I didn’t thank you right away. The first time I saw a payment at 7 AM I just sat with my coffee and stared at the phone. Had to digest that it works without me.',
+          'Oleksandr, sorry I didn’t thank you right away. The first time I saw a payment at 7 AM I just sat with my coffee and stared at the phone. Had to digest that it works without me.',
         attribution: 'Maryna · Therapist, online-course author',
       },
       {

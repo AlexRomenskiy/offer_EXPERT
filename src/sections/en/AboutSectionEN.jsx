@@ -85,7 +85,7 @@ export default function AboutSectionEN() {
                   keeps eyes in upper third on the EN card's adjusted aspect. */}
               <img
                 src="/Alexander Romenskyi.JPG"
-                alt="Alex Romenskyi — Funnel architect"
+                alt="Oleksandr Romenskyi — Funnel architect"
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-0 w-full h-full object-cover object-[center_28%] select-none"

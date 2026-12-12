@@ -38,7 +38,7 @@ bottom. Balanced, never skewed fully to either side.
 - Color grade: cool blue light at the top, warm rose-red at the bottom. Current set lives in
   `public/ubrand/` (recolored from the original U-Brand images in the Tania_Lav_V0 repo,
   `public/images/day1-5.png`).
-- No busy realistic scenes, no AI-looking people. Real photos only of Tania and Olexandr.
+- No busy realistic scenes, no AI-looking people. Real photos only of Tania and Oleksandr.
 
 ## Shapes
 - Rounded cards (24-28px radius), white cards on the gradient, soft shadows.
