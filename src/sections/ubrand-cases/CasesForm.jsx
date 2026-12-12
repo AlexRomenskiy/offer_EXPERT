@@ -7,11 +7,11 @@ import {
   isCasesOpen,
 } from '../../config/ubrandCases';
 
-const fontStack = "'Manrope', sans-serif";
-const monoStack = "'JetBrains Mono', monospace";
+const fontStack = "'Montserrat', sans-serif";
+const monoStack = "'Montserrat', sans-serif";
 
 const inputCls =
-  'w-full px-4 rounded-xl bg-white border border-slate-200 text-slate-900 text-[0.95rem] placeholder:text-slate-400 focus:outline-none focus:border-[#175ae8] focus:ring-2 focus:ring-[#175ae8]/20 transition';
+  'w-full px-4 rounded-xl bg-white border border-slate-200 text-slate-900 text-[0.95rem] placeholder:text-slate-400 focus:outline-none focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/20 transition';
 
 const TEXT_FIELDS = [
   { name: 'name', label: 'Your name', placeholder: 'Jane Doe', required: true },
@@ -39,7 +39,7 @@ function Label({ children, required }) {
   return (
     <span className="block text-[11px] uppercase tracking-[0.14em] text-slate-500 mb-1.5" style={{ fontFamily: monoStack }}>
       {children}
-      {required && <span className="text-[#175ae8]"> *</span>}
+      {required && <span className="text-[#800020]"> *</span>}
     </span>
   );
 }
@@ -53,7 +53,7 @@ function YesNo({ name, value, onChange, label }) {
           <label
             key={opt}
             className={`flex-1 h-12 rounded-xl border flex items-center justify-center cursor-pointer text-[0.95rem] transition ${
-              value === opt ? 'border-[#175ae8] bg-[#175ae8]/[0.06] text-slate-900' : 'border-slate-200 bg-white text-slate-600'
+              value === opt ? 'border-[#800020] bg-[#800020]/[0.06] text-slate-900' : 'border-slate-200 bg-white text-slate-600'
             }`}
             style={{ fontFamily: fontStack }}
           >
@@ -121,7 +121,7 @@ export default function CasesForm() {
       <div className="text-center py-6">
         <div
           className="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center"
-          style={{ background: 'linear-gradient(135deg, #020f2d 0%, #175ae8 100%)' }}
+          style={{ background: 'linear-gradient(135deg, #5a0016 0%, #800020 100%)' }}
         >
           <iconify-icon icon="solar:check-circle-line-duotone" width="28" height="28" style={{ color: '#fff' }} />
         </div>
@@ -160,7 +160,7 @@ export default function CasesForm() {
                 <button
                   type="button" key={b} onClick={() => toggleBlocker(b)}
                   className={`px-4 h-10 rounded-full border text-[0.9rem] transition ${
-                    on ? 'border-[#175ae8] bg-[#175ae8]/[0.08] text-slate-900' : 'border-slate-200 bg-white text-slate-600'
+                    on ? 'border-[#800020] bg-[#800020]/[0.08] text-slate-900' : 'border-slate-200 bg-white text-slate-600'
                   }`}
                   style={{ fontFamily: fontStack }}
                   aria-pressed={on}
@@ -177,11 +177,11 @@ export default function CasesForm() {
           <input
             type="checkbox" required checked={values.review === 'Yes'}
             onChange={(e) => setValues((v) => ({ ...v, review: e.target.checked ? 'Yes' : '' }))}
-            className="mt-1 w-4 h-4 accent-[#175ae8] shrink-0"
+            className="mt-1 w-4 h-4 accent-[#800020] shrink-0"
           />
           <span className="text-[0.92rem] text-slate-700 leading-[1.5]" style={{ fontFamily: fontStack }}>
             I agree to record a short video review at the end and to let Craft Lions share my case. This is required to take part.
-            <span className="text-[#175ae8]"> *</span>
+            <span className="text-[#800020]"> *</span>
           </span>
         </label>
 
@@ -208,8 +208,8 @@ export default function CasesForm() {
           className="w-full mt-2 inline-flex h-[54px] items-center justify-center gap-2 rounded-full text-white text-[0.98rem] font-medium transition-all hover:translate-y-[-1px] active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
           style={{
             fontFamily: fontStack,
-            background: 'linear-gradient(135deg, #020f2d 0%, #175ae8 100%)',
-            boxShadow: '0 14px 38px rgba(23,90,232,0.30), inset 0 1px 0 rgba(255,255,255,0.20)',
+            background: 'linear-gradient(135deg, #5a0016 0%, #800020 100%)',
+            boxShadow: '0 14px 38px rgba(128,0,32,0.28), inset 0 1px 0 rgba(255,255,255,0.20)',
           }}
         >
           {status === 'sending' ? 'Sending…' : 'Send my application'}
@@ -236,15 +236,15 @@ export default function CasesForm() {
         <p className="text-[11px] tracking-[0.24em] uppercase text-slate-500 mb-3 text-center" style={{ fontFamily: monoStack }}>
           Apply by {CASES_DEADLINE_LABEL}
         </p>
-        <h2 className="text-[1.8rem] sm:text-[2.3rem] text-slate-950 font-light text-center mb-3 leading-[1.2]" style={{ fontFamily: fontStack }}>
+        <h2 className="text-[1.8rem] sm:text-[2.3rem] text-[#1a1a1a] font-semibold tracking-[-0.02em] text-center mb-3 leading-[1.2]" style={{ fontFamily: fontStack }}>
           Apply for one of {CASES_SPOTS} spots
         </h2>
         <p className="text-[0.95rem] text-slate-600 text-center mb-8" style={{ fontFamily: fontStack }}>
-          Takes about 3 minutes. Late applications aren’t accepted.
+          About 3 minutes. Late applications aren’t accepted.
         </p>
         <div
-          className="rounded-[28px] bg-white/80 backdrop-blur-xl border border-white/70 p-6 sm:p-8"
-          style={{ boxShadow: '0 28px 80px rgba(148,163,184,0.18), 0 8px 24px rgba(15,23,42,0.06)' }}
+          className="rounded-[28px] bg-white border border-[#e6e0da] p-6 sm:p-8"
+          style={{ boxShadow: '0 28px 80px rgba(90,0,22,0.10), 0 8px 24px rgba(15,23,42,0.06)' }}
         >
           {content}
         </div>
