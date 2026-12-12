@@ -51,7 +51,7 @@ export default function ContactsEN() {
               <span className="text-[11px] uppercase tracking-[0.22em] text-slate-500 block mb-0.5" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
                 Operator
               </span>
-              {entity.publicName}
+              {entity.publicNameEn}
             </li>
             <li>
               <span className="text-[11px] uppercase tracking-[0.22em] text-slate-500 block mb-0.5" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
