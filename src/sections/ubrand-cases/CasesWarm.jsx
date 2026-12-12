@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react';
 import { CASES_SPOTS, CASES_DAYS, CASES_DEADLINE, CASES_DEADLINE_LABEL, isCasesOpen } from '../../config/ubrandCases';
 import { TANIA_PHOTO, OLEXANDR_PHOTO } from '../../config/ubrand';
-import { ArtPath, ArtStrategy, ArtLaunch, ArtCamera } from './CasesArt';
 
 export const font = "'Montserrat', sans-serif";
 export const burgundy = '#800020';
@@ -141,8 +140,13 @@ export function WarmHero() {
       </div>
 
       <div className="max-w-[880px] mx-auto mt-10">
-        <div className="w-full aspect-[2/1] rounded-[28px] overflow-hidden shadow-[0_30px_60px_rgba(90,0,22,0.12)]">
-          <ArtPath className="w-full h-full block" />
+        <div className="w-full aspect-[16/10] rounded-[28px] overflow-hidden shadow-[0_30px_60px_rgba(90,0,22,0.12)]">
+          <img
+            src="/ubrand/path-stairs.jpg"
+            alt="Glass steps rising into warm light"
+            className="w-full h-full object-cover"
+            style={{ objectPosition: '60% 55%' }}
+          />
         </div>
       </div>
     </section>
@@ -151,9 +155,9 @@ export function WarmHero() {
 
 // 2. What you get
 const gets = [
-  { Art: ArtStrategy, title: 'A clear strategy', text: 'Who you speak to, what you post, and a plan you can keep running on your own.' },
-  { Art: ArtLaunch, title: 'A fast launch', text: 'Your profile and offer packaged, first content out in days.' },
-  { Art: ArtCamera, title: 'Confidence on camera', text: 'Tania films with you, so the camera stops feeling scary.' },
+  { img: '/ubrand/strategy-blocks.jpg', alt: 'Blocks stacked into one column next to a pen', title: 'A clear strategy', text: 'Who you speak to, what you post, and a plan you can keep running on your own.' },
+  { img: '/ubrand/offer-cube.jpg', alt: 'A glass cube catching the light', title: 'A fast launch', text: 'Your profile and offer packaged, first content out in days.' },
+  { img: '/ubrand/camera-lens.jpg', alt: 'A glass sphere like a camera lens in soft light', title: 'Confidence on camera', text: 'Tania films with you, so the camera stops feeling scary.' },
 ];
 
 export function WarmWhatYouGet() {
@@ -164,9 +168,7 @@ export function WarmWhatYouGet() {
         <div className="grid md:grid-cols-3 gap-5">
           {gets.map((g) => (
             <div key={g.title} className="rounded-[24px] bg-white overflow-hidden border border-[#e6e0da]" style={{ boxShadow: '0 20px 50px rgba(90,0,22,0.08)' }}>
-              <div className="w-full aspect-[4/3]">
-                <g.Art className="w-full h-full block" />
-              </div>
+              <img src={g.img} alt={g.alt} loading="lazy" className="w-full aspect-[4/3] object-cover" />
               <div className="p-6">
                 <h3 className="text-[1.1rem] font-semibold mb-1.5" style={{ color: ink, fontFamily: font }}>{g.title}</h3>
                 <p className="text-[0.92rem] leading-[1.55]" style={{ color: muted, fontFamily: font }}>{g.text}</p>
