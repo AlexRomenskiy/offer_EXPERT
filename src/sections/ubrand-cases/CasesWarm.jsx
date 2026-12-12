@@ -72,6 +72,7 @@ function useCountdown() {
     [Math.floor(s / 86400), 'days'],
     [Math.floor((s % 86400) / 3600), 'hrs'],
     [Math.floor((s % 3600) / 60), 'min'],
+    [s % 60, 'sec'],
   ];
 }
 
@@ -80,7 +81,7 @@ function Countdown() {
   return (
     <div className="flex items-center justify-center gap-2">
       {cells.map(([v, l]) => (
-        <div key={l} className="w-[64px] py-2 rounded-2xl bg-white/70 border border-[#e6e0da] text-center">
+        <div key={l} className="w-[60px] py-2 rounded-2xl bg-white/70 border border-[#e6e0da] text-center">
           <div className="text-[1.35rem] font-semibold tabular-nums" style={{ color: ink, fontFamily: font }}>{String(v).padStart(2, '0')}</div>
           <div className="text-[0.6rem] uppercase tracking-[0.18em]" style={{ color: muted, fontFamily: font }}>{l}</div>
         </div>
