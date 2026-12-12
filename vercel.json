@@ -31,6 +31,8 @@
     { "source": "/leads/terms/", "destination": "/leads/terms/index.html" },
     { "source": "/demo/assistant", "destination": "/demo/assistant/index.html" },
     { "source": "/demo/assistant/", "destination": "/demo/assistant/index.html" },
+    { "source": "/ubrand", "destination": "/ubrand.html" },
+    { "source": "/ubrand/", "destination": "/ubrand.html" },
     { "source": "/((?!api/).*)", "destination": "/app.html" }
   ]
 }
