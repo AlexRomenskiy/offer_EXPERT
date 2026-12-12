@@ -6,7 +6,7 @@
 
 import { useEffect } from 'react';
 
-import { WarmBackground, WarmHero, WarmWhatYouGet, WarmTimeline, WarmAtoB, WarmTerms } from '../sections/ubrand-cases/CasesWarm';
+import { WarmBackground, WarmHero, WarmWhatYouGet, WarmTimeline, WarmAtoB, WarmTerms, WarmFAQ } from '../sections/ubrand-cases/CasesWarm';
 import CasesForm from '../sections/ubrand-cases/CasesForm';
 import UBrandFooter from '../sections/ubrand/UBrandFooter';
 
@@ -31,6 +31,7 @@ export default function UBrandCasesPage() {
         <WarmTimeline />
         <WarmAtoB />
         <WarmTerms />
+        <WarmFAQ />
         <CasesForm />
         <UBrandFooter />
       </div>

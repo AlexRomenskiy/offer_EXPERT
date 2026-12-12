@@ -210,6 +210,9 @@ export function WarmTimeline() {
             </li>
           ))}
         </ol>
+        <p className="mt-6 text-[0.88rem] text-center" style={{ color: muted, fontFamily: font }}>
+          We agree the start date together with the five of you after selection, with the holidays in mind.
+        </p>
       </div>
     </section>
   );
@@ -264,6 +267,36 @@ export function WarmTerms() {
             We’re building the first U-Brand case studies. Your before and after, with your permission, becomes one of them.
             After the {CASES_DAYS} days you keep your strategy and decide yourself whether to continue with us.
           </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// 6. Questions people ask
+const faq = [
+  ['Is it online or in person?', 'Mostly online. We meet in person when it helps, for example to film your first videos together.'],
+  ['When does it start?', 'After we pick the five, we agree a start date that works for everyone. With the holidays coming, it may be in the new year.'],
+  ['How will I know if I’m picked?', 'We contact you ourselves, the way you prefer: social media, email, or a call from Tania.'],
+  ['Do I need to pay for ads?', 'Our work is free. If your strategy calls for paid ads, we tell you upfront, and the ad budget is yours to pay.'],
+  ['What if I don’t have a big following?', 'That’s fine. We start from where you are now, even from zero.'],
+];
+
+export function WarmFAQ() {
+  return (
+    <section className="px-5 py-12">
+      <div className="max-w-[640px] mx-auto">
+        <H2>Questions people ask</H2>
+        <div className="flex flex-col gap-3">
+          {faq.map(([q, a]) => (
+            <details key={q} className="group rounded-2xl bg-white border border-[#e6e0da] px-5 py-4">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-[0.98rem] font-semibold" style={{ color: ink, fontFamily: font }}>
+                {q}
+                <iconify-icon icon="solar:alt-arrow-down-linear" width="18" height="18" class="shrink-0 transition-transform group-open:rotate-180" style={{ color: '#5a2a8a' }} />
+              </summary>
+              <p className="mt-2 text-[0.93rem] leading-[1.55]" style={{ color: muted, fontFamily: font }}>{a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
