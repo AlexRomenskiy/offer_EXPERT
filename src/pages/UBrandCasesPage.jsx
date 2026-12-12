@@ -23,12 +23,14 @@ export default function UBrandCasesPage() {
       }}
     >
       <WarmBackground />
-      <WarmHero />
-      <WarmWhatYouGet />
-      <WarmAtoB />
-      <WarmTerms />
-      <CasesForm />
-      <UBrandFooter />
+      <div className="relative z-10">
+        <WarmHero />
+        <WarmWhatYouGet />
+        <WarmAtoB />
+        <WarmTerms />
+        <CasesForm />
+        <UBrandFooter />
+      </div>
     </div>
   );
 }
