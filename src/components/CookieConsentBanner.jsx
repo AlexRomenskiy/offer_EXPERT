@@ -63,7 +63,7 @@ export default function CookieConsentBanner() {
   const [prefs, setPrefs] = useState(DEFAULT_PREFERENCES);
 
   const { pathname } = useLocation();
-  const isEn = pathname === '/en' || pathname.startsWith('/en/');
+  const isEn = pathname === '/en' || pathname.startsWith('/en/') || pathname === '/ubrand' || pathname === '/u-brand';
   const cookiesUrl = isEn ? '/en/cookies' : '/cookies';
   const labels = isEn
     ? {
