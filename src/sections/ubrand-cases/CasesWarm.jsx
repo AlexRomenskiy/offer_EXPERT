@@ -38,11 +38,7 @@ function Pic({ src, alt, className, w = 800 }) {
 
 export function WarmBackground() {
   return (
-    <div aria-hidden="true" className="fixed inset-0 -z-[1] pointer-events-none">
-      <div
-        className="absolute inset-0"
-        style={{ background: 'linear-gradient(180deg,#f8f7f5 0%,#f0ece8 30%,#e6e0da 60%,#ddd6ce 85%,#d4ccc3 100%)' }}
-      />
+    <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
       <div
         className="absolute rounded-full"
         style={{ width: 640, height: 640, right: '-18%', top: '-10%', filter: 'blur(80px)', background: 'radial-gradient(circle, rgba(128,0,32,0.10), transparent 70%)' }}

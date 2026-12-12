@@ -15,7 +15,13 @@ export default function UBrandCasesPage() {
   }, []);
 
   return (
-    <div className="relative" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+    <div
+      className="relative min-h-screen"
+      style={{
+        fontFamily: "'Montserrat', sans-serif",
+        background: 'linear-gradient(180deg,#f8f7f5 0%,#f0ece8 30%,#e6e0da 60%,#ddd6ce 85%,#d4ccc3 100%)',
+      }}
+    >
       <WarmBackground />
       <WarmHero />
       <WarmWhatYouGet />
