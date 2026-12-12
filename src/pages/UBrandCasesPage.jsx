@@ -1,11 +1,12 @@
 // U-Brand "5 free cases" landing at /ubrand.
 // Reached by the QR on the printed brochure at the business-women event (Dec 12, 2026).
-// Five blocks: hero, what you get, point A to B, conditions, application form.
+// Blocks: hero, what you get, the 15 days, point A to B, conditions, application form.
+// Visual style: docs/ubrand-craftlions-brand-style.md
 // Form -> /api/ubrand-apply -> Telegram. Closes itself after the deadline.
 
 import { useEffect } from 'react';
 
-import { WarmBackground, WarmHero, WarmWhatYouGet, WarmAtoB, WarmTerms } from '../sections/ubrand-cases/CasesWarm';
+import { WarmBackground, WarmHero, WarmWhatYouGet, WarmTimeline, WarmAtoB, WarmTerms } from '../sections/ubrand-cases/CasesWarm';
 import CasesForm from '../sections/ubrand-cases/CasesForm';
 import UBrandFooter from '../sections/ubrand/UBrandFooter';
 
@@ -27,6 +28,7 @@ export default function UBrandCasesPage() {
       <div className="relative z-10">
         <WarmHero />
         <WarmWhatYouGet />
+        <WarmTimeline />
         <WarmAtoB />
         <WarmTerms />
         <CasesForm />

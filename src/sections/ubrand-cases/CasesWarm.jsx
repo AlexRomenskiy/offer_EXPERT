@@ -181,7 +181,40 @@ export function WarmWhatYouGet() {
   );
 }
 
-// 3. Point A to point B
+// 3. The 15 days, step by step
+const timeline = [
+  ['Days 1–2', 'Meet & point A', 'We meet with Tania and look at where you are now and where you want to be.'],
+  ['Days 3–5', 'Strategy & packaging', 'Your positioning, content plan and offer, ready to use.'],
+  ['Days 6–13', 'Launch', 'We film together and go live on your social media.'],
+  ['Days 14–15', 'Results', 'Your strategy is in your hands, and you record a short video review.'],
+];
+
+export function WarmTimeline() {
+  return (
+    <section className="px-5 py-12">
+      <div className="max-w-[640px] mx-auto">
+        <H2>How the {CASES_DAYS} days go</H2>
+        <ol className="relative pl-8">
+          <span aria-hidden="true" className="absolute left-[11px] top-2 bottom-2 w-[2px] rounded-full" style={{ background: 'linear-gradient(180deg, #175ae8 0%, #5a2a8a 50%, #800020 100%)' }} />
+          {timeline.map(([days, title, text], i) => (
+            <li key={days} className="relative mb-6 last:mb-0">
+              <span
+                aria-hidden="true"
+                className="absolute -left-8 top-1 w-6 h-6 rounded-full border-[3px] border-white"
+                style={{ background: ['#175ae8', '#3d3bb3', '#6a1f6e', '#800020'][i], boxShadow: '0 4px 12px rgba(26,26,26,0.15)' }}
+              />
+              <p className="text-[0.72rem] uppercase tracking-[0.18em] font-semibold" style={{ color: ['#175ae8', '#3d3bb3', '#6a1f6e', '#800020'][i], fontFamily: font }}>{days}</p>
+              <p className="text-[1.08rem] font-semibold mt-0.5" style={{ color: ink, fontFamily: font }}>{title}</p>
+              <p className="text-[0.93rem] leading-[1.55] mt-0.5" style={{ color: muted, fontFamily: font }}>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+// 4. Point A to point B
 export function WarmAtoB() {
   return (
     <section className="px-5 py-12">
@@ -199,7 +232,7 @@ export function WarmAtoB() {
   );
 }
 
-// 4. Conditions
+// 5. Conditions
 const terms = [
   ['solar:users-group-rounded-linear', 'Only for women at the event'],
   ['solar:star-linear', `${CASES_SPOTS} spots, we pick personally`],
