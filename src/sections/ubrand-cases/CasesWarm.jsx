@@ -1,6 +1,6 @@
 // Warm U-Brand look (burgundy + beige, Montserrat), matching Tania's U-Brand pages.
 import { useEffect, useState } from 'react';
-import { CASES_SPOTS, CASES_DAYS, CASES_DEADLINE, CASES_DEADLINE_LABEL, isCasesOpen } from '../../config/ubrandCases';
+import { CASES_SPOTS, CASES_DAYS, CASES_DEADLINE, CASES_DEADLINE_LABEL, isCasesOpen, nowMs, syncClock } from '../../config/ubrandCases';
 import { TANIA_PHOTO, OLEXANDR_PHOTO } from '../../config/ubrand';
 
 export const font = "'Montserrat', sans-serif";
@@ -62,9 +62,10 @@ function ApplyButton({ label = 'Apply for a spot' }) {
 
 function useCountdown() {
   const end = new Date(CASES_DEADLINE).getTime();
-  const [left, setLeft] = useState(Math.max(0, end - Date.now()));
+  const [left, setLeft] = useState(Math.max(0, end - nowMs()));
   useEffect(() => {
-    const t = setInterval(() => setLeft(Math.max(0, end - Date.now())), 1000);
+    syncClock().then(() => setLeft(Math.max(0, end - nowMs())));
+    const t = setInterval(() => setLeft(Math.max(0, end - nowMs())), 1000);
     return () => clearInterval(t);
   }, [end]);
   const s = Math.floor(left / 1000);
