@@ -438,34 +438,126 @@
 
         <!-- Case 3: CV system for tenders (client name hidden) -->
         <article class="glass cs" data-name="Резюме під тендер">
-          <div class="cs-media" style="--ar:16/11">
-            <div class="cs-stage">
-              <div class="sl on">
-                <div class="cv">
-                  <div class="cv-bars">
-                    <p data-i="cvH">Час на одне резюме</p>
-                    <div class="cvb"><span data-i="cvA">Вручну</span><i class="was" style="--w:100%"><b>3:00</b></i></div>
-                    <div class="cvb"><span data-i="cvB">З AI</span><i class="now" style="--w:8.3%"><b>0:15</b></i></div>
+          <div class="cs-media" data-gal>
+            <div class="cs-win">
+              <div class="cs-win-bar" aria-hidden="true"><i></i><i></i><i></i><span data-i="r0bar">Резюме під тендер · як працює система</span></div>
+              <div class="cs-stage fx" style="--ar:16/9">
+
+                <!-- before: PDFs typed into a table by hand, duplicates -->
+                <div class="sl on">
+                  <div class="rz-before">
+                    <div class="rz-files">
+                      <p class="rz-k" data-i="r1k1">Нові резюме</p>
+                      <span><b>PDF</b>CV_Anna_Smith.pdf</span><span><b>PDF</b>CV_David_Chen.pdf</span><span><b>PDF</b>CV_Maria_Lopez.pdf</span><span><b>PDF</b>Resume_A_Smith.pdf</span>
+                    </div>
+                    <div class="rz-hand"><i></i><b data-i="r1hand">вручну</b><span data-i="r1time">3 хв на резюме</span></div>
+                    <div class="rz-sheet">
+                      <p class="rz-k" data-i="r1k2">Таблиця кандидатів</p>
+                      <div class="rz-grid">
+                        <span class="h" data-i="r1c1">Ім'я</span><span class="h" data-i="r1c2">Роль</span><span class="h" data-i="r1c3">Досвід</span>
+                        <span class="d1">Anna Smith</span><span class="d1">Project Manager</span><span class="d1" data-i="r1y1">12 р.</span>
+                        <span>David Chen</span><span>Engineer</span><span data-i="r1y2">10 р.</span>
+                        <span>Maria Lopez</span><span>Analyst</span><span data-i="r1y3">7 р.</span>
+                        <span class="d2">Anna Smith</span><span class="d2">PM</span><span class="d2 typing">12</span>
+                      </div>
+                      <p class="rz-dup" data-i="r1dup">Той самий кандидат записаний двічі</p>
+                    </div>
                   </div>
-                  <ol class="cv-flow">
-                    <li><b>PDF</b><span data-i="cv1">резюме</span></li>
-                    <li><b>AI</b><span data-i="cv2">читає</span></li>
-                    <li><b>×2</b><span data-i="cv3">без дублів</span></li>
-                    <li><b>★</b><span data-i="cv4">оцінка</span></li>
-                    <li class="end"><b>✓</b><span data-i="cv5">під тендер</span></li>
-                  </ol>
                 </div>
+
+                <!-- the system reads a PDF and fills the candidate card -->
+                <div class="sl">
+                  <div class="rz-parse">
+                    <div class="rz-pdf">
+                      <div class="rz-pdf-h"><i></i><div><b>Anna Smith</b><span>Project Manager</span></div></div>
+                      <span></span><span class="w2"></span><span></span><span class="w3"></span><span></span><span class="w2"></span><span></span><span class="w3"></span>
+                      <em class="rz-scan"></em>
+                    </div>
+                    <div class="rz-arrow" aria-hidden="true"></div>
+                    <div class="rz-card">
+                      <p class="rz-k" data-i="r2k">Картка кандидата</p>
+                      <dl>
+                        <div><dt data-i="r2f1">Ім'я</dt><dd>Anna Smith</dd></div>
+                        <div><dt data-i="r2f2">Роль</dt><dd>Project Manager</dd></div>
+                        <div><dt data-i="r2f3">Рівень</dt><dd>Senior</dd></div>
+                        <div><dt data-i="r2f4">Досвід</dt><dd data-i="r2v4">12 років</dd></div>
+                        <div><dt data-i="r2f5">Навички</dt><dd class="tags"><i>PMP</i><i>Agile</i><i data-i="r2t3">Бюджети</i></dd></div>
+                      </dl>
+                      <p class="rz-done" data-i="r2done">Готово за 15 секунд</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- one base: search by meaning, a repeat CV updates the card instead of a duplicate -->
+                <div class="sl">
+                  <div class="rz-base">
+                    <div class="rz-search"><i></i><span data-i="r3q">project manager з PMP, досвід 10+ років</span></div>
+                    <div class="rz-filters"><i data-i="r3f1">Навички</i><i data-i="r3f2">Рівень</i><i data-i="r3f3">Роль</i><i data-i="r3f4">Локація</i></div>
+                    <div class="rz-rows">
+                      <div><b>Anna Smith</b><span>Project Manager · Senior</span><em>PMP</em></div>
+                      <div><b>David Chen</b><span>Project Manager · Senior</span><em>PMP</em></div>
+                      <div><b>Maria Lopez</b><span>Project Manager · Middle</span><em>Agile</em></div>
+                    </div>
+                    <div class="rz-dedup">
+                      <span class="a"><small data-i="r3d1">Нове резюме</small>Anna Smith</span>
+                      <span class="b" data-i="r3d2">збіг за email і телефоном</span>
+                      <span class="c" data-i="r3d3">Картку оновлено, дубля немає</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- tender brief in, ranked shortlist with reasons out -->
+                <div class="sl">
+                  <div class="rz-tender">
+                    <div class="rz-brief">
+                      <p class="rz-k" data-i="r4k1">Вимоги тендеру</p>
+                      <ul>
+                        <li data-i="r4b1">Project Manager, Senior</li>
+                        <li data-i="r4b2">10+ років досвіду</li>
+                        <li data-i="r4b3">Сертифікат PMP</li>
+                        <li data-i="r4b4">Будівельні проєкти</li>
+                      </ul>
+                    </div>
+                    <div class="rz-short">
+                      <p class="rz-k" data-i="r4k2">Найкращі кандидати</p>
+                      <div class="rz-cand c1"><b>1</b><div><p>Anna Smith <em>94%</em></p><i style="--w:94%"></i><span data-i="r4w1">PMP, 12 років, 3 будівельні проєкти</span></div></div>
+                      <div class="rz-cand c2"><b>2</b><div><p>David Chen <em>88%</em></p><i style="--w:88%"></i><span data-i="r4w2">PMP, 10 років, інфраструктура</span></div></div>
+                      <div class="rz-cand c3"><b>3</b><div><p>Maria Lopez <em>76%</em></p><i style="--w:76%"></i><span data-i="r4w3">11 років, PMP ще отримує</span></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- result -->
+                <div class="sl">
+                  <div class="rz-res">
+                    <div class="rz-cmp">
+                      <p class="rz-k" data-i="r5k">Час на одне резюме</p>
+                      <div class="rz-bar was"><i style="--w:100%"></i><span><b>3:00</b> <span data-i="r5was">вручну</span></span></div>
+                      <div class="rz-bar now"><i style="--w:8.3%"></i><span><b>0:15</b> <span data-i="r5now">система</span></span></div>
+                      <p class="rz-x" data-i="r5x">У 12 разів швидше</p>
+                    </div>
+                    <div class="rz-tile"><b data-i="r5t1b">4 тижні</b><span data-i="r5t1">до першої робочої версії</span></div>
+                    <div class="rz-tile"><b data-i="r5t2b">7 кроків</b><span data-i="r5t2">від нового резюме до списку під тендер в одній системі</span></div>
+                    <ol class="rz-chain">
+                      <li data-i="r5c1">Приймає</li><li data-i="r5c2">Читає</li><li data-i="r5c3">Зберігає</li><li data-i="r5c4">Ставить теги</li><li data-i="r5c5">Прибирає дублі</li><li data-i="r5c6">Шукає</li><li data-i="r5c7">Підбирає під тендер</li>
+                    </ol>
+                  </div>
+                </div>
+
               </div>
             </div>
-            <p class="cs-cap" data-i="cap3">Схема процесу. Назву клієнта не розкриваємо.</p>
+            <div class="cs-thumbs" role="group" aria-label="Екрани" data-i-aria="scrAria">
+              <button type="button" class="on" data-i="r1t">Було</button><button type="button" data-i="r2t">Читає резюме</button><button type="button" data-i="r3t">База без дублів</button><button type="button" data-i="r4t">Підбір під тендер</button><button type="button" data-i="r5t">Результат</button>
+            </div>
+            <p class="cs-cap" data-i="cap3">Екрани на демо-даних. Назву клієнта не розкриваємо.</p>
           </div>
           <div class="cs-tx">
             <p class="cs-tag" data-i="c3tag">Підбір людей · тендери</p>
             <h3 data-i="c3h">Резюме під тендер: 15 секунд замість 3 хвилин</h3>
             <dl class="bza">
-              <div><dt data-i="lb1c">Було</dt><dd data-i="c3a">Резюме у PDF переносили в таблицю вручну, кандидати дублювались.</dd></div>
-              <div><dt data-i="lb2c">Зробили</dt><dd data-i="c3b">AI читає PDF, прибирає дублікати й оцінює кандидатів під вимоги тендеру. Перша робоча версія за 4 тижні.</dd></div>
-              <div><dt data-i="lb3c">Змінилось</dt><dd data-i="c3c">15 секунд замість 3 хвилин на кожне резюме.</dd></div>
+              <div><dt data-i="lb1c">Було</dt><dd data-i="c3a">Резюме приходили у PDF, і кожне переносили в таблицю руками. Ті самі кандидати з'являлись у базі по два рази.</dd></div>
+              <div><dt data-i="lb2c">Зробили</dt><dd data-i="c3b">Систему, яка сама читає кожне нове резюме, заповнює картку кандидата, ставить теги й не створює дублів. У базі можна шукати за змістом, а під вимоги тендеру система збирає список найкращих кандидатів і пояснює, чому саме вони.</dd></div>
+              <div><dt data-i="lb3c">Змінилось</dt><dd data-i="c3c">Людина тепер лише перевіряє готову картку. Під новий тендер команда отримує готовий список кандидатів з поясненнями, а не збирає його вручну.</dd></div>
             </dl>
             <p class="fit" data-i="c3fit">Підійде, якщо у вас багато документів, які переносять вручну.</p>
           </div>
