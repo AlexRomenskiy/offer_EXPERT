@@ -7,7 +7,9 @@
   },
   "redirects": [
     { "source": "/leads", "destination": "/", "permanent": false },
-    { "source": "/leads/", "destination": "/", "permanent": false }
+    { "source": "/leads/", "destination": "/", "permanent": false },
+    { "source": "/ai", "destination": "/strategy", "permanent": false },
+    { "source": "/ai/", "destination": "/strategy", "permanent": false }
   ],
   "headers": [
     { "source": "/origin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
@@ -29,6 +31,8 @@
     { "source": "/leads/privacy/", "destination": "/leads/privacy/index.html" },
     { "source": "/leads/terms", "destination": "/leads/terms/index.html" },
     { "source": "/leads/terms/", "destination": "/leads/terms/index.html" },
+    { "source": "/strategy", "destination": "/ai/index.html" },
+    { "source": "/strategy/", "destination": "/ai/index.html" },
     { "source": "/demo/assistant", "destination": "/demo/assistant/index.html" },
     { "source": "/demo/assistant/", "destination": "/demo/assistant/index.html" },
     { "source": "/ubrand", "destination": "/ubrand.html" },
