@@ -601,6 +601,8 @@
           </div>
         </article>
 
+        <!-- Hidden for now (Alex, Dec 22): developer and sites cases. To restore, unwrap this template. -->
+        <template data-hidden-cases>
         <!-- Case 4: developer concept (name hidden by agreement) -->
         <article class="glass cs" data-name="Забудовник">
           <div class="cs-media" data-gal style="--ar:1400/528">
@@ -660,6 +662,8 @@
         </article>
 
         <!-- Case 6: agency years -->
+        </template>
+
         <!-- Case 6: Startup Magic, big segmented funnel (Alex, Dec 22: ~7 segments, bot quiz, webinars, tripwires, CRM via webhooks; 670% = sales to ad budget, ~2-3 months) -->
         <article class="glass cs" data-name="Startup Magic">
           <div class="cs-media" data-gal>
@@ -1029,26 +1033,109 @@
           </div>
         </article>
 
-        <!-- Case 7: English Lions -->
+        <!-- Case 7: English Lions (Alex, Dec 22: present as a created product, not "for myself"; story: tried all popular apps, nothing joined it all; show the technical side) -->
         <article class="glass cs" data-name="English Lions">
-          <div class="cs-media" data-gal style="--ar:1400/580">
-            <div class="cs-stage shot">
-              <div class="sl on"><img src="/ai/img/el-watch.webp" width="1400" height="580" alt="Відео з субтитрами, слово підсвічується під час звуку" data-i-alt="e1alt" loading="lazy" decoding="async" data-zoom></div>
-              <div class="sl"><img src="/ai/img/el-practice.webp" width="1400" height="580" alt="Практика з голосовим вчителем і розбір помилок" data-i-alt="e2alt" loading="lazy" decoding="async" data-zoom></div>
-              <div class="sl"><img src="/ai/img/el-today.webp" width="1400" height="580" alt="План заняття на сьогодні" data-i-alt="e3alt" loading="lazy" decoding="async" data-zoom></div>
+          <div class="cs-media" data-gal>
+            <div class="cs-win">
+              <div class="cs-win-bar" aria-hidden="true"><i></i><i></i><i></i><span>English Lions · english.craftlions.ca</span></div>
+              <div class="cs-stage fx" style="--ar:16/9">
+
+                <!-- 1. why: every app does one thing well -->
+                <div class="sl on">
+                  <div class="el-why">
+                    <div class="el-apps">
+                      <p class="el-k" data-i="el1k">Популярні застосунки</p>
+                      <div class="el-app" style="--d:.1s"><i class="v"></i><p><b data-i="el1a">Відео з субтитрами</b><span class="no" data-i="el1a2">а практики немає</span></p></div>
+                      <div class="el-app" style="--d:.25s"><i class="r"></i><p><b data-i="el1b">Читалка книг</b><span class="no" data-i="el1b2">фрази губляться</span></p></div>
+                      <div class="el-app" style="--d:.4s"><i class="c"></i><p><b data-i="el1c">Картки зі словами</b><span class="no" data-i="el1c2">без живої мови</span></p></div>
+                      <div class="el-app" style="--d:.55s"><i class="t"></i><p><b data-i="el1d">Розмовний тренажер</b><span class="no" data-i="el1d2">не знає ваших фраз</span></p></div>
+                    </div>
+                    <div class="el-arrow" aria-hidden="true"></div>
+                    <div class="el-one">
+                      <p class="el-logo">English Lions<em>.</em></p>
+                      <p class="el-one-s" data-i="el1s">Усе в одній системі</p>
+                      <ul>
+                        <li style="--d:1s" data-i="el1l1">Відео й музика з субтитрами</li>
+                        <li style="--d:1.15s" data-i="el1l2">Книги, які озвучуються</li>
+                        <li style="--d:1.3s" data-i="el1l3">Готові курси з відкритих джерел</li>
+                        <li style="--d:1.45s" data-i="el1l4">Банк фраз і повторення</li>
+                        <li style="--d:1.6s" data-i="el1l5">Розмова з голосовим викладачем</li>
+                        <li style="--d:1.75s" data-i="el1l6">План на кожен день</li>
+                        <li style="--d:1.9s" data-i="el1l7">Телефон і комп'ютер синхронно</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. a phrase from a video to a spoken conversation -->
+                <div class="sl">
+                  <div class="el-flow">
+                    <div class="el-st t1"><p class="el-k">1 · <span data-i="el2k1">Відео</span></p>
+                      <div class="el-sub"><span>I think</span> <mark>the best way to</mark> <span>show what I mean is with an example.</span></div>
+                      <p class="el-hint" data-i="el2h1">Виділив фразу в субтитрах</p>
+                    </div>
+                    <div class="el-st t2"><p class="el-k">2 · <span data-i="el2k2">Картка</span></p>
+                      <div class="el-card"><b>the best way to</b><code>/ðə best weɪ tuː/</code><span data-i="el2tr">найкращий спосіб</span><em data-i="el2save">Зберегти</em></div>
+                    </div>
+                    <div class="el-st t3"><p class="el-k">3 · <span data-i="el2k3">Банк фраз</span></p>
+                      <ul class="el-bank"><li class="new"><b>the best way to</b><span data-i="el2new">нова</span></li><li><b>put it off</b></li><li><b>on the same page</b></li><li><b>figure out</b></li></ul>
+                    </div>
+                    <div class="el-st t4"><p class="el-k">4 · <span data-i="el2k4">Розмова</span></p>
+                      <div class="el-talk"><i class="orb"></i><p class="el-chips"><span class="said">the best way to</span><span>figure out</span></p><p class="el-fix"><span data-i="el2fix">Probably you meant:</span> <b>I've decided</b></p></div>
+                    </div>
+                    <p class="el-rule t5" data-i="el2rule">Фраза стає вашою, коли ви сказали її вголос у розмові з викладачем</p>
+                  </div>
+                </div>
+
+                <!-- 3-5. real screens -->
+                <div class="sl"><div class="el-shot"><img src="/ai/img/el-watch.webp" width="1400" height="580" alt="Відео з субтитрами, звучне слово підсвічується" data-i-alt="e1alt" loading="lazy" decoding="async"><span class="el-real" data-i="el3real">Справжній екран</span></div></div>
+                <div class="sl"><div class="el-shot"><img src="/ai/img/el-practice.webp" width="1400" height="580" alt="Практика з голосовим викладачем і робота над помилками" data-i-alt="e2alt" loading="lazy" decoding="async"><span class="el-real" data-i="el3real">Справжній екран</span></div></div>
+                <div class="sl"><div class="el-shot"><img src="/ai/img/el-today.webp" width="1400" height="580" alt="План заняття на сьогодні" data-i-alt="e3alt" loading="lazy" decoding="async"><span class="el-real" data-i="el3real">Справжній екран</span></div></div>
+
+                <!-- 6. how it is built -->
+                <div class="sl">
+                  <div class="el-arch">
+                    <div class="el-lay cl">
+                      <p class="el-lk" data-i="el6k1">Пристрої</p>
+                      <div class="el-dev e-pc"><i></i><b data-i="el6d1">Сайт на комп'ютері</b></div>
+                      <div class="el-sync" aria-hidden="true"><span></span></div>
+                      <div class="el-dev e-ph"><i></i><b data-i="el6d2">Застосунок на Android</b></div>
+                      <p class="el-note" data-i="el6n1">Банк фраз працює без мережі й синхронізується пізніше. Нагадування push.</p>
+                    </div>
+                    <div class="el-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="el-lay sv">
+                      <p class="el-lk"><span data-i="el6k2">Сервер</span> <em>Supabase · Vercel</em></p>
+                      <div class="el-t"><b data-i="el6t1b">27 таблиць</b><span data-i="el6t1">база Postgres, кожен бачить лише свої дані</span></div>
+                      <div class="el-t"><b data-i="el6t2b">16 функцій</b><span data-i="el6t2">на сервері: озвучка, субтитри, розбір розмов, план дня</span></div>
+                      <div class="el-t"><b data-i="el6t3b">Розклад</b><span data-i="el6t3">нагадування кожні 15 хв, підбір відео щотижня, бекап щонеділі</span></div>
+                      <div class="el-t"><b data-i="el6t4b">Сховище</b><span data-i="el6t4">аудіо, книги й копії бази; вхід за посиланням з листа</span></div>
+                    </div>
+                    <div class="el-pipe" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="el-lay ex">
+                      <p class="el-lk" data-i="el6k3">Підключені сервіси</p>
+                      <span class="el-svc"><b>ElevenLabs</b><em data-i="el6s1">голос викладача, озвучка книг</em></span>
+                      <span class="el-svc"><b>YouTube</b><em data-i="el6s2">відео, курси, субтитри</em></span>
+                      <span class="el-svc"><b data-i="el6s3b">Асистент</b><em data-i="el6s3">переклад, розбір помилок</em></span>
+                      <span class="el-svc"><b data-i="el6s4b">Тексти пісень</b><em data-i="el6s4">з часом кожного рядка</em></span>
+                      <span class="el-key" data-i="el6key">Ключі сервісів тільки на сервері</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
             </div>
             <div class="cs-thumbs" role="group" aria-label="Екрани" data-i-aria="scrAria3">
-              <button type="button" class="on" data-i="t71">Відео</button><button type="button" data-i="t72">Розмовна практика</button><button type="button" data-i="t73">План на день</button>
+              <button type="button" class="on" data-i="el1t">Ідея</button><button type="button" data-i="el2t">Шлях фрази</button><button type="button" data-i="t71">Відео</button><button type="button" data-i="t72">Розмовна практика</button><button type="button" data-i="t73">План на день</button><button type="button" data-i="el6t">Як влаштовано</button>
             </div>
-            <p class="cs-cap" data-i="cap7">Справжні екрани платформи.</p>
+            <p class="cs-cap" data-i="cap7b">Справжні екрани продукту й схема того, як він побудований.</p>
           </div>
           <div class="cs-tx">
-            <p class="cs-tag" data-i="c7tag">Власний продукт</p>
-            <h3 data-i="c7h">English Lions: платформа англійської, яку я зробив для себе</h3>
+            <p class="cs-tag" data-i="c7tagb">Власний продукт · веб і Android</p>
+            <h3 data-i="c7hb">English Lions: уся англійська в одній системі</h3>
             <dl class="bza">
-              <div><dt data-i="lb1g">Було</dt><dd data-i="c7a">Слова з відео й пісень губились у нотатках, розмовної практики не було.</dd></div>
-              <div><dt data-i="lb2g">Зробили</dt><dd data-i="c7b">Відео, музика й книги з субтитрами. Виділив фразу, і вона в банку фраз. Розмова з віртуальним вчителем голосом і розбір помилок. Будь-яка книга стає аудіокнигою.</dd></div>
-              <div><dt data-i="lb3g">Змінилось</dt><dd data-i="c7c">Усе навчання в одному місці, план на кожен день. Сайт і телефон синхронізовані.</dd></div>
+              <div><dt data-i="lb1e">Ідея</dt><dd data-i="c7ab">Перепробували всі популярні застосунки для англійської. Десь добре з відео, десь з картками чи розмовою, але єдиної системи не знайшли. Тому створили свою.</dd></div>
+              <div><dt data-i="lb2g">Зробили</dt><dd data-i="c7bb">Відео, музика, книги й готові курси з відкритих джерел в одному місці. Виділив фразу, і вона в банку з перекладом і вимовою. Далі повторення й розмова з голосовим викладачем, який чекає саме ці фрази й м'яко виправляє помилки. Книга стає аудіокнигою, план на день складається сам.</dd></div>
+              <div><dt data-i="lb3e">Як влаштовано</dt><dd data-i="c7cb">Сайт і застосунок на Android з однією базою, прогрес синхронізується. Хмарна база із захистом даних, функції на сервері, нагадування за розкладом і щотижневий бекап.</dd></div>
             </dl>
             <p class="fit" data-i="c7fit">Так само можна зібрати навчання для вашої команди або клієнтів.</p>
           </div>
