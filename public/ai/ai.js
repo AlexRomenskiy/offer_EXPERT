@@ -64,7 +64,7 @@
   var utm = {};
   ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (params.get(k)) utm[k] = params.get(k); });
   if (!utm.utm_source) utm.utm_source = 'craftlions.ca';
-  if (!utm.utm_content) utm.utm_content = '/ai/';
+  if (!utm.utm_content) utm.utm_content = '/strategy';
 
   // Tabs: calendar or form
   var cal = document.getElementById('ai-cal');

@@ -58,7 +58,7 @@ export default async function handler(req, res) {
     .join(' · ');
 
   const lines = [
-    '🧠 <b>Заявка AI</b> · craftlions.ca' + esc(page || '/ai/'),
+    '🧠 <b>Заявка AI</b> · craftlions.ca' + esc(page || '/strategy'),
     '',
     '👤 ' + esc(name),
     '',

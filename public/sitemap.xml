@@ -10,9 +10,9 @@
     <priority>1.0</priority>
   </url>
 
-  <!-- AI audit and strategy (UA) -->
+  <!-- Audit and strategy (UA), served from public/ai -->
   <url>
-    <loc>https://www.craftlions.ca/ai/</loc>
+    <loc>https://www.craftlions.ca/strategy</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
