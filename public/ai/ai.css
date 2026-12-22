@@ -1458,3 +1458,5 @@
   .el-shot{display:flex;align-items:center;justify-content:flex-start;padding:0}
   .el-shot img{height:64%;width:auto;border-radius:0;box-shadow:0 2cqw 4cqw -2cqw rgba(44,55,35,.5)}
 }
+/* Dec 22 fix: side arrows leaked onto phones (the shared button rule set display:grid after .cs-side{display:none}) */
+@media (max-width:1023px){.cs-side{display:none!important}}
