@@ -440,68 +440,87 @@
         <article class="glass cs" data-name="Резюме під тендер">
           <div class="cs-media" data-gal>
             <div class="cs-win">
-              <div class="cs-win-bar" aria-hidden="true"><i></i><i></i><i></i><span data-i="r0bar">Резюме під тендер · як працює система</span></div>
+              <div class="cs-win-bar" aria-hidden="true"><i></i><i></i><i></i><span data-i="r0bar">Microsoft 365 · система резюме</span></div>
               <div class="cs-stage fx" style="--ar:16/9">
 
-                <!-- before: PDFs typed into a table by hand, duplicates -->
+                <!-- before: a stream of CVs, one person sorting by hand, a keyword filter that misses people -->
                 <div class="sl on">
                   <div class="rz-before">
-                    <div class="rz-files">
-                      <p class="rz-k" data-i="r1k1">Нові резюме</p>
-                      <span><b>PDF</b>CV_Anna_Smith.pdf</span><span><b>PDF</b>CV_David_Chen.pdf</span><span><b>PDF</b>CV_Maria_Lopez.pdf</span><span><b>PDF</b>Resume_A_Smith.pdf</span>
+                    <div class="rz-inbox">
+                      <p class="rz-ih"><b data-i="r1in">Вхідні</b><em>99+</em></p>
+                      <span><b>Anna Smith</b>Resume: Project Manager</span>
+                      <span><b>David Chen</b>CV attached</span>
+                      <span><b>Maria Lopez</b>Application: Project Lead</span>
+                      <span><b>Jonas Weber</b>My resume</span>
+                      <span><b>A. Smith</b>Resume (updated)</span>
+                      <span class="more" data-i="r1more">і ще десятки щодня</span>
                     </div>
-                    <div class="rz-hand"><i></i><b data-i="r1hand">вручну</b><span data-i="r1time">3 хв на резюме</span></div>
-                    <div class="rz-sheet">
-                      <p class="rz-k" data-i="r1k2">Таблиця кандидатів</p>
-                      <div class="rz-grid">
-                        <span class="h" data-i="r1c1">Ім'я</span><span class="h" data-i="r1c2">Роль</span><span class="h" data-i="r1c3">Досвід</span>
-                        <span class="d1">Anna Smith</span><span class="d1">Project Manager</span><span class="d1" data-i="r1y1">12 р.</span>
-                        <span>David Chen</span><span>Engineer</span><span data-i="r1y2">10 р.</span>
-                        <span>Maria Lopez</span><span>Analyst</span><span data-i="r1y3">7 р.</span>
-                        <span class="d2">Anna Smith</span><span class="d2">PM</span><span class="d2 typing">12</span>
+                    <div class="rz-man"><i></i><b data-i="r1man">Окрема людина</b><span data-i="r1man2">розбирає вручну, 3 хв на резюме</span></div>
+                    <div class="rz-right">
+                      <div class="rz-filter">
+                        <p class="rz-k" data-i="r1fk">Простий фільтр</p>
+                        <p class="rz-fq"><span data-i="r1fq">шукає слово</span> <code>«PM»</code></p>
+                        <ul>
+                          <li class="f-ok">PM</li>
+                          <li class="f-miss">Project Manager <em data-i="r1miss1">пропущено</em></li>
+                          <li class="f-miss">Project Lead <em data-i="r1miss2">пропущено</em></li>
+                        </ul>
                       </div>
-                      <p class="rz-dup" data-i="r1dup">Той самий кандидат записаний двічі</p>
+                      <div class="rz-sheet">
+                        <p class="rz-k" data-i="r1k2">Таблиця кандидатів</p>
+                        <div class="rz-grid">
+                          <span class="d1">Anna Smith</span><span class="d1">Project Manager</span>
+                          <span>David Chen</span><span>Engineer</span>
+                          <span class="d2">A. Smith</span><span class="d2 typing">PM</span>
+                        </div>
+                        <p class="rz-dup" data-i="r1dup">Той самий кандидат двічі</p>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- the system reads a PDF and fills the candidate card -->
+                <!-- Power Automate: a new CV runs through the flow in about 15 s -->
                 <div class="sl">
-                  <div class="rz-parse">
-                    <div class="rz-pdf">
-                      <div class="rz-pdf-h"><i></i><div><b>Anna Smith</b><span>Project Manager</span></div></div>
-                      <span></span><span class="w2"></span><span></span><span class="w3"></span><span></span><span class="w2"></span><span></span><span class="w3"></span>
-                      <em class="rz-scan"></em>
-                    </div>
-                    <div class="rz-arrow" aria-hidden="true"></div>
-                    <div class="rz-card">
-                      <p class="rz-k" data-i="r2k">Картка кандидата</p>
-                      <dl>
-                        <div><dt data-i="r2f1">Ім'я</dt><dd>Anna Smith</dd></div>
-                        <div><dt data-i="r2f2">Роль</dt><dd>Project Manager</dd></div>
-                        <div><dt data-i="r2f3">Рівень</dt><dd>Senior</dd></div>
-                        <div><dt data-i="r2f4">Досвід</dt><dd data-i="r2v4">12 років</dd></div>
-                        <div><dt data-i="r2f5">Навички</dt><dd class="tags"><i>PMP</i><i>Agile</i><i data-i="r2t3">Бюджети</i></dd></div>
-                      </dl>
-                      <p class="rz-done" data-i="r2done">Готово за 15 секунд</p>
+                  <div class="rz-pa">
+                    <div class="rz-pa-top"><i></i><b>Power Automate</b><span data-i="r2flow">Резюме → картка кандидата</span><em data-i="r2ok">Успішно · 15 с</em></div>
+                    <div class="rz-pa-body">
+                      <ol class="rz-flow">
+                        <li class="k-sp"><i>S</i><div><b data-i="r2s1">Нове резюме в папці</b><span>SharePoint · When a file is created</span></div></li>
+                        <li class="k-fl"><i></i><div><b data-i="r2s2">Взяти файл</b><span>SharePoint · Get file content</span></div></li>
+                        <li class="k-rd"><i>{ }</i><div><b data-i="r2s3">Прочитати резюме й заповнити поля</b><span data-i="r2s3s">ім'я, навички, рівень, роль, локація</span></div></li>
+                        <li class="k-sp"><i>S</i><div><b data-i="r2s4">Знайти кандидата за email і телефоном</b><span>SharePoint · Get items</span></div></li>
+                        <li class="k-br"><div><b data-i="r2s5">Вже є в базі?</b></div><p><span class="y" data-i="r2y">Так: оновити картку</span><span class="n" data-i="r2n">Ні: створити нову</span></p></li>
+                      </ol>
+                      <div class="rz-runs">
+                        <p class="rz-k" data-i="r2runs">Історія запусків</p>
+                        <span><b>CV_Anna_Smith.pdf</b><em>0:15</em></span>
+                        <span><b>CV_David_Chen.pdf</b><em>0:14</em></span>
+                        <span><b>Application_M_Lopez.pdf</b><em>0:16</em></span>
+                        <span class="r-upd"><b>Resume_A_Smith.pdf</b><em data-i="r2upd">оновлено</em></span>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- one base: search by meaning, a repeat CV updates the card instead of a duplicate -->
+                <!-- SharePoint list: one base, new row from the flow, a repeat CV updates the existing card -->
                 <div class="sl">
-                  <div class="rz-base">
-                    <div class="rz-search"><i></i><span data-i="r3q">project manager з PMP, досвід 10+ років</span></div>
-                    <div class="rz-filters"><i data-i="r3f1">Навички</i><i data-i="r3f2">Рівень</i><i data-i="r3f3">Роль</i><i data-i="r3f4">Локація</i></div>
-                    <div class="rz-rows">
-                      <div><b>Anna Smith</b><span>Project Manager · Senior</span><em>PMP</em></div>
-                      <div><b>David Chen</b><span>Project Manager · Senior</span><em>PMP</em></div>
-                      <div><b>Maria Lopez</b><span>Project Manager · Middle</span><em>Agile</em></div>
-                    </div>
-                    <div class="rz-dedup">
-                      <span class="a"><small data-i="r3d1">Нове резюме</small>Anna Smith</span>
-                      <span class="b" data-i="r3d2">збіг за email і телефоном</span>
-                      <span class="c" data-i="r3d3">Картку оновлено, дубля немає</span>
+                  <div class="rz-sp">
+                    <div class="rz-sp-top"><i></i><b>SharePoint</b><span class="q">Search this list</span></div>
+                    <div class="rz-sp-site"><em>CD</em><b>CV Database</b></div>
+                    <div class="rz-sp-main">
+                      <nav><span>Home</span><span>Documents</span><span>Resumes</span><span class="on">Candidates</span><span>Site contents</span></nav>
+                      <div class="rz-sp-list">
+                        <div class="rz-sp-cmd"><b>+ Add new item</b><span>Edit in grid view</span><span>Export</span><span>Workflows</span></div>
+                        <p class="rz-sp-h">Candidates <span>All Items</span></p>
+                        <div class="rz-sp-t">
+                          <div class="th"><span>Title</span><span>Email</span><span>TopSkills</span><span>Years</span><span>Seniority</span></div>
+                          <div class="r-new"><span>Daniel Novak <em data-i="r3new">нове</em></span><span>d.novak@…</span><span>Python, SQL, Azure</span><span>8</span><span><i>Middle</i></span></div>
+                          <div class="r-upd"><span>Anna Smith <em data-i="r3upd">оновлено, без дубля</em></span><span>a.smith@…</span><span>PMP, Agile, Budgets</span><span>12</span><span><i>Senior</i></span></div>
+                          <div><span>David Chen</span><span>d.chen@…</span><span>PMP, Infrastructure</span><span>10</span><span><i>Senior</i></span></div>
+                          <div><span>Maria Lopez</span><span>m.lopez@…</span><span>Agile, Scrum</span><span>11</span><span><i>Senior</i></span></div>
+                          <div><span>Jonas Weber</span><span>j.weber@…</span><span>AutoCAD, Revit</span><span>6</span><span><i>Middle</i></span></div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -537,7 +556,7 @@
                       <p class="rz-x" data-i="r5x">У 12 разів швидше</p>
                     </div>
                     <div class="rz-tile"><b data-i="r5t1b">4 тижні</b><span data-i="r5t1">до першої робочої версії</span></div>
-                    <div class="rz-tile"><b data-i="r5t2b">7 кроків</b><span data-i="r5t2">від нового резюме до списку під тендер в одній системі</span></div>
+                    <div class="rz-tile"><b data-i="r5t2b">7 кроків</b><span data-i="r5t2">від нового резюме до списку під тендер, усе всередині Microsoft 365</span></div>
                     <ol class="rz-chain">
                       <li data-i="r5c1">Приймає</li><li data-i="r5c2">Читає</li><li data-i="r5c3">Зберігає</li><li data-i="r5c4">Ставить теги</li><li data-i="r5c5">Прибирає дублі</li><li data-i="r5c6">Шукає</li><li data-i="r5c7">Підбирає під тендер</li>
                     </ol>
@@ -547,19 +566,19 @@
               </div>
             </div>
             <div class="cs-thumbs" role="group" aria-label="Екрани" data-i-aria="scrAria">
-              <button type="button" class="on" data-i="r1t">Було</button><button type="button" data-i="r2t">Читає резюме</button><button type="button" data-i="r3t">База без дублів</button><button type="button" data-i="r4t">Підбір під тендер</button><button type="button" data-i="r5t">Результат</button>
+              <button type="button" class="on" data-i="r1t">Було</button><button type="button" data-i="r2t">Потік у Power Automate</button><button type="button" data-i="r3t">База в SharePoint</button><button type="button" data-i="r4t">Підбір під тендер</button><button type="button" data-i="r5t">Результат</button>
             </div>
-            <p class="cs-cap" data-i="cap3">Екрани на демо-даних. Назву клієнта не розкриваємо.</p>
+            <p class="cs-cap" data-i="cap3">Екрани відтворені на демо-даних, як у системі клієнта. Назву клієнта не розкриваємо.</p>
           </div>
           <div class="cs-tx">
-            <p class="cs-tag" data-i="c3tag">Підбір людей · тендери</p>
+            <p class="cs-tag" data-i="c3tag">Підбір персоналу · Європа і Північна Америка</p>
             <h3 data-i="c3h">Резюме під тендер: 15 секунд замість 3 хвилин</h3>
             <dl class="bza">
-              <div><dt data-i="lb1c">Було</dt><dd data-i="c3a">Резюме приходили у PDF, і кожне переносили в таблицю руками. Ті самі кандидати з'являлись у базі по два рази.</dd></div>
-              <div><dt data-i="lb2c">Зробили</dt><dd data-i="c3b">Систему, яка сама читає кожне нове резюме, заповнює картку кандидата, ставить теги й не створює дублів. У базі можна шукати за змістом, а під вимоги тендеру система збирає список найкращих кандидатів і пояснює, чому саме вони.</dd></div>
-              <div><dt data-i="lb3c">Змінилось</dt><dd data-i="c3c">Людина тепер лише перевіряє готову картку. Під новий тендер команда отримує готовий список кандидатів з поясненнями, а не збирає його вручну.</dd></div>
+              <div><dt data-i="lb1c">Було</dt><dd data-i="c3a">Резюме йшли потоком, і розбирала їх окрема людина. Прості фільтри шукали лише слова, тож більшість роботи все одно робили вручну, а кандидати дублювались.</dd></div>
+              <div><dt data-i="lb2c">Зробили</dt><dd data-i="c3b">Систему всередині Microsoft 365. Нове резюме саме потрапляє в базу: система читає його, заповнює картку, ставить теги й не створює дублів. Під вимоги тендеру вона збирає список найкращих кандидатів і пояснює, чому саме вони.</dd></div>
+              <div><dt data-i="lb3c">Змінилось</dt><dd data-i="c3c">Розбір резюме більше не тримається на окремій людині: система сама сортує й аналізує. Потрібних кандидатів команда отримує за запитом, а не шукає вручну.</dd></div>
             </dl>
-            <p class="fit" data-i="c3fit">Підійде, якщо у вас багато документів, які переносять вручну.</p>
+            <p class="fit" data-i="c3fit">Підійде, якщо вам приходить багато резюме, заявок чи документів, які розбирають вручну.</p>
           </div>
         </article>
 
