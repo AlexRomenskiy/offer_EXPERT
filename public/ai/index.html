@@ -437,7 +437,7 @@
         </article>
 
         <!-- Case 3: CV system for tenders (client name hidden) -->
-        <article class="glass cs" data-name="Резюме під тендер">
+        <article class="glass cs" data-name="Microsoft 365">
           <div class="cs-media" data-gal>
             <div class="cs-win">
               <div class="cs-win-bar" aria-hidden="true"><i></i><i></i><i></i><span data-i="r0bar">Microsoft 365 · система резюме</span></div>
@@ -525,8 +525,12 @@
                   </div>
                 </div>
 
-                <!-- tender brief in, ranked shortlist with reasons out -->
+                <!-- Power Apps: search by meaning, tender brief in, ranked shortlist with reasons out -->
                 <div class="sl">
+                  <div class="rz-app">
+                    <div class="rz-app-top"><i></i><b>Power Apps</b><span data-i="r4app">Підбір кандидатів</span></div>
+                    <div class="rz-app-search"><i></i><span data-i="r4q">керівник будівельних проєктів з PMP</span><em data-i="r4sem">пошук за змістом</em></div>
+                    <p class="rz-app-hint" data-i="r4hint">Знаходить і «Project Manager», і «Project Lead», навіть без слова «PM»</p>
                   <div class="rz-tender">
                     <div class="rz-brief">
                       <p class="rz-k" data-i="r4k1">Вимоги тендеру</p>
@@ -542,6 +546,21 @@
                       <div class="rz-cand c1"><b>1</b><div><p>Anna Smith <em>94%</em></p><i style="--w:94%"></i><span data-i="r4w1">PMP, 12 років, 3 будівельні проєкти</span></div></div>
                       <div class="rz-cand c2"><b>2</b><div><p>David Chen <em>88%</em></p><i style="--w:88%"></i><span data-i="r4w2">PMP, 10 років, інфраструктура</span></div></div>
                       <div class="rz-cand c3"><b>3</b><div><p>Maria Lopez <em>76%</em></p><i style="--w:76%"></i><span data-i="r4w3">11 років, PMP ще отримує</span></div></div>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+
+                <!-- what works under the hood: errors, privacy, access, monitoring, versions -->
+                <div class="sl">
+                  <div class="rz-safe">
+                    <p class="rz-k" data-i="r6k">Що працює під капотом</p>
+                    <div class="rz-safe-g">
+                      <div class="e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></svg><b data-i="r6t1">Помилки не губляться</b><span data-i="r6s1">Якщо файл не прочитався, система пробує ще раз, а проблемний файл відкладає на перевірку</span></div>
+                      <div class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.8v5.6c0 4.7 3.2 8.4 7.5 9.8 4.3-1.4 7.5-5.1 7.5-9.8V5.8L12 2.8z"/><rect x="9" y="10.8" width="6" height="5" rx="1"/><path d="M10.2 10.8V9.4a1.8 1.8 0 0 1 3.6 0v1.4"/></svg><b data-i="r6t2">Приватність</b><span data-i="r6s2">Дані й згоди кандидатів з урахуванням вимог GDPR і PIPEDA</span></div>
+                      <div class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20c.6-3.6 3.1-5.6 6.2-5.6 1.6 0 3 .5 4.1 1.5"/><circle cx="17.5" cy="15.5" r="2.3"/><path d="M17.5 17.8v3.4M17.5 19.6h1.7"/></svg><b data-i="r6t3">Доступ за ролями</b><span data-i="r6s3">Кожен бачить лише своє, ключі в захищеному сховищі, усі дії в журналі</span></div>
+                      <div class="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5a8.5 8.5 0 1 1 17 0"/><path d="M12 17.5l4-5.5"/><circle cx="12" cy="17.5" r="1.2"/></svg><b data-i="r6t4">Моніторинг</b><span data-i="r6s4">Видно точність, швидкість і витрати на кожне резюме</span></div>
+                      <div class="v"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="7.5" ry="2.8"/><path d="M4.5 5.8v12.4c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.8M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><b data-i="r6t5">Історія версій</b><span data-i="r6s5">Зберігається історія резюме, полів і налаштувань, можна повернутись назад</span></div>
                     </div>
                   </div>
                 </div>
@@ -566,16 +585,16 @@
               </div>
             </div>
             <div class="cs-thumbs" role="group" aria-label="Екрани" data-i-aria="scrAria">
-              <button type="button" class="on" data-i="r1t">Було</button><button type="button" data-i="r2t">Потік у Power Automate</button><button type="button" data-i="r3t">База в SharePoint</button><button type="button" data-i="r4t">Підбір під тендер</button><button type="button" data-i="r5t">Результат</button>
+              <button type="button" class="on" data-i="r1t">Було</button><button type="button" data-i="r2t">Power Automate</button><button type="button" data-i="r3t">SharePoint</button><button type="button" data-i="r4t">Пошук і підбір</button><button type="button" data-i="r6t">Безпека</button><button type="button" data-i="r5t">Результат</button>
             </div>
             <p class="cs-cap" data-i="cap3">Екрани відтворені на демо-даних, як у системі клієнта. Назву клієнта не розкриваємо.</p>
           </div>
           <div class="cs-tx">
             <p class="cs-tag" data-i="c3tag">Підбір персоналу · Європа і Північна Америка</p>
-            <h3 data-i="c3h">Резюме під тендер: 15 секунд замість 3 хвилин</h3>
+            <h3 data-i="c3h">Система підбору персоналу в Microsoft 365</h3>
             <dl class="bza">
               <div><dt data-i="lb1c">Було</dt><dd data-i="c3a">Резюме йшли потоком, і розбирала їх окрема людина. Прості фільтри шукали лише слова, тож більшість роботи все одно робили вручну, а кандидати дублювались.</dd></div>
-              <div><dt data-i="lb2c">Зробили</dt><dd data-i="c3b">Систему всередині Microsoft 365. Нове резюме саме потрапляє в базу: система читає його, заповнює картку, ставить теги й не створює дублів. Під вимоги тендеру вона збирає список найкращих кандидатів і пояснює, чому саме вони.</dd></div>
+              <div><dt data-i="lb2c">Зробили</dt><dd data-i="c3b">Систему всередині Microsoft 365. Нове резюме саме потрапляє в базу: система читає його, заповнює картку, ставить теги й не створює дублів. Під вимоги тендеру вона збирає список найкращих кандидатів і пояснює, чому саме вони. Доступ за ролями, журнал дій і приватність з урахуванням GDPR і PIPEDA.</dd></div>
               <div><dt data-i="lb3c">Змінилось</dt><dd data-i="c3c">Розбір резюме більше не тримається на окремій людині: система сама сортує й аналізує. Потрібних кандидатів команда отримує за запитом, а не шукає вручну.</dd></div>
             </dl>
             <p class="fit" data-i="c3fit">Підійде, якщо вам приходить багато резюме, заявок чи документів, які розбирають вручну.</p>
