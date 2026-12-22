@@ -309,6 +309,16 @@
         </div>
       </div>
 
+      <!-- phone: list of cases, a tap opens the case full screen (Alex chose option A, Dec 22) -->
+      <div class="cs-list">
+        <button type="button" class="cs-li" data-case="0"><img src="/ai/img/th-1.webp" width="96" height="96" alt="" loading="lazy"><span class="cs-li-t"><em>01 · <span data-i="li1k">Виробництво</span></em><b data-i="li1n">Ковбасний цех</b><small data-i="li1r">Своя платформа замість паперу</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="cs-li" data-case="1"><img src="/ai/img/th-2.webp" width="96" height="96" alt="" loading="lazy"><span class="cs-li-t"><em>02 · <span data-i="li2k">Продажі</span></em><b data-i="li2n">Продавець плівки</b><small data-i="li2r">Заявок на місяць: з 15-20 до 70-80, приблизно</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="cs-li" data-case="2"><img src="/ai/img/th-3.webp" width="96" height="96" alt="" loading="lazy"><span class="cs-li-t"><em>03 · <span data-i="li3k">Підбір персоналу</span></em><b data-i="li3n">Microsoft 365</b><small data-i="li3r">Резюме за 15 секунд замість 3 хвилин</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="cs-li" data-case="3"><img src="/ai/img/th-4.webp" width="96" height="96" alt="" loading="lazy"><span class="cs-li-t"><em>04 · <span data-i="li4k">Воронка продажів</span></em><b data-i="li4n">Startup Magic</b><small data-i="li4r">Близько $6,7 продажів на $1 реклами</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="cs-li" data-case="4"><img src="/ai/img/th-5.webp" width="96" height="96" alt="" loading="lazy"><span class="cs-li-t"><em>05 · <span data-i="li5k">Квіз-воронка</span></em><b data-i="li5n">Dr. Berg</b><small data-i="li5r">ROI близько 380% за перші 1-1,5 місяця</small></span><i aria-hidden="true"></i></button>
+        <button type="button" class="cs-li" data-case="5"><img src="/ai/img/th-6.webp" width="96" height="96" alt="" loading="lazy"><span class="cs-li-t"><em>06 · <span data-i="li6k">Власний продукт</span></em><b data-i="li6n">English Lions</b><small data-i="li6r">Уся англійська в одній системі</small></span><i aria-hidden="true"></i></button>
+      </div>
+
       <div class="cs-tabs" role="group" aria-label="Список кейсів" data-i-aria="csTabsAria"></div>
 
       <div class="cs-row">
@@ -1148,6 +1158,12 @@
         <div class="cs-dots" aria-hidden="true"></div>
         <button type="button" class="cs-next" aria-label="Наступний кейс" data-i-aria="nextAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
+      <div class="cs-vbar" hidden>
+        <button type="button" class="cs-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg><span data-i="csBack">Кейси</span></button>
+        <span class="cs-vnum"></span>
+        <button type="button" class="cs-x" aria-label="Закрити" data-i-aria="closeAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <button type="button" class="cs-vnext" hidden><span data-i="csNext">Наступний кейс</span><b></b></button>
     </div>
   </section>
   </div>

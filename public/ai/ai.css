@@ -1460,3 +1460,66 @@
 }
 /* Dec 22 fix: side arrows leaked onto phones (the shared button rule set display:grid after .cs-side{display:none}) */
 @media (max-width:1023px){.cs-side{display:none!important}}
+
+/* Dec 22 (Alex chose option A): on a phone the cases are a list,
+   a tap opens the case full screen with its own top bar and a "next case" button.
+   Computer layout is not touched: everything below is hidden there. */
+.cs-list,.cs-vbar,.cs-vnext,.cs-scr,.cs-seg{display:none}
+@media (max-width:767px){
+  #cases h2 .anim-italic{display:none}
+  #cases .head-row{margin-bottom:1rem}
+  #cases .cs-tabs,#cases .cs-foot{display:none}
+  #cases:not(.cs-view) .cs-row{display:none}
+  #cases.cs-view .cs-row{display:block;height:0}
+
+  .cs-list{display:grid;gap:.6rem}
+  .cs-li{display:grid;grid-template-columns:4.25rem minmax(0,1fr) 1rem;align-items:center;gap:.85rem;width:100%;padding:.6rem .85rem .6rem .6rem;text-align:left;background:#fff;border:1px solid rgba(226,232,240,.95);border-radius:18px;box-shadow:0 10px 24px -16px rgba(15,23,42,.25);color:var(--text);transition:transform .2s var(--ease),border-color .2s}
+  .cs-li:active{transform:scale(.985);border-color:rgba(23,90,232,.35)}
+  .cs-li img{width:4.25rem;height:4.25rem;border-radius:12px;object-fit:cover;border:1px solid rgba(15,23,42,.08);background:#eef4fa}
+  .cs-li-t{display:grid;gap:.1rem;min-width:0}
+  .cs-li-t em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .cs-li-t b{font-size:1.02rem;font-weight:700;color:var(--navy);line-height:1.25}
+  .cs-li-t small{font-size:.8rem;line-height:1.35;color:var(--muted)}
+  .cs-li > i{width:.55rem;height:.55rem;border-top:2px solid rgba(15,23,42,.35);border-right:2px solid rgba(15,23,42,.35);transform:rotate(45deg);justify-self:center}
+
+  /* full-screen case */
+  html.cs-lock,html.cs-lock body{overflow:hidden}
+  html.cs-lock .sticky{display:none}
+  #cases.cs-view .cs-track{position:fixed;inset:0;z-index:95;display:block;height:auto!important;margin:0;padding:calc(3.4rem + env(safe-area-inset-top)) 1rem calc(6rem + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;scroll-behavior:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#eef4fa;transition:none}
+  #cases.cs-view .cs:not(.on){display:none}
+  #cases.cs-view .cs.on{opacity:1;cursor:auto}
+  .cs-vbar:not([hidden]){position:fixed;top:0;left:0;right:0;z-index:96;display:flex;align-items:center;justify-content:space-between;height:calc(3rem + env(safe-area-inset-top));padding:env(safe-area-inset-top) .35rem 0;background:rgba(238,244,250,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(203,213,225,.6)}
+  .cs-back{display:flex;align-items:center;gap:.15rem;height:2.6rem;padding:0 .6rem 0 .25rem;font-size:.95rem;font-weight:600;color:var(--blue)}
+  .cs-back svg,.cs-x svg{width:22px;height:22px}
+  .cs-vnum{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+  .cs-x{width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;color:var(--ink-2)}
+  .cs-vnext:not([hidden]){position:fixed;z-index:96;left:1rem;right:1rem;bottom:calc(.85rem + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:.75rem;height:3.3rem;padding:0 1.25rem;border-radius:999px;background:#fff;border:1px solid rgba(23,90,232,.22);box-shadow:0 14px 34px -12px rgba(15,23,42,.35);font-size:.85rem;color:var(--muted)}
+  .cs-vnext b{font-size:.98rem;font-weight:700;color:var(--blue);white-space:nowrap}
+
+  /* inside the case: screens as dots + name of the open screen, swipe on the picture */
+  #cases.cs-view .cs-thumbs{justify-content:center;flex-wrap:nowrap;gap:0;margin-top:.6rem}
+  #cases.cs-view .cs-thumbs button{width:20px;height:26px;padding:0;font-size:0;border:0;background:none;box-shadow:none;position:relative;transition:width .3s var(--ease)}
+  #cases.cs-view .cs-thumbs button::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:4px;background:rgba(15,23,42,.2);transition:width .3s var(--ease),margin .3s var(--ease),background .3s}
+  #cases.cs-view .cs-thumbs button.on{width:34px}
+  #cases.cs-view .cs-thumbs button.on::before{width:22px;margin-left:-11px;background:var(--blue)}
+  #cases.cs-view .cs-scr{display:block;margin:.1rem 0 0;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+  #cases.cs-view .cs-cap{text-align:center;font-size:.74rem;margin-top:.35rem}
+  #cases.cs-view .cs-stage{touch-action:pan-y}
+
+  /* real screenshots (case 1): taller window, the picture slowly moves so the text stays readable */
+  #cases.cs-view .cs-stage.shot{aspect-ratio:4/5;container-type:inline-size}
+  #cases.cs-view .cs-stage.shot img{width:auto;max-width:none;height:100%;object-fit:fill}
+  #cases.cs-view .cs-stage.shot .sl.on img{animation:csShotPan 16s ease-in-out infinite alternate}
+  #cases.cs-view .cs-stage.shot .sl:not(.on) img{animation:none}
+
+  /* Was / Did / Changed as tabs */
+  #cases.cs-view .cs-seg{display:flex;gap:2px;margin:1rem 0 .7rem;padding:3px;border-radius:999px;background:rgba(15,23,42,.06)}
+  #cases.cs-view .cs-seg button{flex:1;height:2.2rem;padding:0 .2rem;border-radius:999px;font-size:.76rem;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .25s,color .25s}
+  #cases.cs-view .cs-seg button.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(15,23,42,.14)}
+  #cases.cs-view .bza{margin-top:0}
+  #cases.cs-view .bza > div:not(.on){display:none}
+  #cases.cs-view .bza > div{border-top:0;padding-top:0}
+  #cases.cs-view .bza dt{display:none}
+  #cases.cs-view .bza dd{font-size:.95rem}
+}
+@keyframes csShotPan{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(calc(-100% + 100cqw))}}

@@ -178,7 +178,7 @@
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var dots = [];
     cards.forEach(function () { var i = document.createElement('i'); dotsBox.appendChild(i); dots.push(i); });
-    var cur = 0;
+    var cur = 0, csView = false;
     // list of all cases above the row (names from data-name)
     var tabsBox = document.querySelector('.cs-tabs');
     var tabs = [];
@@ -202,7 +202,7 @@
       return best;
     }
     function paint() {
-      cur = idx();
+      if (!csView) cur = idx();
       if (count) count.innerHTML = '<b>' + pad(cur + 1) + '</b> / ' + pad(cards.length);
       dots.forEach(function (d, i) { d.classList.toggle('on', i === cur); });
       cards.forEach(function (c, i) { c.classList.toggle('on', i === cur); });
@@ -244,6 +244,76 @@
     });
     window.addEventListener('resize', function () { snapPad(); paint(); });
     paint();
+
+    // Phone (Alex, Dec 22, option A): a list of cases on the page, a tap opens the case full screen
+    var sec = document.getElementById('cases');
+    var vbar = sec && sec.querySelector('.cs-vbar');
+    var vnext = sec && sec.querySelector('.cs-vnext');
+    var mq = window.matchMedia('(max-width: 767px)');
+    function setCur(i) {
+      cur = i;
+      cards.forEach(function (c, j) { c.classList.toggle('on', j === i); });
+      dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
+      tabs.forEach(function (b, j) { b.classList.toggle('on', j === i); });
+      var num = sec.querySelector('.cs-vnum');
+      if (num) num.textContent = pad(i + 1) + ' / ' + pad(cards.length);
+      var nx = cards[(i + 1) % cards.length];
+      vnext.querySelector('b').textContent = (nx.getAttribute('data-name') || '') + ' \u203a';
+    }
+    function openCase(i) {
+      csView = true;
+      sec.classList.add('cs-view');
+      document.documentElement.classList.add('cs-lock');
+      vbar.hidden = false; vnext.hidden = false;
+      setCur(i);
+      track.scrollTop = 0;
+      try { history.pushState({ cs: i }, '', '#case-' + (i + 1)); } catch (e) {}
+    }
+    function closeCase() {
+      if (!csView) return;
+      csView = false;
+      sec.classList.remove('cs-view');
+      document.documentElement.classList.remove('cs-lock');
+      vbar.hidden = true; vnext.hidden = true;
+      var li = sec.querySelector('.cs-li[data-case="' + cur + '"]');
+      if (li) li.scrollIntoView({ block: 'center' });
+    }
+    function back() { if (history.state && typeof history.state.cs === 'number') history.back(); else closeCase(); }
+    if (sec && vbar && vnext) {
+      sec.querySelectorAll('.cs-li').forEach(function (b) {
+        b.addEventListener('click', function () { openCase(+b.getAttribute('data-case')); });
+      });
+      vbar.querySelector('.cs-back').addEventListener('click', back);
+      vbar.querySelector('.cs-x').addEventListener('click', back);
+      vnext.addEventListener('click', function () {
+        var i = (cur + 1) % cards.length;
+        setCur(i); track.scrollTop = 0;
+        try { history.replaceState({ cs: i }, '', '#case-' + (i + 1)); } catch (e) {}
+      });
+      window.addEventListener('popstate', function () { closeCase(); });
+      var onMq = function () { if (!mq.matches) { closeCase(); paint(); } };
+      if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+      // Was/Did/Changed as tabs on a phone
+      sec.querySelectorAll('.bza').forEach(function (dl) {
+        var rows = dl.querySelectorAll(':scope > div');
+        if (rows.length < 2) return;
+        var seg = document.createElement('div');
+        seg.className = 'cs-seg';
+        var pick = function (k) {
+          rows.forEach(function (x, m) { x.classList.toggle('on', m === k); });
+          seg.querySelectorAll('button').forEach(function (x, m) { x.classList.toggle('on', m === k); });
+        };
+        rows.forEach(function (r, k) {
+          var dt = r.querySelector('dt');
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = dt ? dt.textContent : String(k + 1);
+          b.addEventListener('click', function () { pick(k); });
+          seg.appendChild(b);
+        });
+        dl.parentNode.insertBefore(seg, dl);
+        pick(0);
+      });
+    }
   }
 
   // Screens inside a case: pills switch the picture; a live site gets an "open" link (new tab)
@@ -260,6 +330,25 @@
       }
     }
     pills.forEach(function (p, j) { p.addEventListener('click', function () { show(j); }); });
+    // phone: the name of the open screen under the dots, and a swipe on the picture switches screens
+    var thumbs = g.querySelector('.cs-thumbs');
+    if (thumbs && pills.length > 1) {
+      var lab = document.createElement('p'); lab.className = 'cs-scr';
+      thumbs.parentNode.insertBefore(lab, thumbs.nextSibling);
+      var curS = 0, show0 = show;
+      show = function (i) { curS = i; show0(i); lab.textContent = pills[i].textContent + ' \u00b7 ' + (i + 1) + '/' + pills.length; };
+      var st = g.querySelector('.cs-stage'), x0 = null, y0 = 0;
+      if (st) {
+        st.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+        st.addEventListener('touchend', function (e) {
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3 && document.getElementById('cases').classList.contains('cs-view')) {
+            show((curS + (dx < 0 ? 1 : pills.length - 1)) % pills.length);
+          }
+        }, { passive: true });
+      }
+    }
     show(0);
   });
 
