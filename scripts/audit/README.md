@@ -9,10 +9,23 @@ One hidden page per business (noindex, random slug) plus a PDF copy of the same 
 - Draft for Alex with Claude marks and call hooks: add `--review` -> `review.html` (git-ignored)
 - PDF + preview shots: serve `public/` (e.g. `python3 -m http.server 8765` in public/), then
   `node scripts/audit/render.mjs http://127.0.0.1:8765 <slug> public/audit/<slug>/<pdf name> /tmp/shots review.html`
-  PDF = A4, scale 0.6, all channel panels shown one after another, page break before the plan.
+  PDF = A4, scale 0.6, all channel panels shown one after another, the no-video hero, page break before the last screen.
+- Try a variant without editing data.json: `--set key=value` (repeatable, true/false converted), e.g.
+  `--set slug=<slug>-x --set full=a` or `--set no_video=true --set hero_alt=cover`. Delete such preview folders before merge.
 - Shared look: `public/audit/_a/` (audit.css, audit.js, alex.webp, mark.png). Changing it changes every audit.
 - Languages: `"lang": "ru"` or `"uk"`. Text items are strings or `{"t": "...", "by": "claude"}`.
   Any template text can be overridden per audit in `"text": {...}` (keys of `T` in build.py).
+
+v4 (Alex, Dec 23 2026): design = craftlions.ca/experts (header inside a rounded dark card with the site background,
+site texture on light blocks, buttons exactly like the site) + the U-Brand gradient (#175ae8 -> #5a2a8a -> #800020) for accents.
+No orange blobs, no footer sources, links go to craftlions.ca/strategy. No word "AI" in page texts.
+- Hero right side: `hero_video` (main template) or, with no video / in the PDF, `hero_alt`: `photo` (their place, `hero_photo`),
+  `site` (their site in the phone frame, `hero_site` {file, label}), `cover` (`hero_photo` fills the hero). Never Alex's photo.
+- `recs` (replaces `plan`): [{t, seen, idea, eff, effort 1-3, impact 1-3, by}] = "Мои рекомендации": what I noticed, what could
+  be done, what it gives, plus an effect/effort scheme. Soft wording, no weeks, no instructions: the owner decides.
+- `full`: last screen variant `a` (blurred full-report preview), `b` (their audit continued: path 4 of 8, `compare`
+  {cols, me: [[y|n|"", text]]} vs 3 locked competitors, 3 strategy levels, 3 cases), `c` (3 cases + 3 steps).
+- About block (Alex, link to /strategy) is always at the end.
 
 Page blocks (data.json keys), v3:
 - `lead`, `hero_line`: hero text. The hero shows no screenshots: only a "client path" card built from `channels`
