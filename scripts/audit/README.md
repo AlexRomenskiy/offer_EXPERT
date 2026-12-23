@@ -21,6 +21,7 @@ site texture on light blocks, buttons exactly like the site) + the U-Brand gradi
 No orange blobs, no footer sources, links go to craftlions.ca/strategy. No word "AI" in page texts.
 - Hero right side: `hero_video` (main template) or, with no video / in the PDF, `hero_alt`: `photo` (their place, `hero_photo`),
   `site` (their site in the phone frame, `hero_site` {file, label}), `cover` (`hero_photo` fills the hero). Never Alex's photo.
+  Default = `cover` (Alex, Dec 23); set `"hero_alt": "photo"` when the business has no good wide photo. Last screen default = `b`.
 - `recs` (replaces `plan`): [{t, seen, idea, eff, effort 1-3, impact 1-3, by}] = "Мои рекомендации": what I noticed, what could
   be done, what it gives, plus an effect/effort scheme. Soft wording, no weeks, no instructions: the owner decides.
 - `full`: last screen variant `a` (blurred full-report preview), `b` (their audit continued: path 4 of 8, `compare`

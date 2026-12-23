@@ -535,7 +535,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .hcard.cover{background:#020f2d}
 .hcard.cover .hbg{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .hcard.cover .hbg img{width:100%;height:100%;object-fit:cover;animation:hp-zoom 24s ease-in-out infinite alternate}
-.hcard.cover::before{background:linear-gradient(90deg,rgba(2,15,45,.96) 0%,rgba(2,15,45,.86) 38%,rgba(2,15,45,.35) 70%,rgba(2,15,45,.15) 100%),linear-gradient(0deg,rgba(2,15,45,.6),transparent 40%)}
+.hcard.cover::before{background:linear-gradient(180deg,rgba(2,15,45,.85) 0,rgba(2,15,45,.45) 4.5rem,transparent 8rem),linear-gradient(90deg,rgba(2,15,45,.96) 0%,rgba(2,15,45,.86) 38%,rgba(2,15,45,.35) 70%,rgba(2,15,45,.15) 100%),linear-gradient(0deg,rgba(2,15,45,.6),transparent 40%)}
 .cover-cap{position:absolute;right:1.6rem;bottom:1.4rem;display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:#e2e8f0;padding:.45rem .8rem;border-radius:999px;background:rgba(2,15,45,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
 .cover-cap svg{width:14px;height:14px;color:#fdba74}
 
@@ -709,7 +709,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
   .hcard{border-radius:24px;padding:1.1rem 0 3rem;background-image:url(/audit/_a/hero-bg-m.jpg);background-position:70% center}
   .hcard::before{background:linear-gradient(180deg,rgba(2,15,45,.35),rgba(2,15,45,.75))}
   .hcard.cover .hbg{bottom:auto;height:21rem}
-  .hcard.cover::before{background:linear-gradient(180deg,rgba(2,15,45,.55) 0,rgba(2,15,45,.05) 5rem,rgba(2,15,45,.2) 12rem,rgba(2,15,45,.85) 18rem,#020f2d 21rem)}
+  .hcard.cover::before{background:linear-gradient(180deg,rgba(2,15,45,.92) 0,rgba(2,15,45,.6) 3.2rem,rgba(2,15,45,.08) 6.5rem,rgba(2,15,45,.2) 12rem,rgba(2,15,45,.85) 18rem,#020f2d 21rem)}
   .hm-cover{padding-top:13.5rem}
   .cover-cap{left:1rem;right:auto;top:15.2rem;bottom:auto;font-size:.72rem}
   .btn-beam,.btn-glass{height:3.4rem;padding:0 1.4rem}

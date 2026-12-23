@@ -287,7 +287,8 @@ def hero_site(d, t):
 def alt_mode(d):
     """The no-video first screen: photo (their place on the right), site (their site in a phone) or
     cover (their photo as the background of the whole first screen). Also used for every PDF."""
-    m = d.get('hero_alt') or ('photo' if d.get('hero_photo') else 'site')
+    # Alex chose cover (Dec 23); use hero_alt "photo" when the business has no good wide photo
+    m = d.get('hero_alt') or ('cover' if d.get('hero_photo') else 'site')
     if m in ('photo', 'cover') and not d.get('hero_photo'):
         m = 'site'
     return m
