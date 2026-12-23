@@ -252,6 +252,8 @@
     var vbar = sec && sec.querySelector('.cs-vbar');
     var vfoot = sec && sec.querySelector('.cs-vfoot');
     var vnext = vfoot && vfoot.querySelector('.cs-vnext');
+    var vprev = vfoot && vfoot.querySelector('.cs-vprev');
+    if (vprev) vprev.setAttribute('data-l', vprev.getAttribute('aria-label') || '');
     var dim = sec && sec.querySelector('.cs-dim');
     var mq = window.matchMedia('(max-width: 767px)');
     var outT = 0;
@@ -264,6 +266,10 @@
       if (num) num.textContent = pad(i + 1) + ' / ' + pad(cards.length);
       var nx = cards[(i + 1) % cards.length];
       vnext.querySelector('b').textContent = (nx.getAttribute('data-name') || '') + ' \u203a';
+      if (vprev) {
+        var pv = cards[(i - 1 + cards.length) % cards.length];
+        vprev.setAttribute('aria-label', (vprev.getAttribute('data-l') || 'Попередній кейс') + ': ' + (pv.getAttribute('data-name') || ''));
+      }
     }
     function openCase(i) {
       clearTimeout(outT);
@@ -303,11 +309,13 @@
       vbar.querySelector('.cs-back').addEventListener('click', back);
       vbar.querySelector('.cs-x').addEventListener('click', back);
       dim.addEventListener('click', back);
-      vnext.addEventListener('click', function () {
-        var i = (cur + 1) % cards.length;
+      var step = function (d) {
+        var i = (cur + d + cards.length) % cards.length;
         setCur(i); track.scrollTop = 0;
         try { history.replaceState({ cs: i }, '', '#case-' + (i + 1)); } catch (e) {}
-      });
+      };
+      vnext.addEventListener('click', function () { step(1); });
+      if (vprev) vprev.addEventListener('click', function () { step(-1); });
       window.addEventListener('popstate', function () { closeCase(); });
       var onMq = function () { if (!mq.matches) { closeCase(true); paint(); } };
       if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
