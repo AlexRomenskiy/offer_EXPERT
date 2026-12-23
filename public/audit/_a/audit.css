@@ -749,3 +749,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .hcard .btn-beam{padding:0 1.9rem}.hcard .btn-glass{padding:0 1.5rem}
 @media (max-width:900px){.pv-cap{grid-template-columns:1fr}}
 @media (max-width:1060px){.hcard .hero-grid{grid-template-columns:1fr}.hcard .ctas{flex-wrap:wrap}}
+/* no-video hero "photo" (Alex chose Dec 23): on phone/tablet their photo comes first, above the title */
+@media screen and (max-width:1060px){
+  .hm-photo .hp{order:-1;justify-self:stretch;max-width:none}
+  .hm-photo .hp-img{aspect-ratio:16/10;border-radius:1.1rem}
+  .hm-photo .hp figcaption{margin-top:.75rem}
+  .hm-photo{gap:1.6rem}
+}

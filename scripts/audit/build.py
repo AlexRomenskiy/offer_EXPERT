@@ -533,7 +533,8 @@ def build(data_path, review=False, overrides=None):
     data_dir = os.path.dirname(os.path.abspath(data_path))
 
     # copy every screenshot the page references
-    raw = json.dumps(d, ensure_ascii=False)
+    # the video files go out only when the page really shows the video
+    raw = json.dumps(d if hero_mode(d) == 'video' else {k: v for k, v in d.items() if k != 'hero_video'}, ensure_ascii=False)
     shots = os.path.join(data_dir, 'shots')
     if os.path.isdir(shots):
         for fn in os.listdir(shots):
