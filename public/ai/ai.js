@@ -245,11 +245,16 @@
     window.addEventListener('resize', function () { snapPad(); paint(); });
     paint();
 
-    // Phone (Alex, Dec 22, option A): a list of cases on the page, a tap opens the case full screen
+    // Phone (Alex, Dec 22 option A; Dec 23 sheet): a list of cases on the page, a tap opens the case
+    // as a sheet over the list. It closes by a swipe down, the cross, "Кейси" or the phone's back button,
+    // and the person is back at the same card.
     var sec = document.getElementById('cases');
     var vbar = sec && sec.querySelector('.cs-vbar');
-    var vnext = sec && sec.querySelector('.cs-vnext');
+    var vfoot = sec && sec.querySelector('.cs-vfoot');
+    var vnext = vfoot && vfoot.querySelector('.cs-vnext');
+    var dim = sec && sec.querySelector('.cs-dim');
     var mq = window.matchMedia('(max-width: 767px)');
+    var outT = 0;
     function setCur(i) {
       cur = i;
       cards.forEach(function (c, j) { c.classList.toggle('on', j === i); });
@@ -261,38 +266,81 @@
       vnext.querySelector('b').textContent = (nx.getAttribute('data-name') || '') + ' \u203a';
     }
     function openCase(i) {
+      clearTimeout(outT);
+      sec.classList.remove('cs-out', 'cs-drag');
+      track.style.transform = ''; track.style.transition = ''; track.style.removeProperty('--dy');
       csView = true;
       sec.classList.add('cs-view');
       document.documentElement.classList.add('cs-lock');
-      vbar.hidden = false; vnext.hidden = false;
+      vbar.hidden = false; vfoot.hidden = false; dim.hidden = false;
       setCur(i);
       track.scrollTop = 0;
       try { history.pushState({ cs: i }, '', '#case-' + (i + 1)); } catch (e) {}
     }
-    function closeCase() {
+    function finish() {
+      sec.classList.remove('cs-view', 'cs-out', 'cs-drag');
+      track.style.transform = ''; track.style.transition = ''; track.style.removeProperty('--dy');
+      document.documentElement.classList.remove('cs-lock');
+      vbar.hidden = true; vfoot.hidden = true; dim.hidden = true;
+      var li = sec.querySelector('.cs-li[data-case="' + cur + '"]');
+      if (li && mq.matches) li.scrollIntoView({ block: 'nearest' });
+    }
+    function closeCase(now) {
       if (!csView) return;
       csView = false;
-      sec.classList.remove('cs-view');
-      document.documentElement.classList.remove('cs-lock');
-      vbar.hidden = true; vnext.hidden = true;
-      var li = sec.querySelector('.cs-li[data-case="' + cur + '"]');
-      if (li) li.scrollIntoView({ block: 'center' });
+      if (now === true || !mq.matches) { finish(); return; }
+      sec.classList.add('cs-out');
+      outT = setTimeout(finish, 270);
     }
     function back() { if (history.state && typeof history.state.cs === 'number') history.back(); else closeCase(); }
-    if (sec && vbar && vnext) {
+    if (sec && vbar && vnext && dim) {
+      // the bar and the "next case" strip live inside the sheet, so they move with it
+      track.insertBefore(vbar, track.firstChild);
+      track.appendChild(vfoot);
       sec.querySelectorAll('.cs-li').forEach(function (b) {
         b.addEventListener('click', function () { openCase(+b.getAttribute('data-case')); });
       });
       vbar.querySelector('.cs-back').addEventListener('click', back);
       vbar.querySelector('.cs-x').addEventListener('click', back);
+      dim.addEventListener('click', back);
       vnext.addEventListener('click', function () {
         var i = (cur + 1) % cards.length;
         setCur(i); track.scrollTop = 0;
         try { history.replaceState({ cs: i }, '', '#case-' + (i + 1)); } catch (e) {}
       });
       window.addEventListener('popstate', function () { closeCase(); });
-      var onMq = function () { if (!mq.matches) { closeCase(); paint(); } };
+      var onMq = function () { if (!mq.matches) { closeCase(true); paint(); } };
       if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+      // swipe down closes the sheet: from the top bar, or anywhere when the case is scrolled to the top
+      var y0 = null, x0 = 0, dy = 0, t0 = 0, drag = false;
+      track.addEventListener('touchstart', function (e) {
+        y0 = null;
+        if (!csView || (track.scrollTop > 2 && !vbar.contains(e.target))) return;
+        y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = 0; drag = false; t0 = Date.now();
+      }, { passive: true });
+      track.addEventListener('touchmove', function (e) {
+        if (y0 === null) return;
+        var d = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
+        if (!drag) {
+          if (Math.abs(d) < 8 && Math.abs(dx) < 8) return;
+          if (d <= 0 || Math.abs(dx) > Math.abs(d)) { y0 = null; return; }
+          drag = true; sec.classList.add('cs-drag'); track.style.transition = 'none';
+        }
+        dy = Math.max(0, d);
+        track.style.transform = 'translateY(' + dy + 'px)';
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+      var endDrag = function () {
+        if (y0 === null) return;
+        y0 = null;
+        if (!drag) return;
+        drag = false;
+        var fast = dy > 40 && dy / Math.max(1, Date.now() - t0) > 0.6;
+        if (dy > 110 || fast) { track.style.setProperty('--dy', dy + 'px'); track.style.transform = ''; back(); }
+        else { track.style.transition = 'transform .25s ease'; track.style.transform = 'translateY(0)'; }
+      };
+      track.addEventListener('touchend', endDrag);
+      track.addEventListener('touchcancel', endDrag);
       // Was/Did/Changed as tabs on a phone
       sec.querySelectorAll('.bza').forEach(function (dl) {
         var rows = dl.querySelectorAll(':scope > div');
