@@ -22,6 +22,7 @@ export const legalMeta = {
     registrationStatus: 'pending', // 'pending' | 'registered'
     operatorMode: 'individual', // 'individual' | 'sole-proprietor' | 'corporation'
     publicName: 'Олександр Роменський (operating under brand "CRAFT LIONS")',
+    publicNameEn: 'Oleksandr Romenskyi (operating under brand "CRAFT LIONS")', // English legal pages
     legalName: '[TODO when registered: e.g. ФОП Романський О.С. / CRAFT LIONS Inc.]',
     registrationId: '[TODO when registered]',
     registrationDate: '[TODO when registered]',

@@ -52,7 +52,7 @@ export default function PrivacyPolicyEN() {
       <LegalSection id="controller" title="1. Who we are (data controller)">
         <p>
           The controller of your personal data (the party that determines the purpose and
-          means of processing) is <strong>{entity.publicName}</strong>.
+          means of processing) is <strong>{entity.publicNameEn}</strong>.
         </p>
         {entity.registrationStatus === 'pending' && (
           <div className="legal-callout">

@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
 import EnLandingPage from './pages/EnLandingPage';
 import UBrandPage from './pages/UBrandPage';
+import UBrandCasesPage from './pages/UBrandCasesPage';
 import TestDesignPage from './pages/TestDesignPage';
 import PrivacyPolicy from './pages/legal/PrivacyPolicy';
 import CookiesPolicy from './pages/legal/CookiesPolicy';
@@ -110,6 +111,7 @@ export default function App() {
           <Route path="/" element={<ToNewHome />} />
           <Route path="/en" element={<EnLandingPage />} />
           <Route path="/u-brand" element={<UBrandPage />} />
+          <Route path="/ubrand" element={<UBrandCasesPage />} />
           <Route path="/test-design" element={<TestDesignPage />} />
           <Route path="/test_design" element={<TestDesignPage />} />
 

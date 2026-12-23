@@ -13,7 +13,7 @@ const monoStack = "'JetBrains Mono', monospace";
 const formatUSD = (n) => '$' + n.toLocaleString('en-US');
 const discountedPrice = (n) => Math.round(n * (1 - UBRAND_DISCOUNT_PCT / 100));
 
-// Each U-Brand package bundles BOTH halves: Tania's on-camera work + Olexandr's
+// Each U-Brand package bundles BOTH halves: Tania's on-camera work + Oleksandr's
 // system. Features carry a `tip` (hover on desktop, tap on mobile) so cold
 // visitors understand jargon (lead magnet, tripwire…). Testimonials are
 // team-voiced. Note on scripts: the client brings their own script; Tania
@@ -42,7 +42,7 @@ const pricingUBrand = [
     outcome: 'You show up with confidence and a clear offer — ready ground for the system.',
     testimonial: {
       quote:
-        'I used to freeze the second a camera turned on. Tania got me speaking like myself — and Olexandr turned that into a landing and positioning that finally fit. Now clients message me saying “it’s like you’re describing me.”',
+        'I used to freeze the second a camera turned on. Tania got me speaking like myself — and Oleksandr turned that into a landing and positioning that finally fit. Now clients message me saying “it’s like you’re describing me.”',
       attribution: 'Olena · Nutritionist',
     },
   },
@@ -70,7 +70,7 @@ const pricingUBrand = [
     outcome: 'An automated sales system that converts attention into clients — and works without you.',
     testimonial: {
       quote:
-        'I didn’t deal with a big agency — just Tania and Olexandr. She put me in front of the camera, he built the system behind it. The first payment came in at 7 a.m. and I just sat there with my coffee. It runs without me.',
+        'I didn’t deal with a big agency — just Tania and Oleksandr. She put me in front of the camera, he built the system behind it. The first payment came in at 7 a.m. and I just sat there with my coffee. It runs without me.',
       attribution: 'Maryna · Therapist, course author',
     },
   },
@@ -93,7 +93,7 @@ const pricingUBrand = [
       { label: 'Everything in Generator', tip: 'The full packaged funnel — packaging, tripwire, bot, payments, analytics.' },
       { label: 'Active client-finding — paid ads: creative, launch & management', tip: 'We create the images, video and copy and go find your buyers across Meta, Google, YouTube and TikTok — the focus is real potential clients, not vanity reach. The first month’s ad budget is included.' },
       { label: 'Full-funnel analytics — first touch to repeat sale', tip: 'Live reporting across the entire funnel: which channels, creatives and steps actually produce clients — so every dollar goes where it works.' },
-      { label: 'Bespoke strategy, run 1:1 by both founders', tip: 'A private, custom build led personally by Tania and Olexandr — with priority delivery and a 90-day optimization window after launch.' },
+      { label: 'Bespoke strategy, run 1:1 by both founders', tip: 'A private, custom build led personally by Tania and Oleksandr — with priority delivery and a 90-day optimization window after launch.' },
     ],
     perks: [
       { label: 'Quarterly brand & funnel review', tip: 'Every 90 days we re-read your numbers together and tune positioning, creatives and funnel — so the system keeps compounding instead of going stale.' },
@@ -106,7 +106,7 @@ const pricingUBrand = [
     outcome: 'A premium brand that actively brings in clients — you lead on camera, the system finds and converts buyers behind you.',
     testimonial: {
       quote:
-        'For two years my ad budget burned and I couldn’t see why. The problem wasn’t the ads — it was how I showed up and where they led. Tania fixed the on-camera part, Olexandr built the funnel and the traffic. Now I finally see the payback.',
+        'For two years my ad budget burned and I couldn’t see why. The problem wasn’t the ads — it was how I showed up and where they led. Tania fixed the on-camera part, Oleksandr built the funnel and the traffic. Now I finally see the payback.',
       attribution: 'Steve · Finance advisor',
     },
   },

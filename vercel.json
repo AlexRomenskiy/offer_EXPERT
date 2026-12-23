@@ -34,6 +34,8 @@
     { "source": "/demo/assistant/", "destination": "/demo/assistant/index.html" },
     { "source": "/audit/:slug", "destination": "/audit/:slug/index.html" },
     { "source": "/audit/:slug/", "destination": "/audit/:slug/index.html" },
+    { "source": "/ubrand", "destination": "/ubrand.html" },
+    { "source": "/ubrand/", "destination": "/ubrand.html" },
     { "source": "/((?!api/).*)", "destination": "/app.html" }
   ]
 }

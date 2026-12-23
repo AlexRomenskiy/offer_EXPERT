@@ -57,7 +57,7 @@ export default function TermsOfServiceEN() {
       <LegalSection id="parties" title="1. Parties and acceptance">
         <p>
           <strong>Service provider (hereinafter "we", "us", "{brandName}"):</strong>{' '}
-          {entity.publicName}.
+          {entity.publicNameEn}.
         </p>
         {entity.registrationStatus === 'pending' && (
           <div className="legal-callout">

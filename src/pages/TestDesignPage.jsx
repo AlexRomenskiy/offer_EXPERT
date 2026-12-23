@@ -80,7 +80,7 @@ function Hero() {
             className="text-[9.5px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.24em] uppercase text-[#7fb0ff] mb-5 anim-fade-up"
             style={{ fontFamily: mono, transitionDelay: '0.05s' }}
           >
-            Tania Lav &amp; Olexandr · Co-founders of Craft Lions
+            Tania Lav &amp; Oleksandr Romenskyi · Co-founders of Craft Lions
           </p>
           <h1
             className="font-light mb-6 text-white anim-fade-up"

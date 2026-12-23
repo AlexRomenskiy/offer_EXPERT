@@ -22,6 +22,6 @@ export const UBRAND_INTRO_POSTER = '/ubrand-intro-poster.jpg'; // still from the
 export const TANIA_NAME = 'Tania Lav';
 export const TANIA_PHOTO = '/tania-lav.jpg';
 export const TANIA_TAGLINE = 'Co-founder, Craft Lions · 10+ yrs on screen';
-export const OLEXANDR_NAME = 'Olexandr';
+export const OLEXANDR_NAME = 'Oleksandr Romenskyi';
 export const OLEXANDR_PHOTO = '/olexandr.jpg';
 export const OLEXANDR_TAGLINE = 'Co-founder, Craft Lions · 7+ yrs in digital marketing';
