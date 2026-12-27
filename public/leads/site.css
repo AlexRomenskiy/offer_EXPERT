@@ -110,20 +110,30 @@ h2 .ln{font-weight:500}
 /* animated background picture (same image as the main hero): only the right side moves,
    the left side under the text stays still */
 .hbg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-/* .hbg-move drifts slowly like a camera (and follows the pointer a little, see leads.js) */
-.hbg-move{position:absolute;inset:-5%;transform-origin:72% 50%;animation:hbg-drift 32s ease-in-out infinite alternate;will-change:transform}
+/* The background lives on its own, without the pointer: the picture drifts like a slow camera,
+   a second copy of it breathes over the first (the glow seems to flow), two soft lights
+   (orange and blue) float, and particles rise (leads.js). Only transform and opacity animate,
+   so the browser runs it on the GPU, smooth and without stutter. */
+.hbg-move{position:absolute;inset:-5%;transform-origin:72% 50%;animation:hbg-drift 34s ease-in-out infinite alternate;will-change:transform}
 @keyframes hbg-drift{0%{transform:scale(1) translate3d(0,0,0)}50%{transform:scale(1.05) translate3d(-1.2%,.7%,0)}100%{transform:scale(1.09) translate3d(-2%,-1%,0)}}
 .hbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center}
-/* the same picture brought to life (Higgsfield loop); only the right side shows the motion */
-.hbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;opacity:0;transition:opacity 1.2s ease;-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 56%,#000 88%);mask-image:linear-gradient(90deg,transparent 0%,transparent 56%,#000 88%)}
-.hbg video.on{opacity:1}
-/* twinkling particles, right side only like the video */
+.hbg .hbg-flow{mix-blend-mode:screen;opacity:0;transform-origin:80% 42%;animation:hbg-flow 21s ease-in-out infinite alternate;will-change:transform,opacity;-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 45%,#000 80%);mask-image:linear-gradient(90deg,transparent 0%,transparent 45%,#000 80%)}
+@keyframes hbg-flow{0%{opacity:.08;transform:rotate(-2.5deg) scale(1.1) translate3d(1.5%,1%,0)}50%{opacity:.5}100%{opacity:.18;transform:rotate(2deg) scale(1.02) translate3d(-1.5%,-1%,0)}}
+.hbg-lights{position:absolute;inset:0;pointer-events:none}
+.hbg-lights i{position:absolute;border-radius:50%;will-change:transform,opacity}
+.hbg-lights .o{width:52vw;height:52vw;right:-6vw;top:-30vw;background:radial-gradient(closest-side,rgba(255,118,40,.27),rgba(255,118,40,.09) 55%,rgba(255,118,40,0));animation:hbg-o 17s ease-in-out infinite alternate}
+.hbg-lights .b{width:58vw;height:58vw;right:-12vw;bottom:-34vw;background:radial-gradient(closest-side,rgba(36,96,255,.38),rgba(36,96,255,.13) 55%,rgba(36,96,255,0));animation:hbg-b 23s ease-in-out infinite alternate}
+.hbg-lights .w{width:20vw;height:20vw;right:18vw;top:22%;background:radial-gradient(closest-side,rgba(255,170,110,.16),rgba(255,170,110,0));animation:hbg-w 13s ease-in-out infinite alternate}
+@keyframes hbg-o{0%{transform:translate3d(0,0,0) scale(1);opacity:.65}100%{transform:translate3d(-8vw,6vw,0) scale(1.18);opacity:1}}
+@keyframes hbg-b{0%{transform:translate3d(0,0,0) scale(1.12);opacity:1}100%{transform:translate3d(-7vw,-5vw,0) scale(.94);opacity:.6}}
+@keyframes hbg-w{0%{transform:translate3d(0,0,0);opacity:.2}100%{transform:translate3d(-5vw,8vw,0);opacity:1}}
+/* rising particles, right side only */
 .hbg-stars{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 2s ease;-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 50%,#000 85%);mask-image:linear-gradient(90deg,transparent 0%,transparent 50%,#000 85%)}
 .hbg-stars.on{opacity:1}
 /* mirrored copy: the glow sits on the left (lower dark card) */
-.hbg.flip img,.hbg.flip video,.hbg.flip .hbg-stars{transform:scaleX(-1)}
+.hbg.flip img,.hbg.flip .hbg-stars,.hbg.flip .hbg-lights{transform:scaleX(-1)}
 .hbg.flip .hbg-move{transform-origin:28% 50%}
-.hbg.paused .hbg-move{animation-play-state:paused}
+.hbg.paused .hbg-move,.hbg.paused .hbg-flow,.hbg.paused .hbg-lights i{animation-play-state:paused}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,15,45,.45) 0%,rgba(2,15,45,.25) 35%,transparent 60%),linear-gradient(180deg,transparent 60%,rgba(2,15,45,.3) 100%)}
 .hero-in{position:relative;z-index:2;padding-top:7rem;padding-bottom:2.5rem;display:grid;gap:3rem;align-items:center}
 .hero .eyebrow{color:rgba(255,255,255,.55);margin-bottom:1.5rem}
@@ -553,7 +563,6 @@ h2 .ln{font-weight:500}
 }
 @media (min-width:768px){
   .wrap{padding-inline:2rem}
-  .hbg video{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 45%,#000 72%);mask-image:linear-gradient(90deg,transparent 0%,transparent 45%,#000 72%)}
   .hbg-stars{-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 42%,#000 70%);mask-image:linear-gradient(90deg,transparent 0%,transparent 42%,#000 70%)}
   .mtrack{margin-inline:0;padding-inline:0;scroll-padding-inline:0}
   .head{text-align:left}
@@ -663,7 +672,8 @@ h2 .ln{font-weight:500}
 @media (max-width:767px){
   /* show the dark part of the picture behind the text, with less orange */
   .hbg img{object-position:56% center;filter:saturate(.7)}
-  .hbg video{display:none}
+  .hbg .hbg-flow,.hbg-lights .w{display:none}
+  .hbg-lights{opacity:.6}
   .hbg-stars.on{opacity:.55}
   .hero::before{background:radial-gradient(ellipse 90% 45% at 100% 100%,rgba(23,90,232,.38),transparent 70%),radial-gradient(ellipse 70% 30% at 100% 0%,rgba(234,88,12,.14),transparent 70%),linear-gradient(180deg,rgba(2,15,45,.3) 0%,rgba(2,15,45,.45) 40%,rgba(2,15,45,.55) 100%)}
   /* second hero action as a quiet text link under the main button */
@@ -687,4 +697,4 @@ h2 .ln{font-weight:500}
   .top .btn-top{display:none}
   .cal-agenda{order:3;border-bottom:0;border-top:1px solid var(--hair)}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.hbg video,.hbg-stars{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.hbg-stars,.hbg .hbg-flow,.hbg-lights{display:none}}
