@@ -756,3 +756,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
   .hm-photo .hp figcaption{margin-top:.75rem}
   .hm-photo{gap:1.6rem}
 }
+
+/* personal video added by audit.js after the call: first thing on a phone, right side on a computer */
+.has-video .hv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.has-video .hv.ready{opacity:1;transform:none}
+@media (max-width:1060px){
+  .hm-cover.has-video{padding-top:1.5rem}
+  .has-video .hv{order:-1}
+  .hcard:has(.has-video) .cover-cap{display:none}
+}

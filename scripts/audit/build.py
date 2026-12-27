@@ -578,7 +578,7 @@ def build(data_path, review=False, overrides=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=Playfair+Display:ital,wght@1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/audit/_a/audit.css?v=7">
+<link rel="stylesheet" href="/audit/_a/audit.css?v=8">
 </head>
 <body>
 {banner}
@@ -624,7 +624,7 @@ def build(data_path, review=False, overrides=None):
   {about_html(t)}
 </main>
 <footer class="foot"><div class="wrap"><span class="brand sm"><img src="/audit/_a/mark.png" alt=""><span>CRAFT<i>LIONS</i></span></span><span class="foot-l"><a href="{CONTACT['strategy']}" target="_blank" rel="noopener">craftlions.ca/strategy</a><a href="{CONTACT['telegram']}" target="_blank" rel="noopener">Telegram</a><a href="{CONTACT['phone']}">{CONTACT['phone_label']}</a><span>© {d['date'][:4]} Craft Lions</span></span></div></footer>
-<script src="/audit/_a/audit.js?v=7" defer></script>
+<script src="/audit/_a/audit.js?v=8" defer></script>
 </body>
 </html>
 '''

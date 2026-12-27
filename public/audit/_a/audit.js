@@ -51,7 +51,7 @@
   });
 
   // hero video: muted autoplay with subtitles; a tap restarts it from the start with sound
-  document.querySelectorAll('.hv').forEach(function (hv) {
+  function initVideo(hv) {
     var v = hv.querySelector('video'), btn = hv.querySelector('.hv-snd'), box = hv.querySelector('.hv-subs'),
       bar = hv.querySelector('.hv-bar i'), phone = hv.querySelector('.hv-phone'), data = [], cur = -1;
     if (!v) return;
@@ -104,7 +104,47 @@
       });
     }, { threshold: 0.35 });
     vio.observe(phone);
-  });
+  }
+  document.querySelectorAll('.hv').forEach(initVideo);
+
+  // personal video recorded in the Craft Lions app after the call: the app answers only for this page's own address
+  function addVideo(src) {
+    var grid = document.querySelector('.hero-grid');
+    if (!grid || document.querySelector('.hv')) return;
+    var T = {
+      ru: ['Нажмите, чтобы включить звук', 'Включить звук', 'Выключить звук'],
+      uk: ['Натисніть, щоб увімкнути звук', 'Увімкнути звук', 'Вимкнути звук'],
+      en: ['Tap to turn the sound on', 'Turn sound on', 'Turn sound off']
+    }, t = T[root.lang] || T.en;
+    var svg = function (cls, d) { return '<svg class="' + cls + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/>' + d + '</svg>'; };
+    var name = (document.querySelector('.sign b') || {}).textContent || 'Craft Lions';
+    var hv = document.createElement('div');
+    hv.className = 'hv no-print';
+    hv.innerHTML = '<div class="hv-phone"><video class="hv-v" muted playsinline loop preload="metadata"></video>' +
+      '<div class="hv-top"><div class="hv-bar"><i></i></div><div class="hv-who">' + (/^Oleks/.test(name) ? '<img src="/audit/_a/alex.webp" alt="">' : '') + '<span><b></b>Craft Lions</span></div></div>' +
+      '<div class="hv-subs" aria-hidden="true"></div>' +
+      '<button class="hv-snd" type="button"><span class="hv-ic">' + svg('i-mute', '<path d="m22 9-6 6M16 9l6 6"/>') + svg('i-vol', '<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>') + '</span><span class="hv-tx"></span></button>' +
+      '<div class="hv-print"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>';
+    hv.querySelector('.hv-who b').textContent = name;
+    hv.querySelector('.hv-tx').textContent = t[0];
+    var btn = hv.querySelector('.hv-snd');
+    btn.setAttribute('data-on', t[1]); btn.setAttribute('data-off', t[2]); btn.setAttribute('aria-label', t[1]);
+    var v = hv.querySelector('video');
+    v.muted = true;
+    // a broken file never leaves an empty phone on the page
+    v.addEventListener('error', function () { hv.remove(); grid.classList.remove('has-video'); }, { once: true });
+    v.src = src;
+    grid.classList.add('has-video');
+    grid.appendChild(hv);
+    initVideo(hv);
+    setTimeout(function () { hv.classList.add('ready'); }, 60);
+  }
+  if (!/[?&]static\b/.test(location.search) && window.fetch) {
+    fetch('https://app.craftlions.ca/api/audit?u=' + encodeURIComponent(location.origin + location.pathname))
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) { if (/^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\//i.test(d.video || '')) addVideo(d.video); })
+      .catch(function () {});
+  }
 
   if (isStatic) {
     root.classList.add('static');
